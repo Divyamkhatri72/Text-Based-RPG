@@ -11,27 +11,64 @@ namespace Ui {
 class BoardSetup;
 }
 
+/**
+ * @brief The BoardSetup class : Class for the widget window where the player inputs the size of the game board
+ */
 class BoardSetup : public QWidget
 {
     Q_OBJECT
 
 public:
+    /**
+     * @brief BoardSetup : Explicit constructor for the widget
+     * @param parent
+     */
     explicit BoardSetup(QWidget *parent = nullptr);
-    BoardSetup(QWidget *parent = nullptr,GameWidget *g=nullptr, shared_ptr<Environment> e=nullptr);
+
+    /**
+     * @brief BoardSetup : Alternative constructor for assigning the necessary pointers
+     * @param parent : parent widget, will stay null here
+     * @param g
+     * @param e
+     */
+    BoardSetup(QWidget *parent = nullptr,GameWidget *g=nullptr, shared_ptr<Environment> e=nullptr, shared_ptr<Player> p=nullptr);
+    /**
+    * @brief ~BoardSetup : Destructor. Here, all the regular pointers used in the function are deleted once the popup closes
+    */
     ~BoardSetup();
 
 protected:
-    void Next();
+    /**
+     * @brief Start : function which sets up the environment and starts the game when executed
+     */
+    void Start();
+    /**
+      * @brief closeEvent : event which manages the closing of this popup
+      * @param event
+      */
      void closeEvent(QCloseEvent *event);
 
 private:
+    /**
+     * @brief ui
+     */
     Ui::BoardSetup *ui;
+    /**
+     * @brief _xInput : Line edit input in which the player types the width of the board
+     * @brief _yInput : Line edit input in which the player types the height of the board
+     */
     QLineEdit *_xInput;
     QLineEdit *_yInput;
-    QPushButton *_nextBttn;
+    /**
+     * @brief _nextBttn : Button which starts the game
+     */
+    QPushButton *_startBttn;
+
     QLabel *_l;
     GameWidget * _g;
     shared_ptr<Environment> _env;
+    shared_ptr<Player> _p;
+
 };
 
 #endif // BOARDSETUP_H

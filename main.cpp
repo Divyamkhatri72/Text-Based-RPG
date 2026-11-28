@@ -23,12 +23,12 @@ int main(int argc, char *argv[])
     shared_ptr<Environment> E=make_shared<Environment>(e);///< Pointer to environment. Used in initializing widgets
 
     ///Game window. Here, pointers to the player and environment are used for the game.
-    GameWidget g{nullptr,E,P};
+    GameWidget g{nullptr,E};
 
     ///Game board setup menu. Here, the menu takes a pointer to the environment,
     /// to have the changes remain after setting up its size,
     /// and to the game menu so it can be opened afterward.
-    BoardSetup b{nullptr,&g,E};
+    BoardSetup b{nullptr,&g,E,P};
 
     ///Character edit menu. Here, the menu takes pointers to the player character,
     ///  to have the changes remain after closing the menu,
