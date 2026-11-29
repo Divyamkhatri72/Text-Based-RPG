@@ -32,7 +32,7 @@ public:
 
     void retranslateUi(QWidget *BoardSetup)
     {
-        BoardSetup->setWindowTitle(QCoreApplication::translate("BoardSetup", "Form", nullptr));
+        BoardSetup->setWindowTitle(QCoreApplication::translate("BoardSetup", "The Land", nullptr));
     } // retranslateUi
 
 };
