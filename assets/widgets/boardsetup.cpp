@@ -57,11 +57,13 @@ void BoardSetup::Start(){
 
     int x=_xInput->text().toInt();///< Get width from input
     int y=_yInput->text().toInt();///< Get height from input
-    ///If both the width and height are larger than 0
-    if(_xInput->text().toInt()>0 && _yInput->text().toInt()>0)
+    ///If both the width and height are larger than 3 ( smaller imputs result in render errors)
+    if(_xInput->text().toInt()>3 && _yInput->text().toInt()>3)
     {
         _env->setGridSize(x,y);///<< Set up the environment's grid with these coordinates
         _g->show();///< Start game
+        //REPLACE FUNCTION HERE IF PLAYER PLACEMENT FUNCTION HAS CHANGED
+        _g->UpdateBoard(_env->Width()/2,_env->Height()/2);///< Draw the board at startup ( with the player character in the center of it )
         this->close();///< Close this window
    }
 }
@@ -84,4 +86,6 @@ BoardSetup::~BoardSetup()
     delete _xInput;
     delete _yInput;
     delete _startBttn;
+    delete _l;
+    delete _g;
 }

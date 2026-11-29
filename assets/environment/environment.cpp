@@ -204,7 +204,7 @@ shared_ptr<Entity> Environment::getTileEntity( int x, int y)
         &&
         (y<_height && y>0))
     {
-        return _gameGrid[y].GetEntityFromIndex(x);
+        return _gameGrid[x].GetEntityFromIndex(y);
     }
     else
         return nullptr;

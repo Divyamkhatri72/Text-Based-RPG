@@ -20,7 +20,6 @@ class CharacterSelect : public QWidget
     Q_OBJECT
 
 public:
-
     /**
      * @brief CharacterSelect : Explicit constructor for the widget
      * @param parent
@@ -39,7 +38,6 @@ public:
     ~CharacterSelect();
 
 protected:
-
     /**
      * @brief Next: function which saves the settings for the player character and opens the next window.
      */
@@ -51,7 +49,6 @@ protected:
     void closeEvent(QCloseEvent *event);
 
 private:
-
     /**
      * @brief ui
      */
@@ -60,7 +57,6 @@ private:
      * @brief _b : Pointer to the Board Setup class. Used for opening said window after this one is done setting up
      */
     BoardSetup * _b;
-
     /**
      * @brief _l1 : Label with instructions for the player
      * @brief _l2 : Label with instructions for the player

@@ -887,9 +887,9 @@ moc_boardsetup.cpp: ../../assets/widgets/boardsetup.h \
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
 		../../assets/environment/tilelist.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlineedit.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qglobal.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtcoreglobal.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtversionchecks.h \
@@ -937,22 +937,12 @@ moc_boardsetup.cpp: ../../assets/widgets/boardsetup.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtresource.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qttranslation.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qversiontagging.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtgui-config.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiexports.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgets-config.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsexports.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qframe.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qwidget.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qwindowdefs.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcompare.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstdlibdetection.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcomparehelpers.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtmetamacros.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qfunctionaltools_impl.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstring.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qchar.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstringview.h \
@@ -1007,6 +997,16 @@ moc_boardsetup.cpp: ../../assets/widgets/boardsetup.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qscopeguard.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qbindingstorage.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlabel.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtgui-config.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiexports.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgets-config.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsexports.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qframe.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qwidget.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qwindowdefs.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qmargins.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcheckedint_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/q23utility.h \
@@ -1087,8 +1087,10 @@ moc_boardsetup.cpp: ../../assets/widgets/boardsetup.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qinputmethod.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qlocale.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qguiapplication_platform.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextcursor.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qpicture.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextdocument.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlineedit.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextcursor.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextformat.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qpen.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextoption.h \
@@ -1098,6 +1100,10 @@ moc_boardsetup.cpp: ../../assets/widgets/boardsetup.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlayout.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlayoutitem.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qboxlayout.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGraphicsScene \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgraphicsscene.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGroupBox \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgroupbox.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QPushButton \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qpushbutton.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qabstractbutton.h \
@@ -1111,9 +1117,9 @@ moc_gamewidget.cpp: ../../assets/widgets/gamewidget.h \
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
 		../../assets/environment/tilelist.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlineedit.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qglobal.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtcoreglobal.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtversionchecks.h \
@@ -1161,22 +1167,12 @@ moc_gamewidget.cpp: ../../assets/widgets/gamewidget.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtresource.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qttranslation.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qversiontagging.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtgui-config.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiexports.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgets-config.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsexports.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qframe.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qwidget.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qwindowdefs.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcompare.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstdlibdetection.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcomparehelpers.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtmetamacros.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qfunctionaltools_impl.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstring.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qchar.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstringview.h \
@@ -1231,6 +1227,16 @@ moc_gamewidget.cpp: ../../assets/widgets/gamewidget.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qscopeguard.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qbindingstorage.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlabel.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtgui-config.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiexports.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgets-config.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsexports.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qframe.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qwidget.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qwindowdefs.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qmargins.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcheckedint_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/q23utility.h \
@@ -1311,8 +1317,10 @@ moc_gamewidget.cpp: ../../assets/widgets/gamewidget.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qinputmethod.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qlocale.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qguiapplication_platform.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextcursor.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qpicture.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextdocument.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlineedit.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextcursor.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextformat.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qpen.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextoption.h \
@@ -1322,6 +1330,10 @@ moc_gamewidget.cpp: ../../assets/widgets/gamewidget.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlayout.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlayoutitem.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qboxlayout.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGraphicsScene \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgraphicsscene.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGroupBox \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgroupbox.h \
 		moc_predefs.h \
 		/home/uberus/Qt/6.11.2/gcc_64/libexec/moc
 	/home/uberus/Qt/6.11.2/gcc_64/libexec/moc $(DEFINES) --include '/home/uberus/Git/Github Repositories/Text-Based-RPG/build/Desktop_Qt_6_11_2_Debug/moc_predefs.h' -I/home/uberus/Qt/6.11.2/gcc_64/mkspecs/linux-g++ -I'/home/uberus/Git/Github Repositories/Text-Based-RPG' -I/home/uberus/Qt/6.11.2/gcc_64/include -I/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets -I/home/uberus/Qt/6.11.2/gcc_64/include/QtGui -I/home/uberus/Qt/6.11.2/gcc_64/include/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/gcc/x86_64-linux-gnu/13/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../assets/widgets/gamewidget.h -o moc_gamewidget.cpp
@@ -1334,9 +1346,9 @@ moc_characterselect.cpp: ../../assets/widgets/characterselect.h \
 		../../assets/widgets/gamewidget.h \
 		../../assets/environment/environment.h \
 		../../assets/environment/tilelist.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlineedit.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qglobal.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtcoreglobal.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtversionchecks.h \
@@ -1384,22 +1396,12 @@ moc_characterselect.cpp: ../../assets/widgets/characterselect.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtresource.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qttranslation.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qversiontagging.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtgui-config.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiexports.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgets-config.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsexports.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qframe.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qwidget.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qwindowdefs.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcompare.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstdlibdetection.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcomparehelpers.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtmetamacros.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qfunctionaltools_impl.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstring.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qchar.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstringview.h \
@@ -1454,6 +1456,16 @@ moc_characterselect.cpp: ../../assets/widgets/characterselect.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qscopeguard.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qbindingstorage.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlabel.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtgui-config.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiexports.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgets-config.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsexports.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qframe.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qwidget.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qwindowdefs.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qmargins.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcheckedint_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/q23utility.h \
@@ -1534,8 +1546,10 @@ moc_characterselect.cpp: ../../assets/widgets/characterselect.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qinputmethod.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qlocale.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qguiapplication_platform.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextcursor.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qpicture.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextdocument.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlineedit.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextcursor.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextformat.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qpen.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextoption.h \
@@ -1545,6 +1559,10 @@ moc_characterselect.cpp: ../../assets/widgets/characterselect.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlayout.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlayoutitem.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qboxlayout.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGraphicsScene \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgraphicsscene.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGroupBox \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgroupbox.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QPushButton \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qpushbutton.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qabstractbutton.h \
@@ -1787,7 +1805,117 @@ environment.o: ../../assets/environment/environment.cpp ../../assets/environment
 		../../assets/entity/character.h \
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
-		../../assets/environment/tilelist.h
+		../../assets/environment/tilelist.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtcoreglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtversionchecks.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtconfiginclude.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qconfig.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtcore-config.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtconfigmacros.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtdeprecationdefinitions.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcompilerdetection.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qprocessordetection.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qsystemdetection.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtcoreexports.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtdeprecationmarkers.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtclasshelpermacros.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtpreprocessorsupport.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qassert.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtnoop.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtypes.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtversion.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtypeinfo.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcontainerfwd.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qsysinfo.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qlogging.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qflags.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcompare_impl.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qatomic.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qbasicatomic.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qatomic_cxx11.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qgenericatomic.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qyieldcpu.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qconstructormacros.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qdarwinhelpers.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qexceptionhandling.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qforeach.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qttypetraits.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qfunctionpointer.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qglobalstatic.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qmalloc.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qminmax.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnumeric.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/q20type_traits.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qoverload.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qswap.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtenvironmentvariables.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtresource.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qttranslation.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qversiontagging.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcompare.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstdlibdetection.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcomparehelpers.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtmetamacros.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs_impl.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qfunctionaltools_impl.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstring.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qchar.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstringview.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qbytearray.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qrefcount.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qarraydata.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qpair.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qarraydatapointer.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qarraydataops.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcontainertools_impl.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qxptype_traits.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/q23type_traits.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/q20functional.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/q20memory.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/q17memory.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qbytearrayalgorithms.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qbytearrayview.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstringfwd.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstringalgorithms.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qlatin1stringview.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qanystringview.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qutf8stringview.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstringtokenizer.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstringbuilder.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstringconverter.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstringconverter_base.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qlist.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qhashfunctions.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qiterator.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qbytearraylist.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstringlist.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qalgorithms.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/q20bit.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qsimd.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstringmatcher.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcoreevent.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qbasictimer.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qabstracteventdispatcher.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qeventloop.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qdeadlinetimer.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qmetatype.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qdatastream.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qiodevicebase.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qscopedpointer.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qfloat16.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qmath.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtformat_impl.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qiterable.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtaggedpointer.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qmetacontainer.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcontainerinfo.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qscopeguard.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject_impl.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qbindingstorage.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o environment.o ../../assets/environment/environment.cpp
 
 tilelist.o: ../../assets/environment/tilelist.cpp ../../assets/environment/tilelist.h \
@@ -1801,9 +1929,9 @@ boardsetup.o: ../../assets/widgets/boardsetup.cpp ../../assets/widgets/boardsetu
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
 		../../assets/environment/tilelist.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlineedit.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qglobal.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtcoreglobal.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtversionchecks.h \
@@ -1851,22 +1979,12 @@ boardsetup.o: ../../assets/widgets/boardsetup.cpp ../../assets/widgets/boardsetu
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtresource.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qttranslation.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qversiontagging.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtgui-config.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiexports.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgets-config.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsexports.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qframe.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qwidget.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qwindowdefs.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcompare.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstdlibdetection.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcomparehelpers.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtmetamacros.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qfunctionaltools_impl.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstring.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qchar.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstringview.h \
@@ -1921,6 +2039,16 @@ boardsetup.o: ../../assets/widgets/boardsetup.cpp ../../assets/widgets/boardsetu
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qscopeguard.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qbindingstorage.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlabel.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtgui-config.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiexports.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgets-config.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsexports.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qframe.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qwidget.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qwindowdefs.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qmargins.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcheckedint_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/q23utility.h \
@@ -2001,8 +2129,10 @@ boardsetup.o: ../../assets/widgets/boardsetup.cpp ../../assets/widgets/boardsetu
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qinputmethod.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qlocale.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qguiapplication_platform.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextcursor.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qpicture.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextdocument.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlineedit.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextcursor.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextformat.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qpen.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextoption.h \
@@ -2012,16 +2142,14 @@ boardsetup.o: ../../assets/widgets/boardsetup.cpp ../../assets/widgets/boardsetu
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlayout.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlayoutitem.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qboxlayout.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGraphicsScene \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgraphicsscene.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGroupBox \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgroupbox.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QPushButton \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qpushbutton.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qabstractbutton.h \
 		ui_boardsetup.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/QVariant \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QApplication \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qapplication.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QLabel \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlabel.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qpicture.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/QIntValidator \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qvalidator.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qregularexpression.h \
@@ -2034,9 +2162,9 @@ gamewidget.o: ../../assets/widgets/gamewidget.cpp ../../assets/widgets/gamewidge
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
 		../../assets/environment/tilelist.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlineedit.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qglobal.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtcoreglobal.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtversionchecks.h \
@@ -2084,22 +2212,12 @@ gamewidget.o: ../../assets/widgets/gamewidget.cpp ../../assets/widgets/gamewidge
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtresource.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qttranslation.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qversiontagging.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtgui-config.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiexports.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgets-config.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsexports.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qframe.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qwidget.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qwindowdefs.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcompare.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstdlibdetection.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcomparehelpers.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtmetamacros.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qfunctionaltools_impl.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstring.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qchar.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstringview.h \
@@ -2154,6 +2272,16 @@ gamewidget.o: ../../assets/widgets/gamewidget.cpp ../../assets/widgets/gamewidge
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qscopeguard.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qbindingstorage.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlabel.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtgui-config.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiexports.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgets-config.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsexports.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qframe.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qwidget.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qwindowdefs.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qmargins.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcheckedint_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/q23utility.h \
@@ -2234,8 +2362,10 @@ gamewidget.o: ../../assets/widgets/gamewidget.cpp ../../assets/widgets/gamewidge
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qinputmethod.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qlocale.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qguiapplication_platform.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextcursor.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qpicture.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextdocument.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlineedit.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextcursor.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextformat.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qpen.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextoption.h \
@@ -2245,12 +2375,11 @@ gamewidget.o: ../../assets/widgets/gamewidget.cpp ../../assets/widgets/gamewidge
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlayout.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlayoutitem.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qboxlayout.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlabel.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qpicture.h \
-		ui_gamewidget.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/QVariant \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QApplication \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qapplication.h
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGraphicsScene \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgraphicsscene.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGroupBox \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgroupbox.h \
+		ui_gamewidget.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o gamewidget.o ../../assets/widgets/gamewidget.cpp
 
 characterselect.o: ../../assets/widgets/characterselect.cpp ../../assets/widgets/characterselect.h \
@@ -2261,9 +2390,9 @@ characterselect.o: ../../assets/widgets/characterselect.cpp ../../assets/widgets
 		../../assets/widgets/gamewidget.h \
 		../../assets/environment/environment.h \
 		../../assets/environment/tilelist.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlineedit.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qglobal.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtcoreglobal.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtversionchecks.h \
@@ -2311,22 +2440,12 @@ characterselect.o: ../../assets/widgets/characterselect.cpp ../../assets/widgets
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtresource.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qttranslation.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qversiontagging.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtgui-config.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiexports.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgets-config.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsexports.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qframe.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qwidget.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qwindowdefs.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcompare.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstdlibdetection.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcomparehelpers.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtmetamacros.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qfunctionaltools_impl.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstring.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qchar.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstringview.h \
@@ -2381,6 +2500,16 @@ characterselect.o: ../../assets/widgets/characterselect.cpp ../../assets/widgets
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qscopeguard.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qbindingstorage.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlabel.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtgui-config.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiexports.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgets-config.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsexports.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qframe.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qwidget.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qwindowdefs.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qmargins.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcheckedint_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/q23utility.h \
@@ -2461,8 +2590,10 @@ characterselect.o: ../../assets/widgets/characterselect.cpp ../../assets/widgets
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qinputmethod.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qlocale.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qguiapplication_platform.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextcursor.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qpicture.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextdocument.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlineedit.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextcursor.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextformat.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qpen.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextoption.h \
@@ -2472,6 +2603,10 @@ characterselect.o: ../../assets/widgets/characterselect.cpp ../../assets/widgets
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlayout.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlayoutitem.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qboxlayout.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGraphicsScene \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgraphicsscene.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGroupBox \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgroupbox.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QPushButton \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qpushbutton.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qabstractbutton.h \
@@ -2489,10 +2624,7 @@ characterselect.o: ../../assets/widgets/characterselect.cpp ../../assets/widgets
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtabwidget.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qrubberband.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qabstractitemmodel.h \
-		ui_characterselect.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/QVariant \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QApplication \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qapplication.h
+		ui_characterselect.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o characterselect.o ../../assets/widgets/characterselect.cpp
 
 main.o: ../../main.cpp ../../assets/environment/environment.h \
@@ -2500,11 +2632,9 @@ main.o: ../../main.cpp ../../assets/environment/environment.h \
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
 		../../assets/environment/tilelist.h \
-		../../assets/widgets/boardsetup.h \
-		../../assets/widgets/gamewidget.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlineedit.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qglobal.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtcoreglobal.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtversionchecks.h \
@@ -2552,22 +2682,12 @@ main.o: ../../main.cpp ../../assets/environment/environment.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtresource.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qttranslation.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qversiontagging.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtgui-config.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiexports.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgets-config.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsexports.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qframe.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qwidget.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qwindowdefs.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcompare.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstdlibdetection.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcomparehelpers.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtmetamacros.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qfunctionaltools_impl.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstring.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qchar.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qstringview.h \
@@ -2622,6 +2742,18 @@ main.o: ../../main.cpp ../../assets/environment/environment.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qscopeguard.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qbindingstorage.h \
+		../../assets/widgets/boardsetup.h \
+		../../assets/widgets/gamewidget.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlabel.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiglobal.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtgui-config.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtguiexports.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgets-config.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtwidgetsexports.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qframe.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qwidget.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qwindowdefs.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qmargins.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcheckedint_impl.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/q23utility.h \
@@ -2702,8 +2834,10 @@ main.o: ../../main.cpp ../../assets/environment/environment.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qinputmethod.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qlocale.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qguiapplication_platform.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextcursor.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qpicture.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextdocument.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlineedit.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextcursor.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextformat.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qpen.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qtextoption.h \
@@ -2713,6 +2847,10 @@ main.o: ../../main.cpp ../../assets/environment/environment.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlayout.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qlayoutitem.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qboxlayout.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGraphicsScene \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgraphicsscene.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGroupBox \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgroupbox.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QPushButton \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qpushbutton.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qabstractbutton.h \

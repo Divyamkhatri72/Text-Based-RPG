@@ -1,6 +1,5 @@
 #include "gamewidget.h"
 #include "qevent.h"
-#include "qlabel.h"
 #include "ui_gamewidget.h"
 
 /**
@@ -13,21 +12,55 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e)
     : QWidget(parent)
     , ui(new Ui::GameWidget)
 {
-
     _env=e;///< Assign environment pointer
-
-    ///< Setup board grid
-    _boardGrid=new QGridLayout(this);
-    ResetBoard();
 
     ///< Setup field for text commands
     _command=new QLineEdit(this);
-    _command->move(10,580);
-    _command->setMinimumWidth(580);
+    _command->setPlaceholderText("Type your commands here...");
+    _command->setMinimumWidth(400);
+    _command->move(10,440);
+
+    ///< Setup board grid
+    _boardGrid=new QGridLayout();
+    _boardGrid->setRowStretch(0|1|2|3|4,0);
+    _boardGrid->setColumnStretch(0|1|2|3|4,0);
+    _boardGrid->setRowMinimumHeight(0|1|2|3|4,70);
+    _boardGrid->setColumnMinimumWidth(0|1|2|3|4,70);
+    _boardGrid->setSpacing(0);
+    _boardGrid->setAlignment(Qt::AlignCenter);
+
+    ///< Setup grid container in which the grid will be displayed
+    _boardContainer=new QGroupBox(this);
+    _boardContainer->setLayout(_boardGrid);
+    _boardContainer->setMinimumSize(400,400);
+    _boardContainer->move(10,10);
+    _boardContainer->setVisible(true);
+
+    ///< Set Layout for inventory display
+    _inventoryGrid=new QGridLayout(this);
+    UpdateInventory();
+
+    ///< Set container for inventory layout
+    _inventoryContainer=new QGroupBox(this);
+    _inventoryContainer->setLayout(_inventoryGrid);
+    _inventoryContainer->setMinimumSize(400,400);
+    _inventoryContainer->move(10,10);
+    _inventoryContainer->setVisible(false);
+
+    ///< Setup game over message
+    _gameOver=new QLabel(this);
+    _gameOver->setText("Game Over");
+    _gameOver->move(200,200);
+    _gameOver->setVisible(false);
+
+    ///< Setup game won message
+    _gameWon=new QLabel(this);
+    _gameWon->setText("You Won !");
+    _gameWon->move(200,200);
+    _gameWon->setVisible(false);
 
     ///< Set the size to fixed dimensions
-    this->setFixedSize(600,650);
-
+    this->setFixedSize(420,480);
     ///< Setup the Ui with the given settings
     ui->setupUi(this);
 }
@@ -39,109 +72,175 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e)
 void GameWidget::keyPressEvent(QKeyEvent *event)
 {
     /// If the enter/return key was pressed
-    if( event->text()=='\r')
+    if( event->text()=='\r' && _command->text()!="")
     {
-        _env->ReceiveCommand(_command->text().at(0));///< Have environment execute the command
+        QChar commandInit{_command->text().at(0)};///< Get the first character in the command
+        _env->ReceiveCommand(commandInit);///< Have environment execute the command
+
+        ///If the command was to open the inventory
+        if(commandInit=='i')
+        {
+            _boardContainer->setVisible(false);///< Hide game board
+            _inventoryContainer->setVisible(true);///< Show inventory
+            UpdateInventory();///< Update the information in the inventory
+
+        }
+        ///Else if the command was to show the board again
+        else if(commandInit=='l')
+        {
+            _inventoryContainer->setVisible(false);///< Hide inventory
+            _boardContainer->setVisible(true);///< Show Board
+        }
+        /// if the board is visisble
+        if(_boardContainer->isVisible())
+            // USE FUNCTION WHICH TAKES COORDINATES OF PLAYER ON THE BOARD HERE AND REPLACE THE 0'S WITH THE RESULTS OF THAT
+            UpdateBoard(0,0);///< Reset the grid (with the player character's coordinates) to reset the board's changes
+
         _command->setText("");///< Clear command field
-        ResetBoard();///< Reset the grid to match any changes to the board
     }
 }
 
-/**
- * @brief GameWidget::DrawTileFor
- * @param envX
- * @param envY
- * @param x
- * @param y
- */
-void GameWidget::DrawTileFor(int envX, int envY,int x, int y)
+void GameWidget::ClearGrid(QGridLayout *q)
 {
-    shared_ptr<Entity> toDraw=_env->getTileEntity(envX,envY);///< Try to get the entity at those doordinates
-
-    /// if said entity exists
-    if(toDraw!=nullptr)
-        ///Draw tile based on what it is ( player, entity, enemy, empty space, )
-        _boardGrid->addWidget(new QLabel(static_cast<QString>(typeid(toDraw).name())),x,y,1,1,Qt::AlignLeft); //Placeholder Code. Ellaborate on this later
-    /*
-     * SET ON GRID (TILENODE POINTER)
-     * Get tilenode based on coordinates
-     *if node points to empty, set as Empty
-     *
-     * If node is enemy, set as enemy
-     *
-     * if node is item, set as item
-     *
-     * if the node does not exist, don;t display anything
-     */
-
-}
-
-/**
- * @brief GameWidget::DrawNeighborsOf
- * @param envX
- * @param envY
- * @param gridInitX
- * @param gridInitCol
- */
-void GameWidget::DrawNeighborsOf(int envX, int envY, int gridInitX, int gridInitCol)
-{
-
-    DrawTileFor(envX,envY,gridInitX,gridInitCol);///< try to draw tile based on the entity
-
-    ///if there is a tile at those coordinates on the grid board
-    if(_env->getTileEntity(envX,envY)!=nullptr)
+    ///< While thee are still items saved on the grid layout
+    while( q->count() )
     {
-        DrawTileFor(envX-1,envY,gridInitX-1,gridInitCol);
-        DrawTileFor(envX-2,envY,gridInitX-2,gridInitCol);
-        DrawTileFor(envX+1,envY,gridInitX+1,gridInitCol);
-        DrawTileFor(envX+1,envY,gridInitX+2,gridInitCol);
+        QWidget* widget = q->itemAt(0)->widget();///< Try to retireve the first widget item in the grid
+        if( widget )///< If the widget item was succesfully retrieved
+        {
+            q->removeWidget(widget);///< Remove from view
+            delete widget;///< Delete pointer to it
+            /// After this item is deleted, the next one automatically takes its place
+        }
     }
-
-    /*SET NEIGHBORS (Index x, int Y)
-     * Get tilenode based on index
-     *
-     *
-     * SET ON GRID (tilenode)
-     *
-     * if there is a node to the left of tilenode,
-     *      SET ON GRID (prev tile)
-     * if there is a node to the right of tilenode,
-     *      SET ON GRID (next tile)
-     *
-     */
-
-
-
 }
 
 /**
- * @brief GameWidget::ResetBoard
+ * @brief GameWidget::UpdateBoard
+ * @param initX
+ * @param initY
  */
-void GameWidget::ResetBoard()
+void GameWidget::UpdateBoard(int initX, int initY)
 {
-    /* clear grid
-     * make a 5 X 5 grid
-     *
-     *Get player X and Y on te board
-     *Try drawing the tiles surrounding the player
-     *
-     *
-     */
+    ///Remove all previous tiles in the widget
+    ClearGrid(_boardGrid);
 
+    int devX{ initX<2? initX+2:initX>_env->Width()-2?initX-2:initX};///> Deviation from the initial X. Used to prevent the function from attempting to render the left and right edges of the map in the center of the board
+    int devY{ initY<2? initY+2:initY>_env->Height()-2?initY-2:initY};///> Deviation from the initial Y. Used to prevent the function from attempting to render the upper and lower edges of the map in the center of the board
 
+    /// For every potential item in a 5x5 area around the initial set of coordinates ( with the deviations from X and Y as references )
+    for ( int i=devX-2;i<=devX+2;i++)
+        for (int j=devY-2;j<=devY+2;j++)
+        {
+            /// If the coordinates are not out of bounds
+            if ((i&j)>=0 && i<_env->Width() && j<_env->Height())
+            {
+                _boardGrid->addWidget(new TileSprite("tile"),i%5,j%5,1,1,Qt::AlignHCenter);///< Draw a grid tile for each valid tilenode
 
+                auto occupant=_env->getTileEntity(i,j);///< Get the entity placed on that
 
-    DrawNeighborsOf(0,0,0,2);
-    DrawNeighborsOf(1,0,1,2);
-    DrawNeighborsOf(2,0,2,2);
-    DrawNeighborsOf(3,0,3,2);
-    DrawNeighborsOf(4,0,4,2);
-
+                if(typeid(occupant).name()==typeid(shared_ptr<Item>).name()) ///< If the tileNode is occupied by an item
+                    _boardGrid->addWidget(new TileSprite("item"),i%5,j%5,1,1,Qt::AlignHCenter); ///< draw the item Icon
+                else if(typeid(occupant).name()==typeid(shared_ptr<Character>).name())///< Else if it's a character
+                {
+                    ///< Get the character's race
+                    ///< switch based on said race do draw the associated sprite
+                    _boardGrid->addWidget(new TileSprite("orc"),i%5,j%5,1,1,Qt::AlignHCenter);//no definitive method to get the race of the character
+                }
+            }
+        }
+    _boardGrid->addWidget(new TileSprite("p"),initX%5,initY%5,1,1,Qt::AlignHCenter);///< draw a marker at the original coordinates
 }
+
+/**
+ * @brief GameWidget::UpdateInventory
+ */
+void GameWidget::UpdateInventory()
+{
+    /// Remove all previous information in the widget
+    ClearGrid(_inventoryGrid);
+
+    string name{""};
+    string race{""};
+    int hp{0};
+    int atk{0};
+    int def{0};
+    int atkC{0};
+    int defC{0};
+    string weaponName{"none"};
+    string armorName{"none"};
+    string shieldName{"none"};
+    string ringName{"none"};
+    int weightCapacity{0};
+    int remainingCapacity{0};
+    int money{0};
+
+
+
+    ///< Retrieve player stats
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Name : "s+name)),0,0,2,1);/// Add widget with player's name
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Race : "s+race)),0,2,2,1);/// Add widget with player's name
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Health : "s+to_string(hp))),1,0,1,4);/// Add widget for the player's current health
+
+    _inventoryGrid->addWidget(new QLabel(" Attack "),2,0,1,1,Qt::AlignCenter); /// add widgets for the attack, defense, attack chance and defense chance
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(to_string(atk))),3,0,1,1,Qt::AlignCenter);
+
+    _inventoryGrid->addWidget(new QLabel(" Defense "),2,1,1,1,Qt::AlignCenter);
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(to_string(def))),3,1,1,1,Qt::AlignCenter);
+
+    _inventoryGrid->addWidget(new QLabel(" Atk. chance "),2,2,1,1,Qt::AlignCenter);
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(to_string(atkC)+"%")),3,2,1,1,Qt::AlignCenter);
+
+    _inventoryGrid->addWidget(new QLabel(" Def. chance "),2,3,1,1,Qt::AlignCenter);
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(to_string(defC)+"%")),3,3,1,1,Qt::AlignCenter);
+
+    _inventoryGrid->addWidget(new QLabel(" Weapon "),4,0,1,1,Qt::AlignCenter);/// add widgets for the weapon and current armor ( show none if no armor is equipped )
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(weaponName)),5,0,1,1,Qt::AlignCenter);
+
+    _inventoryGrid->addWidget(new QLabel(" Armor "),4,1,1,1,Qt::AlignCenter);
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(armorName)),5,1,1,1,Qt::AlignCenter);
+
+
+    _inventoryGrid->addWidget(new QLabel(" Shield "),4,2,1,1,Qt::AlignCenter);
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(shieldName)),5,2,1,1,Qt::AlignCenter);
+
+
+    _inventoryGrid->addWidget(new QLabel(" Ring "),4,3,1,1,Qt::AlignCenter);
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(ringName)),5,3,1,1,Qt::AlignCenter);
+
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Total Capacity : "s+to_string(weightCapacity))),6,0,2,1);
+
+
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Remaining Capacity : "s+to_string(remainingCapacity))),6,2,2,1);
+
+
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Money : "s+to_string(money))),7,0,4,2,Qt::AlignBottom);
+
+
+    /// add widget showing how much money they got
+
+
+
+    // WRITE CODE HERE TO DELETE ALL IN INVENTORY DISPLAY AND ADD STUFF BACK IN
+}
+
+
 
 GameWidget::~GameWidget()
 {
     delete ui;
     delete _boardGrid;
     delete _command;
+    delete _boardContainer;
+    delete _gameOver;
+    delete _gameWon;
+    delete _inventoryGrid;
+    delete _inventoryContainer;
 }
+
+TileSprite::TileSprite(string fileName)
+{
+    setText(QString::fromStdString("<img src='../../assets/graphics/g_"s+fileName+".png' width='70' height='70' />"s));
+    setMinimumSize(70,70);
+}
+
