@@ -77,24 +77,35 @@ void GameWidget::keyPressEvent(QKeyEvent *event)
         QChar commandInit{_command->text().at(0)};///< Get the first character in the command
         _env->ReceiveCommand(commandInit);///< Have environment execute the command
 
-        ///If the command was to open the inventory
-        if(commandInit=='i')
-        {
-            _boardContainer->setVisible(false);///< Hide game board
-            _inventoryContainer->setVisible(true);///< Show inventory
-            UpdateInventory();///< Update the information in the inventory
+        /// If there are no more monsters on the board
+        if(false)//REPLACE false WITH A CONDITION FROM THE ENVIRONMENT
+            WinGame();///< Show Win message
+        /// Else If the player character's health is equal to 0
+        else if(false)//REPLACE false WITH A REFERENCE TO THE PLAYER'S HEALTH
+            LoseGame();///< Show Lose message
+        ///Else
+        else{
+            ///If the command was to open the inventory
+            if(commandInit=='i')
+            {
+                _boardContainer->setVisible(false);///< Hide game board
+                _inventoryContainer->setVisible(true);///< Show inventory
+                UpdateInventory();///< Update the information in the inventory
 
+            }
+            ///Else if the command was to show the board again
+            else if(commandInit=='l')
+            {
+                _inventoryContainer->setVisible(false);///< Hide inventory
+                _boardContainer->setVisible(true);///< Show Board
+            }
+            /// if the board is visisble
+            if(_boardContainer->isVisible())
+                // USE FUNCTION WHICH TAKES COORDINATES OF PLAYER ON THE BOARD HERE AND REPLACE THE 0'S WITH THE RESULTS OF THAT
+                UpdateBoard(0,0);///< Reset the grid (with the player character's coordinates) to reset the board's changes
         }
-        ///Else if the command was to show the board again
-        else if(commandInit=='l')
-        {
-            _inventoryContainer->setVisible(false);///< Hide inventory
-            _boardContainer->setVisible(true);///< Show Board
-        }
-        /// if the board is visisble
-        if(_boardContainer->isVisible())
-            // USE FUNCTION WHICH TAKES COORDINATES OF PLAYER ON THE BOARD HERE AND REPLACE THE 0'S WITH THE RESULTS OF THAT
-            UpdateBoard(0,0);///< Reset the grid (with the player character's coordinates) to reset the board's changes
+
+
 
         _command->setText("");///< Clear command field
     }
@@ -160,6 +171,8 @@ void GameWidget::UpdateInventory()
     /// Remove all previous information in the widget
     ClearGrid(_inventoryGrid);
 
+    ///< Retrieve player stats
+    // NOT IMPLEMENTED YET. EITHER HAVE THE DATA SAVED IN THE VARIABLES BELOW OR CHANGE THAT TO STH. ELSE
     string name{""};
     string race{""};
     int hp{0};
@@ -175,57 +188,68 @@ void GameWidget::UpdateInventory()
     int remainingCapacity{0};
     int money{0};
 
+    /// Basic stats
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Name : "s+name)),0,0,2,1);///< Add widget with player's name
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Race : "s+race)),0,2,2,1);///< Add widget with player's race
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Health : "s+to_string(hp))),1,0,1,4);///< Add widget for the player's current health
 
-
-    ///< Retrieve player stats
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Name : "s+name)),0,0,2,1);/// Add widget with player's name
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Race : "s+race)),0,2,2,1);/// Add widget with player's name
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Health : "s+to_string(hp))),1,0,1,4);/// Add widget for the player's current health
-
-    _inventoryGrid->addWidget(new QLabel(" Attack "),2,0,1,1,Qt::AlignCenter); /// add widgets for the attack, defense, attack chance and defense chance
+    /// Combat stats
+    _inventoryGrid->addWidget(new QLabel(" Attack "),2,0,1,1,Qt::AlignCenter);///< Add widgets for attack
     _inventoryGrid->addWidget(new QLabel(QString::fromStdString(to_string(atk))),3,0,1,1,Qt::AlignCenter);
 
-    _inventoryGrid->addWidget(new QLabel(" Defense "),2,1,1,1,Qt::AlignCenter);
+    _inventoryGrid->addWidget(new QLabel(" Defense "),2,1,1,1,Qt::AlignCenter);///< Add widgets for defense
     _inventoryGrid->addWidget(new QLabel(QString::fromStdString(to_string(def))),3,1,1,1,Qt::AlignCenter);
 
-    _inventoryGrid->addWidget(new QLabel(" Atk. chance "),2,2,1,1,Qt::AlignCenter);
+    _inventoryGrid->addWidget(new QLabel(" Atk. chance "),2,2,1,1,Qt::AlignCenter);///< Add widgets for attack chance
     _inventoryGrid->addWidget(new QLabel(QString::fromStdString(to_string(atkC)+"%")),3,2,1,1,Qt::AlignCenter);
 
-    _inventoryGrid->addWidget(new QLabel(" Def. chance "),2,3,1,1,Qt::AlignCenter);
+    _inventoryGrid->addWidget(new QLabel(" Def. chance "),2,3,1,1,Qt::AlignCenter);///< Add widgets for attack chance
     _inventoryGrid->addWidget(new QLabel(QString::fromStdString(to_string(defC)+"%")),3,3,1,1,Qt::AlignCenter);
 
-    _inventoryGrid->addWidget(new QLabel(" Weapon "),4,0,1,1,Qt::AlignCenter);/// add widgets for the weapon and current armor ( show none if no armor is equipped )
+    /// Equipped items
+    _inventoryGrid->addWidget(new QLabel(" Weapon "),4,0,1,1,Qt::AlignCenter);///< Add widgets for the currently equipped weapon
     _inventoryGrid->addWidget(new QLabel(QString::fromStdString(weaponName)),5,0,1,1,Qt::AlignCenter);
 
-    _inventoryGrid->addWidget(new QLabel(" Armor "),4,1,1,1,Qt::AlignCenter);
+    _inventoryGrid->addWidget(new QLabel(" Armor "),4,1,1,1,Qt::AlignCenter);///< Add widgets for the currently equipped armor
     _inventoryGrid->addWidget(new QLabel(QString::fromStdString(armorName)),5,1,1,1,Qt::AlignCenter);
 
-
-    _inventoryGrid->addWidget(new QLabel(" Shield "),4,2,1,1,Qt::AlignCenter);
+    _inventoryGrid->addWidget(new QLabel(" Shield "),4,2,1,1,Qt::AlignCenter);///< Add widgets for the currently equipped shield
     _inventoryGrid->addWidget(new QLabel(QString::fromStdString(shieldName)),5,2,1,1,Qt::AlignCenter);
 
-
-    _inventoryGrid->addWidget(new QLabel(" Ring "),4,3,1,1,Qt::AlignCenter);
+    _inventoryGrid->addWidget(new QLabel(" Ring "),4,3,1,1,Qt::AlignCenter);///< Add widgets for the currently equipped ring
     _inventoryGrid->addWidget(new QLabel(QString::fromStdString(ringName)),5,3,1,1,Qt::AlignCenter);
 
+    /// Weight capapcity
     _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Total Capacity : "s+to_string(weightCapacity))),6,0,2,1);
-
-
     _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Remaining Capacity : "s+to_string(remainingCapacity))),6,2,2,1);
 
-
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Money : "s+to_string(money))),7,0,4,2,Qt::AlignBottom);
-
-
-    /// add widget showing how much money they got
-
-
-
-    // WRITE CODE HERE TO DELETE ALL IN INVENTORY DISPLAY AND ADD STUFF BACK IN
+    /// Money
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Money : "s+to_string(money))),7,0,4,2,Qt::AlignBottom);///< Add widget for the ammount of money gained
 }
 
+/**
+ * @brief GameWidget::WinGame
+ */
+void GameWidget::WinGame()
+{
+    _inventoryContainer->setVisible(false);///< Hide inventory
+    _boardContainer->setVisible(false);///< Hide Board
+    _gameWon->setVisible(true);
+}
 
+/**
+ * @brief GameWidget::LoseGame
+ */
+void GameWidget::LoseGame()
+{
+    _inventoryContainer->setVisible(false);///< Hide inventory
+    _boardContainer->setVisible(false);///< Hide Board
+    _gameOver->setVisible(true);
+}
 
+/**
+ * @brief GameWidget::~GameWidget : destructor
+ */
 GameWidget::~GameWidget()
 {
     delete ui;
@@ -238,9 +262,13 @@ GameWidget::~GameWidget()
     delete _inventoryContainer;
 }
 
+/**
+ * @brief TileSprite::TileSprite : Class constructor
+ * @param fileName
+ */
 TileSprite::TileSprite(string fileName)
 {
-    setText(QString::fromStdString("<img src='../../assets/graphics/g_"s+fileName+".png' width='70' height='70' />"s));
+    setText(QString::fromStdString("<img src='../../assets/graphics/g_"s+fileName+".png' width='70' height='70' />"s));///< make label display an image
     setMinimumSize(70,70);
 }
 

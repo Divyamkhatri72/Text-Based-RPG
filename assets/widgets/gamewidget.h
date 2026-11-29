@@ -102,8 +102,18 @@ private:
 
     /**
      * @brief ClearGrid : Function used to clear a grid. Employed bith by the inventory and game board
-     */\
+     */
     void ClearGrid(QGridLayout *q);
+
+    /**
+     * @brief WinGame : Function which displays the win mesage when the player wins ( defeats all enemies on the board )
+     */
+    void WinGame();
+
+    /**
+     * @brief LoseGame : Function which displays the game over message ( player character is at 0 hp )
+     */
+    void LoseGame();
 };
 
 /**
