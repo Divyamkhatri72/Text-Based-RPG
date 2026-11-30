@@ -1,4 +1,4 @@
-/**
+    /**
  * @file environment.h
  * @author Radu Dimitrie Lecca
  * @brief ...
@@ -15,7 +15,7 @@
 #include "assets/entity/entity.h"
 #include "assets/environment/tilelist.h"
 #include "qobject.h"
-
+#include <random>
 #include <vector>
 
 using namespace std;
@@ -31,7 +31,7 @@ public:
      * @brief Environment : Constructor. Might need to be deleted from entity.cpp and have it not require a pointer to the player
      * @param p
      */
-    explicit Environment(shared_ptr<Player> p=nullptr);
+    Environment();
 
     /**
      * @brief ReceiveCommand: Function which retrieves text input from the game's UI and executes as a command.
@@ -44,12 +44,12 @@ public:
 
     bool *IsDayTime();    /// Returns the address for the boolean that dictates whether it is day or night
     /**
-     * @brief setGridSize : Used to generate the grid board after instantiation. it is used because the environment is initialized in the main function, before the menu opens.
+     * @brief generateMap : Used to generate the map after instantiation. it is used because the environment is initialized in the main function, before the menu opens.
      * This function is used when submitting the dimensions of the board.
      * @param x : width
      * @param y : height
      */
-    void setGridSize(int x, int y);
+    void generateMap(int length, int width);
 
     int Width();
     int Height();
@@ -74,8 +74,9 @@ public:
 
 private:
 
-    int _width;
-    int _height;
+    int _x, _y;
+    mt19937 _rng;
+
     /**
      * @brief _nrOfMoves : used to determine how many moves/ commands the player has set. Usedin calculating the day/ night cycle
      */

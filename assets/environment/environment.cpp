@@ -14,14 +14,12 @@
  * @brief Environment::Environment : Constructor for the environment
  * @param p
  */
-Environment::Environment(shared_ptr<Player> p)
+Environment::Environment():
+     _rng(random_device{}()), _nrOfMoves(0),
+    _isDaytime(true)
 {
-    _player=p;
-}
-bool *Environment::IsDayTime(){
-    return &_isDaytime;
-}
 
+}
 /**
  * @brief Environment::ReceiveCommand
  * @param c : command
@@ -89,98 +87,45 @@ void Environment::ReceiveCommand(QChar c)
  * @param x : width
  * @param y : height
  */
-void Environment::setGridSize(int x, int y)
+
+void Environment::generateMap(int length, int width)
 {
-    mt19937 _randomEngine(std::time(nullptr)); /// Random number generator
-    uniform_int_distribution<int> entityType{0, 2}; /// Random number between 0 and 2, 0- empty space, 1- item , 2 - enemy
-    uniform_int_distribution<int> itemVariation{0, 5};/// Uniform distributor, outputs a random number between 0-5, used to determine which items will appear on the board
-    uniform_int_distribution<int> raceVariation{0, 5};/// Uniform distributor, outputs a random number between 0-5, used to determine the race of each enemy on the board
+    _gameGrid.clear();
+    _enemies.clear();
 
-    /// assign private reference values for the size of the board
-    _width=x;
-    _height=y;
+    // length = tiles per row (columns), width = number of rows
+    for(int row = 0; row < width; row++){
+        TileList list(make_shared<Entity>(_barrier),width);
 
-    /// Add a set number ( change x to something else ) of randomly selected items
-    for(int i=0;i<x;i++)
-    {
-        Item newItem{static_cast<ItemType>(itemVariation(_randomEngine))};
-        _items.push_back(newItem);
-    }
+        for(int col = 0; col < length; col++){
+            int roll = _rng() % 10;
+            shared_ptr<Entity> content;
 
-
-    /// Add a set number ( change x to something else ) of randomly selected items
-    for(int i=0;i<x;i++)
-    {
-        Character newEnemy{static_cast<Race>(raceVariation(_randomEngine)),make_shared<bool>(_isDaytime)};
-        _enemies.push_back(newEnemy);
-    }
-
-    int addedEnemies{0};/// counter for how many enemies from the environment's memory were already added to the board, used to prevent two nodes from pointing to the same enemy
-    int addedItems{0};/// counter for how many items from the environment's memory were already added to the board, used to prevent two nodes from pointing to the same item
-
-    /// For every row of items in the grid
-    for(int i=0;i<x; i++)
-    {
-        /// New row, must be cleared at the end of the loop
-        TileList t;
-        /// for every collumn in the row
-        for( int j=0;j<y;j++)
-        {
-            /// switch for one of three random options for an item
-            switch (entityType(_randomEngine)) {
-            ///empty space
-            case 0:
-                ///Add empty space
-                t.Add(make_shared<Entity>(_empty));
-                break;
-            /// item
-            case 1:
-                ///if there are still items to be added
-                if(addedItems<static_cast<int>(_items.size()))
-                {
-                    /// add a node pointing to that item
-                    t.Add(make_shared<Item>(_items[addedItems]));
-                    ///count item as added
-                    addedItems++;
-                }
-                ///else
-                else
-                    ///Add empty space
-                     t.Add(make_shared<Entity>(_empty));
-                break;
-
-            //enemy
-            case 2:
-                ///if there are still enemies to be added
-                if(addedEnemies<static_cast<int>(_enemies.size()))
-                {
-                    ///add a node pointing to that enemy
-                    t.Add(make_shared<Character>(_enemies[addedEnemies]));
-                    ///count enemy as placed on the board
-                    addedEnemies++;
-                }
-                else
-                    ///Add empty space
-                    t.Add(make_shared<Entity>(_empty));
-                break;
-            default:
-                break;
+            if(roll < 4){
+                content = nullptr;   // 0-3: empty (40%)
             }
-        }
-        ///if there is a row already present
-        if(i>0)
-        {
-            ///Attach new row as below the current one
-            _gameGrid[i-1].BindBelow(t);
+            else if(roll < 7){       // 4-6: enemy (30%)
+                Race race = static_cast<Race>(_rng() % 5);
+                Character enemy =*new Character(race,make_shared<bool>(_isDaytime));
+                _enemies.push_back(enemy);
+                content = make_shared<Entity>(_enemies.back());
+            }
+            else{                    // 7-9: item (30%)
+                ItemType type = static_cast<ItemType>(_rng() % 8);
+                Item item{type};
+                _items.push_back(item);
+                content = make_shared<Entity>(_items.back());
+            }
+            list._list[col].content=content;
 
         }
-        ///Add row to the grid
-        _gameGrid.push_back(t); /// < PLEASE ADD FLAG FOR WHEN ROW IS NOT THE SAME LENGTH AS THE PREVIOUS ONES
-        /// may need to clear the 't' tilelist row before the for loop starts again. May need testing
+        _gameGrid.push_back(list);
     }
 
-    /// Assign the node in the middle of the board to the player character
-    _gameGrid[_width/2].OverrideAt(_height/2,_player);
+    // Link each row to the one below it
+    for(int row = 0; row + 1 < width; row++){
+        _gameGrid[row].BindBelow(_gameGrid[row + 1]);
+    }
 }
 
 /**
@@ -200,11 +145,9 @@ void Environment::PlacePlayer(shared_ptr<Player> p)
  */
 shared_ptr<Entity> Environment::getTileEntity( int x, int y)
 {
-    if((x<_width && x>0)
-        &&
-        (y<_height && y>0))
+    if((x<_x && x>=0) && (y<_y && y>=0))
     {
-        return _gameGrid[x].GetEntityFromIndex(y);
+        return _gameGrid[x]._list[y].content;
     }
     else
         return nullptr;
@@ -214,7 +157,7 @@ shared_ptr<Entity> Environment::getTileEntity( int x, int y)
  * @return integer value
  */
 int Environment::Width(){
-    return _width;
+    return _x;
 }
 
 /**
@@ -222,5 +165,5 @@ int Environment::Width(){
  * @return integer value
  */
 int Environment::Height(){
-    return _height;
+    return _y;
 }

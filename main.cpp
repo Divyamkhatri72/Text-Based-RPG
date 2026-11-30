@@ -3,7 +3,6 @@
 #include "assets/widgets/characterselect.h"
 #include "assets/widgets/gamewidget.h"
 #include <QApplication>
-#include <ctime>
 #include <memory>
 
 
