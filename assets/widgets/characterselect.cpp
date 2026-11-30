@@ -19,12 +19,9 @@ CharacterSelect::CharacterSelect(QWidget *parent,BoardSetup *b, shared_ptr<Playe
     ///< Setup instructional label
     _l1=new QLabel(this);
     _l1->setText("What is your name?");
-    _l1->move(10,10);
+    _l1->setAlignment(Qt::AlignCenter);
 
 
-    ///< Setup field where player imputs their character's name
-    _name=new QLineEdit(this);
-    _name->move(10,30);
 
     ///< Setup instructional label
     _l2=new QLabel(this);
@@ -32,25 +29,45 @@ CharacterSelect::CharacterSelect(QWidget *parent,BoardSetup *b, shared_ptr<Playe
     _l2->setAlignment(Qt::AlignCenter);
     _l2->setMaximumWidth(250);
     _l2->setWordWrap(true);
-    _l2->move(10,60);
 
     ///< Setup combobox with race options for the player
     _raceSelect=new QComboBox(this);
-    _raceSelect->addItem(" Human");
+    _raceSelect->addItem("Human");
     _raceSelect->addItem("Elf");
     _raceSelect->addItem("Dwarf");
     _raceSelect->addItem("Hobbit");
     _raceSelect->addItem("Orc");
-    _raceSelect->move(10,100);
 
     ///< Setup button which assigns the function to move to the next step of the process
     _nextBttn=new QPushButton(this);
     connect(_nextBttn,&QPushButton::pressed,this,&CharacterSelect::Next);///< Assigns Next to execute when the button is pressed
+    _nextBttn->setEnabled(false);
     _nextBttn->setText("Proceed");
-    _nextBttn->move(10,150);
+
+
+    ///< Setup field where player imputs their character's name
+    _name=new QLineEdit(this);
+    connect(_name,&QLineEdit::textChanged,this,&CharacterSelect::AllowNext);///< Assign AllowNext to execute when the user tyoes a name
+
+    ///< Setup picture showcasing the player character
+    _picture=new QLabel(this);
+    _picture->setText(QString::fromStdString("<img src='../../assets/graphics/portraits/portrait_Human.png' width='100'/>"s));
+    _picture->setMinimumWidth(100);
+    connect(_raceSelect,&QComboBox::currentIndexChanged,this,&CharacterSelect::SwitchPortrait);///< Assign SwitchPortrait to execute when the player changes the race they selected
+
+    ///<Setup vertical box layout to arrange all the elements of the widget
+    _Layout=new QGridLayout(this);
+    _Layout->addWidget(_picture,0,0,5,1,Qt::AlignLeft);
+    _Layout->addWidget(_l1,0,1,1,1);
+    _Layout->addWidget(_name,1,1,1,1);
+    _Layout->addWidget(_l2,2,1,1,1);
+    _Layout->addWidget(_raceSelect,3,1,1,1);
+    _Layout->addWidget(_nextBttn,4,1,1,1);
+
+    this->setLayout(_Layout);///< Assign as the widget's layout
 
     ///< Set the size to fixed dimensions
-    this->setFixedSize(150,210);
+    this->setFixedSize(300,230);
 
     ///< Setup the Ui with the given settings
     ui->setupUi(this);
@@ -66,9 +83,30 @@ void CharacterSelect::Next()
     this->close();///< Close this window
 }
 
+/**
+ * @brief CharacterSelect::AllowNext
+ */
+void CharacterSelect::AllowNext()
+{
+    if(_name->text()!="")
+        _nextBttn->setEnabled(true);
+    else
+        _nextBttn->setEnabled(false);
+
+}
+/**
+ * @brief CharacterSelect::closeEvent
+ * @param event
+ */
 void CharacterSelect::closeEvent(QCloseEvent *event)
 { event->accept(); }
 
+/**
+ * @brief CharacterSelect::SwitchPortrait
+ */
+void CharacterSelect::SwitchPortrait(){
+    _picture->setText(QString::fromStdString("<img src='../../assets/graphics/portraits/portrait_"s+_raceSelect->currentText().toStdString()+".png' width='100'/>"s));
+}
 /**
  * @brief CharacterSelect::~CharacterSelect : destructor
  */
@@ -81,4 +119,6 @@ CharacterSelect::~CharacterSelect()
     delete _nextBttn;
     delete _l1;
     delete _l2;
+    delete _Layout;
+    delete _picture;
 }

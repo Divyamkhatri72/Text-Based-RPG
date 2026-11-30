@@ -17,24 +17,17 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e)
     ///< Setup field for text commands
     _command=new QLineEdit(this);
     _command->setPlaceholderText("Type your commands here...");
-    _command->setMinimumWidth(400);
-    _command->move(10,440);
+    _command->setMinimumWidth(350);
 
     ///< Setup board grid
     _boardGrid=new QGridLayout();
-    _boardGrid->setRowStretch(0|1|2|3|4,0);
-    _boardGrid->setColumnStretch(0|1|2|3|4,0);
-    _boardGrid->setRowMinimumHeight(0|1|2|3|4,70);
-    _boardGrid->setColumnMinimumWidth(0|1|2|3|4,70);
-    _boardGrid->setSpacing(0);
-    _boardGrid->setAlignment(Qt::AlignCenter);
 
     ///< Setup grid container in which the grid will be displayed
     _boardContainer=new QGroupBox(this);
     _boardContainer->setLayout(_boardGrid);
-    _boardContainer->setMinimumSize(400,400);
-    _boardContainer->move(10,10);
+    _boardContainer->setFixedSize(350,350);
     _boardContainer->setVisible(true);
+
 
     ///< Set Layout for inventory display
     _inventoryGrid=new QGridLayout(this);
@@ -42,8 +35,7 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e)
     ///< Set container for inventory layout
     _inventoryContainer=new QGroupBox(this);
     _inventoryContainer->setLayout(_inventoryGrid);
-    _inventoryContainer->setMinimumSize(400,400);
-    _inventoryContainer->move(10,10);
+    _inventoryContainer->setMinimumSize(350,350);
     _inventoryContainer->setVisible(false);
 
     ///< Setup game over message
@@ -58,8 +50,20 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e)
     _gameWon->move(200,200);
     _gameWon->setVisible(false);
 
+
+    _Layout=new QVBoxLayout(this);
+
+    _Layout->addWidget(_boardContainer);
+    _Layout->addWidget(_inventoryContainer);
+    _Layout->addWidget(_gameWon);
+    _Layout->addWidget(_gameOver);
+    _Layout->addWidget(_command);
+
+
+
+
     ///< Set the size to fixed dimensions
-    this->setFixedSize(420,480);
+    this->setFixedSize(370,480);
     ///< Setup the Ui with the given settings
     ui->setupUi(this);
 }
@@ -103,9 +107,6 @@ void GameWidget::keyPressEvent(QKeyEvent *event)
                 // USE FUNCTION WHICH TAKES COORDINATES OF PLAYER ON THE BOARD HERE AND REPLACE THE 0'S WITH THE RESULTS OF THAT
                 UpdateBoard(0,0);///< Reset the grid (with the player character's coordinates) to reset the board's changes
         }
-
-
-
         _command->setText("");///< Clear command field
     }
 }
@@ -145,22 +146,21 @@ void GameWidget::UpdateBoard(int initX, int initY)
             /// If the coordinates are not out of bounds
             if ((i&j)>=0 && i<_env->Width() && j<_env->Height())
             {
-                _boardGrid->addWidget(new TileSprite("tile"),i%5,j%5,1,1,Qt::AlignHCenter);///< Draw a grid tile for each valid tilenode
+                _boardGrid->addWidget(new TileSprite("tile"),i%5,j%5,1,1);///< Draw a grid tile for each valid tilenode
 
-                //CAUSES ERROR. REWRITE
                 auto occupant=_env->getTileEntity(i,j);///< Get the entity placed on that
 
                 if(typeid(occupant).name()==typeid(shared_ptr<Item>).name()) ///< If the tileNode is occupied by an item
-                    _boardGrid->addWidget(new TileSprite("item"),i%5,j%5,1,1,Qt::AlignHCenter); ///< draw the item Icon
+                    _boardGrid->addWidget(new TileSprite("item"),i%5,j%5,1,1); ///< draw the item Icon
                 else if(typeid(occupant).name()==typeid(shared_ptr<Character>).name())///< Else if it's a character
                 {
                     ///< Get the character's race
                     ///< switch based on said race do draw the associated sprite
-                    _boardGrid->addWidget(new TileSprite("orc"),i%5,j%5,1,1,Qt::AlignHCenter);//no definitive method to get the race of the character
+                    _boardGrid->addWidget(new TileSprite("orc"),i%5,j%5,1,1);//no definitive method to get the race of the character
                 }
             }
         }
-    _boardGrid->addWidget(new TileSprite("p"),initX%5,initY%5,1,1,Qt::AlignHCenter);///< draw a marker at the original coordinates
+    _boardGrid->addWidget(new TileSprite("p"),initX%5,initY%5,1,1);///< draw a marker at the original coordinates
 }
 
 /**
@@ -268,7 +268,7 @@ GameWidget::~GameWidget()
  */
 TileSprite::TileSprite(string fileName)
 {
-    setText(QString::fromStdString("<img src='../../assets/graphics/g_"s+fileName+".png' width='70' height='70' />"s));///< make label display an image
+    setText(QString::fromStdString("<img src='../../assets/graphics/board/g_"s+fileName+".png' width='70' height='70' />"s));///< make label display an image
     setMinimumSize(70,70);
 }
 
