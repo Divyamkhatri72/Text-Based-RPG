@@ -319,6 +319,7 @@ DIST          = /home/uberus/Qt/6.11.2/gcc_64/mkspecs/features/spec_pre.prf \
 		../../assets/entity/item.h \
 		../../assets/environment/environment.h \
 		../../assets/environment/tilelist.h \
+		../../assets/environment/tilenode.h \
 		../../assets/widgets/boardsetup.h \
 		../../assets/widgets/gamewidget.h \
 		../../assets/widgets/characterselect.h ../../assets/entity/entity.cpp \
@@ -843,7 +844,7 @@ distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents /home/uberus/Qt/6.11.2/gcc_64/mkspecs/features/data/dummy.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents ../../assets/entity/entity.h ../../assets/entity/character.h ../../assets/entity/item.h ../../assets/environment/environment.h ../../assets/environment/tilelist.h ../../assets/widgets/boardsetup.h ../../assets/widgets/gamewidget.h ../../assets/widgets/characterselect.h $(DISTDIR)/
+	$(COPY_FILE) --parents ../../assets/entity/entity.h ../../assets/entity/character.h ../../assets/entity/item.h ../../assets/environment/environment.h ../../assets/environment/tilelist.h ../../assets/environment/tilenode.h ../../assets/widgets/boardsetup.h ../../assets/widgets/gamewidget.h ../../assets/widgets/characterselect.h $(DISTDIR)/
 	$(COPY_FILE) --parents ../../assets/entity/entity.cpp ../../assets/entity/character.cpp ../../assets/entity/item.cpp ../../assets/environment/environment.cpp ../../assets/environment/tilelist.cpp ../../assets/widgets/boardsetup.cpp ../../assets/widgets/gamewidget.cpp ../../assets/widgets/characterselect.cpp ../../main.cpp $(DISTDIR)/
 	$(COPY_FILE) --parents ../../assets/widgets/boardsetup.ui ../../assets/widgets/gamewidget.ui ../../assets/widgets/characterselect.ui $(DISTDIR)/
 
@@ -887,6 +888,7 @@ moc_boardsetup.cpp: ../../assets/widgets/boardsetup.h \
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
 		../../assets/environment/tilelist.h \
+		../../assets/environment/tilenode.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
@@ -1117,6 +1119,7 @@ moc_gamewidget.cpp: ../../assets/widgets/gamewidget.h \
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
 		../../assets/environment/tilelist.h \
+		../../assets/environment/tilenode.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
@@ -1346,6 +1349,7 @@ moc_characterselect.cpp: ../../assets/widgets/characterselect.h \
 		../../assets/widgets/gamewidget.h \
 		../../assets/environment/environment.h \
 		../../assets/environment/tilelist.h \
+		../../assets/environment/tilenode.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
@@ -1806,6 +1810,7 @@ environment.o: ../../assets/environment/environment.cpp ../../assets/environment
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
 		../../assets/environment/tilelist.h \
+		../../assets/environment/tilenode.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
@@ -1919,7 +1924,8 @@ environment.o: ../../assets/environment/environment.cpp ../../assets/environment
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o environment.o ../../assets/environment/environment.cpp
 
 tilelist.o: ../../assets/environment/tilelist.cpp ../../assets/environment/tilelist.h \
-		../../assets/entity/entity.h
+		../../assets/entity/entity.h \
+		../../assets/environment/tilenode.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o tilelist.o ../../assets/environment/tilelist.cpp
 
 boardsetup.o: ../../assets/widgets/boardsetup.cpp ../../assets/widgets/boardsetup.h \
@@ -1929,6 +1935,7 @@ boardsetup.o: ../../assets/widgets/boardsetup.cpp ../../assets/widgets/boardsetu
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
 		../../assets/environment/tilelist.h \
+		../../assets/environment/tilenode.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
@@ -2162,6 +2169,7 @@ gamewidget.o: ../../assets/widgets/gamewidget.cpp ../../assets/widgets/gamewidge
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
 		../../assets/environment/tilelist.h \
+		../../assets/environment/tilenode.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
@@ -2390,6 +2398,7 @@ characterselect.o: ../../assets/widgets/characterselect.cpp ../../assets/widgets
 		../../assets/widgets/gamewidget.h \
 		../../assets/environment/environment.h \
 		../../assets/environment/tilelist.h \
+		../../assets/environment/tilenode.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \
@@ -2632,6 +2641,7 @@ main.o: ../../main.cpp ../../assets/environment/environment.h \
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
 		../../assets/environment/tilelist.h \
+		../../assets/environment/tilenode.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobjectdefs.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qnamespace.h \

@@ -93,6 +93,9 @@ void Environment::generateMap(int length, int width)
     _gameGrid.clear();
     _enemies.clear();
 
+    _x=length;
+    _y=width;
+
     // length = tiles per row (columns), width = number of rows
     for(int row = 0; row < width; row++){
         TileList list(make_shared<Entity>(_barrier),width);
@@ -119,12 +122,14 @@ void Environment::generateMap(int length, int width)
             list._list[col].content=content;
 
         }
+        if(_gameGrid.size()>0)
+            _gameGrid.back().BindBelow(list);
         _gameGrid.push_back(list);
     }
 
     // Link each row to the one below it
     for(int row = 0; row + 1 < width; row++){
-        _gameGrid[row].BindBelow(_gameGrid[row + 1]);
+   //     _gameGrid[row].BindBelow(_gameGrid[row + 1]);
     }
 }
 
@@ -145,7 +150,7 @@ void Environment::PlacePlayer(shared_ptr<Player> p)
  */
 shared_ptr<Entity> Environment::getTileEntity( int x, int y)
 {
-    if((x<_x && x>=0) && (y<_y && y>=0))
+    if((x<_x && x>0) && (y<_y && y>0))
     {
         return _gameGrid[x]._list[y].content;
     }

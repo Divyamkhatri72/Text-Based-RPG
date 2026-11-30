@@ -41,7 +41,7 @@ int TileList::GetIndexForContent(shared_ptr<Entity> e)
 
 void TileList::BindBelow(TileList t)
 {
-    if(t._list.size()==this->_list.size())
+    if(t._list.size()==_list.size())
     {
         for (int i=0;i<static_cast<int>(_list.size());i++)
         {

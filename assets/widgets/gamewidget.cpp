@@ -38,7 +38,6 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e)
 
     ///< Set Layout for inventory display
     _inventoryGrid=new QGridLayout(this);
-    UpdateInventory();
 
     ///< Set container for inventory layout
     _inventoryContainer=new QGroupBox(this);
@@ -148,6 +147,7 @@ void GameWidget::UpdateBoard(int initX, int initY)
             {
                 _boardGrid->addWidget(new TileSprite("tile"),i%5,j%5,1,1,Qt::AlignHCenter);///< Draw a grid tile for each valid tilenode
 
+                //CAUSES ERROR. REWRITE
                 auto occupant=_env->getTileEntity(i,j);///< Get the entity placed on that
 
                 if(typeid(occupant).name()==typeid(shared_ptr<Item>).name()) ///< If the tileNode is occupied by an item
