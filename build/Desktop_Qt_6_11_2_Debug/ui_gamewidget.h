@@ -32,7 +32,7 @@ public:
 
     void retranslateUi(QWidget *GameWidget)
     {
-        GameWidget->setWindowTitle(QCoreApplication::translate("GameWidget", "Form", nullptr));
+        GameWidget->setWindowTitle(QCoreApplication::translate("GameWidget", "The lands are not yours", nullptr));
     } // retranslateUi
 
 };

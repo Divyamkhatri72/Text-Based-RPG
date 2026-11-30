@@ -64,9 +64,23 @@ private:
      */
     QPushButton *_startBttn;
 
+    /**
+     * @brief _l : Label with instructional text
+     */
     QLabel *_l;
+
+    /**
+     * @brief _g : Pointer to the game window
+     */
     GameWidget * _g;
+
+    /**
+     * @brief _env : Pointer to the environment of the game. Used to set the size of the game board
+     */
     shared_ptr<Environment> _env;
+    /**
+     * @brief _p : Pointer to the player. Used to initialize the player's position in the environment
+     */
     shared_ptr<Player> _p;
 
 };

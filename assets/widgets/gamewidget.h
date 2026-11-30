@@ -2,14 +2,16 @@
 #define GAMEWIDGET_H
 
 #include "assets/environment/environment.h"
+#include "qlabel.h"
 #include "qlineedit.h"
 #include <QWidget>
 #include <QGridLayout>
+#include <QGraphicsScene>
+#include <QGroupBox>
 
 namespace Ui {
 class GameWidget;
 }
-
 /**
  * @brief The GameWidget class : Class for the widget window used to display the game
  */
@@ -31,6 +33,10 @@ public:
      */
     GameWidget(QWidget *parent=nullptr,shared_ptr<Environment> e=nullptr);
     /**
+     * @brief UpdateBoard : Function which refreshes the grid displayed on the board. Used to update the visuals every time the player inputs a command
+     */
+    void UpdateBoard(int initX, int initY);
+    /**
     * @brief ~GameWidget : Destructor. Here, all the regular pointers used in the function are deleted once the popup closes
     */
     ~GameWidget();
@@ -40,10 +46,7 @@ protected:
      * @param event
      */
     void keyPressEvent(QKeyEvent *event) override;
-    /**
-     * @brief ResetBoard : Function which refreshes the grid displayed on the board. Used to update the visuals every time the player inputs a command
-     */
-    void ResetBoard();
+
 
 private:
     /**
@@ -54,6 +57,21 @@ private:
      * @brief _boardGrid : Grid layout component used for displaying the player and any tiles next to them
      */
     QGridLayout *_boardGrid;
+    /**
+     * @brief _boardContainer : Container for the board grid. Used to control when the grid is visible and how it is positioned on the board
+     */
+    QGroupBox *_boardContainer;
+
+    /**
+     * @brief _inventoryGrid : Grid with labels that display the player's stats and equipment. It is only visible when the player inputs a certain command in the terminal
+     */
+    QGridLayout *_inventoryGrid;
+
+    /**
+     * @brief _inventoryContainer: Container for the inventory display. Used to control where the inventory menu is positioned and its visibility.
+     */
+    QGroupBox *_inventoryContainer;
+
     /**
      * @brief _command :  Line edit input in which the player types text commands
      */
@@ -67,23 +85,45 @@ private:
      */
     shared_ptr<Player> _p;
 
+    /**
+     * @brief _gameOver : Label which is only visible when the player loses
+     */
+    QLabel *_gameOver;
 
     /**
-     * @brief DrawTileFor : function used for drawing the entity at certain coordinates in the grid at certain coordinates on the board grid
-     * @param envX : x coordinate of the entity in the grid
-     * @param envY : y coordinate of the entity in the grid
-     * @param gridX : x coordinate on the grid at which the entity will be displayed
-     * @param gridY : y coordinate on the grid at which the entity will be displayed
+     * @brief _gameWon : Label which is only visible when the player wins
      */
-    void DrawTileFor(int envX, int envY,int gridX, int gridY);
+    QLabel *_gameWon;
+
     /**
-     * @brief DrawNeighborsOf: function used to draw the entity and ones that are to the left and right of it. Used to easily draw the tiles in the grid view when the player character's position is known
-     * @param envX : x coordinate of the main entity in the grid
-     * @param envY : y coordinate of the main entity in the grid
-     * @param gridX : x coordinate on the grid at which the main entity will be displayed
-     * @param gridY : y coordinate on the grid at which the main entity will be displayed
+     * @brief UpdateInventory : Function which refreshes the player's stats on the board. Executed when the inventory opens.
      */
-    void DrawNeighborsOf(int envX, int envY,int gridInitX, int gridInitY);
+    void UpdateInventory();
+
+    /**
+     * @brief ClearGrid : Function used to clear a grid. Employed bith by the inventory and game board
+     */
+    void ClearGrid(QGridLayout *q);
+
+    /**
+     * @brief WinGame : Function which displays the win mesage when the player wins ( defeats all enemies on the board )
+     */
+    void WinGame();
+
+    /**
+     * @brief LoseGame : Function which displays the game over message ( player character is at 0 hp )
+     */
+    void LoseGame();
 };
+
+/**
+ * @brief The TileSprite class : Custom class for the tiles displayed in the Game window. Implemented to make it easier for tiles to be generated.
+ */
+class TileSprite: public QLabel
+{
+public:
+    TileSprite( string fileName);
+};
+
 
 #endif // GAMEWIDGET_H

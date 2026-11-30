@@ -32,7 +32,7 @@ public:
 
     void retranslateUi(QWidget *CharacterSelect)
     {
-        CharacterSelect->setWindowTitle(QCoreApplication::translate("CharacterSelect", "Form", nullptr));
+        CharacterSelect->setWindowTitle(QCoreApplication::translate("CharacterSelect", "Who are you?", nullptr));
     } // retranslateUi
 
 };

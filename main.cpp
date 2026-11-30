@@ -34,7 +34,9 @@ int main(int argc, char *argv[])
     ///  and to the game board setup menu to open it afterwards.
     CharacterSelect c{nullptr,&b,P};
 
+    ///Start the setup process with setting up the player character
     c.show();
 
+    ///Opens window
     return QApplication::exec();
 }
