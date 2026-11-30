@@ -182,3 +182,11 @@ void Player::pickUp(Item& item){
     this->_inventory.push_back(item);
     item.onRemove();
 }
+
+void Player::defeat(){
+
+}
+void Player::onRemove()
+{
+
+}
