@@ -49,7 +49,6 @@ public:
     void SetDetails(Race race, string name);
     void onRemove();
     void pickUp(Item& item);
-    void move(int direction);
     void victory(Character& enemy);
     void defeat();
 

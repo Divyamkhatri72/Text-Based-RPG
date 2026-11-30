@@ -60,7 +60,7 @@ void BoardSetup::Start(){
     ///If both the width and height are larger than 0
     if(_xInput->text().toInt()>0 && _yInput->text().toInt()>0)
     {
-        _env->setGridSize(x,y);///<< Set up the environment's grid with these coordinates
+        _env->generateMap(x,y);///<< Set up the environment's grid with these coordinates
         _g->show();///< Start game
         this->close();///< Close this window
    }

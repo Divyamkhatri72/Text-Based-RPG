@@ -56,7 +56,7 @@ SOURCES       = ../../assets/entity/entity.cpp \
 		../../assets/entity/character.cpp \
 		../../assets/entity/item.cpp \
 		../../assets/environment/environment.cpp \
-		../../assets/environment/tilenode.cpp \
+		../../assets/environment/tilelist.cpp \
 		../../assets/widgets/boardsetup.cpp \
 		../../assets/widgets/gamewidget.cpp \
 		../../assets/widgets/characterselect.cpp \
@@ -67,7 +67,7 @@ OBJECTS       = entity.o \
 		character.o \
 		item.o \
 		environment.o \
-		tilenode.o \
+		tilelist.o \
 		boardsetup.o \
 		gamewidget.o \
 		characterselect.o \
@@ -154,6 +154,7 @@ DIST          = /usr/lib/x86_64-linux-gnu/qt6/mkspecs/features/spec_pre.prf \
 		../../assets/entity/character.h \
 		../../assets/entity/item.h \
 		../../assets/environment/environment.h \
+		../../assets/environment/tilelist.h \
 		../../assets/environment/tilenode.h \
 		../../assets/widgets/boardsetup.h \
 		../../assets/widgets/gamewidget.h \
@@ -161,7 +162,7 @@ DIST          = /usr/lib/x86_64-linux-gnu/qt6/mkspecs/features/spec_pre.prf \
 		../../assets/entity/character.cpp \
 		../../assets/entity/item.cpp \
 		../../assets/environment/environment.cpp \
-		../../assets/environment/tilenode.cpp \
+		../../assets/environment/tilelist.cpp \
 		../../assets/widgets/boardsetup.cpp \
 		../../assets/widgets/gamewidget.cpp \
 		../../assets/widgets/characterselect.cpp \
@@ -351,8 +352,8 @@ distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents /usr/lib/x86_64-linux-gnu/qt6/mkspecs/features/data/dummy.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents ../../assets/entity/entity.h ../../assets/entity/character.h ../../assets/entity/item.h ../../assets/environment/environment.h ../../assets/environment/tilenode.h ../../assets/widgets/boardsetup.h ../../assets/widgets/gamewidget.h ../../assets/widgets/characterselect.h $(DISTDIR)/
-	$(COPY_FILE) --parents ../../assets/entity/entity.cpp ../../assets/entity/character.cpp ../../assets/entity/item.cpp ../../assets/environment/environment.cpp ../../assets/environment/tilenode.cpp ../../assets/widgets/boardsetup.cpp ../../assets/widgets/gamewidget.cpp ../../assets/widgets/characterselect.cpp ../../main.cpp $(DISTDIR)/
+	$(COPY_FILE) --parents ../../assets/entity/entity.h ../../assets/entity/character.h ../../assets/entity/item.h ../../assets/environment/environment.h ../../assets/environment/tilelist.h ../../assets/environment/tilenode.h ../../assets/widgets/boardsetup.h ../../assets/widgets/gamewidget.h ../../assets/widgets/characterselect.h $(DISTDIR)/
+	$(COPY_FILE) --parents ../../assets/entity/entity.cpp ../../assets/entity/character.cpp ../../assets/entity/item.cpp ../../assets/environment/environment.cpp ../../assets/environment/tilelist.cpp ../../assets/widgets/boardsetup.cpp ../../assets/widgets/gamewidget.cpp ../../assets/widgets/characterselect.cpp ../../main.cpp $(DISTDIR)/
 	$(COPY_FILE) --parents ../../assets/widgets/boardsetup.ui ../../assets/widgets/gamewidget.ui ../../assets/widgets/characterselect.ui $(DISTDIR)/
 
 
@@ -389,12 +390,12 @@ compiler_moc_header_make_all: moc_boardsetup.cpp moc_gamewidget.cpp moc_characte
 compiler_moc_header_clean:
 	-$(DEL_FILE) moc_boardsetup.cpp moc_gamewidget.cpp moc_characterselect.cpp
 moc_boardsetup.cpp: ../../assets/widgets/boardsetup.h \
-		../../assets/widgets/characterselect.h \
 		../../assets/widgets/gamewidget.h \
 		../../assets/environment/environment.h \
 		../../assets/entity/character.h \
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
+		../../assets/environment/tilelist.h \
 		../../assets/environment/tilenode.h \
 		moc_predefs.h \
 		/usr/lib/qt6/libexec/moc
@@ -405,17 +406,20 @@ moc_gamewidget.cpp: ../../assets/widgets/gamewidget.h \
 		../../assets/entity/character.h \
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
+		../../assets/environment/tilelist.h \
 		../../assets/environment/tilenode.h \
 		moc_predefs.h \
 		/usr/lib/qt6/libexec/moc
 	/usr/lib/qt6/libexec/moc $(DEFINES) --include /home/rexnar/Text-Based-RPG/build/advance_programming_Debug/moc_predefs.h -I/usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -I/home/rexnar/Text-Based-RPG -I/usr/include/x86_64-linux-gnu/qt6 -I/usr/include/x86_64-linux-gnu/qt6/QtWidgets -I/usr/include/x86_64-linux-gnu/qt6/QtGui -I/usr/include/x86_64-linux-gnu/qt6/QtCore -I. -I/usr/include/c++/16 -I/usr/include/x86_64-linux-gnu/c++/16 -I/usr/include/c++/16/backward -I/usr/lib/gcc/x86_64-linux-gnu/16/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../assets/widgets/gamewidget.h -o moc_gamewidget.cpp
 
 moc_characterselect.cpp: ../../assets/widgets/characterselect.h \
-		../../assets/widgets/gamewidget.h \
-		../../assets/environment/environment.h \
 		../../assets/entity/character.h \
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
+		../../assets/widgets/boardsetup.h \
+		../../assets/widgets/gamewidget.h \
+		../../assets/environment/environment.h \
+		../../assets/environment/tilelist.h \
 		../../assets/environment/tilenode.h \
 		moc_predefs.h \
 		/usr/lib/qt6/libexec/moc
@@ -466,20 +470,22 @@ environment.o: ../../assets/environment/environment.cpp ../../assets/environment
 		../../assets/entity/character.h \
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
+		../../assets/environment/tilelist.h \
 		../../assets/environment/tilenode.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o environment.o ../../assets/environment/environment.cpp
 
-tilenode.o: ../../assets/environment/tilenode.cpp ../../assets/environment/tilenode.h \
-		../../assets/entity/entity.h
-	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o tilenode.o ../../assets/environment/tilenode.cpp
+tilelist.o: ../../assets/environment/tilelist.cpp ../../assets/environment/tilelist.h \
+		../../assets/entity/entity.h \
+		../../assets/environment/tilenode.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o tilelist.o ../../assets/environment/tilelist.cpp
 
 boardsetup.o: ../../assets/widgets/boardsetup.cpp ../../assets/widgets/boardsetup.h \
-		../../assets/widgets/characterselect.h \
 		../../assets/widgets/gamewidget.h \
 		../../assets/environment/environment.h \
 		../../assets/entity/character.h \
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
+		../../assets/environment/tilelist.h \
 		../../assets/environment/tilenode.h \
 		ui_boardsetup.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o boardsetup.o ../../assets/widgets/boardsetup.cpp
@@ -489,16 +495,19 @@ gamewidget.o: ../../assets/widgets/gamewidget.cpp ../../assets/widgets/gamewidge
 		../../assets/entity/character.h \
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
+		../../assets/environment/tilelist.h \
 		../../assets/environment/tilenode.h \
 		ui_gamewidget.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o gamewidget.o ../../assets/widgets/gamewidget.cpp
 
 characterselect.o: ../../assets/widgets/characterselect.cpp ../../assets/widgets/characterselect.h \
-		../../assets/widgets/gamewidget.h \
-		../../assets/environment/environment.h \
 		../../assets/entity/character.h \
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
+		../../assets/widgets/boardsetup.h \
+		../../assets/widgets/gamewidget.h \
+		../../assets/environment/environment.h \
+		../../assets/environment/tilelist.h \
 		../../assets/environment/tilenode.h \
 		ui_characterselect.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o characterselect.o ../../assets/widgets/characterselect.cpp
@@ -507,10 +516,11 @@ main.o: ../../main.cpp ../../assets/environment/environment.h \
 		../../assets/entity/character.h \
 		../../assets/entity/entity.h \
 		../../assets/entity/item.h \
+		../../assets/environment/tilelist.h \
 		../../assets/environment/tilenode.h \
 		../../assets/widgets/boardsetup.h \
-		../../assets/widgets/characterselect.h \
-		../../assets/widgets/gamewidget.h
+		../../assets/widgets/gamewidget.h \
+		../../assets/widgets/characterselect.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../../main.cpp
 
 moc_boardsetup.o: moc_boardsetup.cpp 

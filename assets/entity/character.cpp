@@ -156,13 +156,9 @@ void Character::defeat(Player& player){
     onRemove();
 }
 
-Player::Player(Race race, string n): Character(race)
+Player::Player(Race race, string n): Character(race,nullptr)
 {
     _name=n;
-}
-
-void Player::move(int direction){
-
 }
 
 void Player::SetDetails(Race race, string name)

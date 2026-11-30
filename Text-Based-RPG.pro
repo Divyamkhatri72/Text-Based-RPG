@@ -24,6 +24,7 @@ HEADERS += \
     assets/entity/item.h \
     assets/environment/environment.h \
     assets/environment/tilelist.h \
+    assets/environment/tilenode.h \
     assets/widgets/boardsetup.h \
     assets/widgets/gamewidget.h \
     assets/widgets/characterselect.h
