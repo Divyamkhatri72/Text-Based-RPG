@@ -46,7 +46,13 @@ protected:
       * @brief closeEvent : event which manages the closing of this popup
       * @param event
       */
-     void closeEvent(QCloseEvent *event);
+    void closeEvent(QCloseEvent *event);
+    /**
+     * @brief AllowNext : function which enables the button that starts the game only when the player inputs valid coordinates
+     */
+    void AllowNext();
+
+
 
 private:
     /**
@@ -73,6 +79,11 @@ private:
      * @brief _g : Pointer to the game window
      */
     GameWidget * _g;
+
+    /**
+     * @brief _vLayout : Vertical layout component. All elements in thewidget are placed here to allign them properly
+     */
+    QVBoxLayout *_vLayout;
 
     /**
      * @brief _env : Pointer to the environment of the game. Used to set the size of the game board

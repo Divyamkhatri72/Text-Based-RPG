@@ -25,29 +25,50 @@ BoardSetup::BoardSetup(QWidget *parent, GameWidget *g, shared_ptr<Environment> e
     _l->setAlignment(Qt::AlignCenter);
     _l->setMaximumWidth(250);
     _l->setWordWrap(true);
-    _l->move(10,10);
 
     ////< Setup field where player imputs the width of the board
     _xInput = new QLineEdit(this);
-    _xInput->move(10,70);
+    _xInput->setPlaceholderText("wider than 4");
     _xInput->setValidator(new QIntValidator(0,1000,this));
 
     ///< Setup field where player imputs the height of the board
     _yInput = new QLineEdit(this);
     _yInput->setValidator(new QIntValidator(0,1000,this));
-    _yInput->move(10,100);
+    _yInput->setPlaceholderText("longer than 4");
 
     ///< Setup button which assigns the environment and starts the game
     _startBttn=new QPushButton(this);
     connect(_startBttn,&QPushButton::pressed,this,&BoardSetup::Start);///< Assigns Start to execute when the button is pressed
-    _startBttn->move(12,130);
+
+    ///Assign AllowNext to execute when either size input is filled in
+    connect(_xInput,&QLineEdit::textChanged,this,&BoardSetup::AllowNext);
+    connect(_yInput,&QLineEdit::textChanged,this,&BoardSetup::AllowNext);
     _startBttn->setText("Begin");
+
+    /// Setup vertical box layout to automatically arrange the game's components
+    _vLayout=new QVBoxLayout(this);
+    _vLayout->addWidget(_l);
+    _vLayout->addWidget(_xInput);
+    _vLayout->addWidget(_yInput);
+    _vLayout->addWidget(_startBttn);
+
+    this->setLayout(_vLayout);///< Assign it as the widget's layout
 
     ///< Set the size to fixed dimensions
     this->setFixedSize(150,160);
 
     ///< Setup the Ui with the given settings
     ui->setupUi(this);
+}
+
+/**
+ * @brief BoardSetup::AllowNext
+ */
+void BoardSetup::AllowNext(){
+    if(_xInput->text().toInt()>4 && _yInput->text().toInt()>4)
+        _startBttn->setEnabled(true);
+    else
+        _startBttn->setEnabled(false);
 }
 
 /**
@@ -58,7 +79,7 @@ void BoardSetup::Start(){
     int x=_xInput->text().toInt();///< Get width from input
     int y=_yInput->text().toInt();///< Get height from input
     ///If both the width and height are larger than 3 ( smaller imputs result in render errors)
-    if(_xInput->text().toInt()>3 && _yInput->text().toInt()>3)
+    if(_xInput->text().toInt()>4 && _yInput->text().toInt()>4)
     {
         _env->generateMap(x,y);///<< Set up the environment's grid with these coordinates
         _g->show();///< Start game
@@ -88,4 +109,5 @@ BoardSetup::~BoardSetup()
     delete _startBttn;
     delete _l;
     delete _g;
+    delete _vLayout;
 }

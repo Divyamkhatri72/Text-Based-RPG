@@ -47,6 +47,16 @@ protected:
      * @param event
      */
     void closeEvent(QCloseEvent *event);
+    /**
+     * @brief SwitchPortrait : function which switches the portrait displayed in the menu of the player character's race when they select something else
+     */
+    void SwitchPortrait();
+
+    /**
+     * @brief AllowNext : function which enables the button that opens the next menu when the player assigns a name to their character
+     */
+    void AllowNext();
+
 
 private:
     /**
@@ -63,6 +73,11 @@ private:
      */
     QLabel *_l1;
     QLabel *_l2;
+
+    /**
+     * @brief _picture : Label used to showcase a picture with the race of the player character
+     */
+    QLabel *_picture;
     /**
      * @brief _raceSelect : Combobox from which the player selects their character's race
      */
@@ -75,6 +90,12 @@ private:
      * @brief _nextBttn : button which opens the window for the
      */
     QPushButton *_nextBttn;
+
+    /**
+     * @brief _Layout : Grid layout component in which all the items in the widget are placed. Used to arrange them
+     */
+
+    QGridLayout *_Layout;
     /**
      * @brief _p : Pointer to the player character stored in the main function. Character is edited based on inputs from this window.
      */

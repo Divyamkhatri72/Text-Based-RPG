@@ -47,7 +47,6 @@ protected:
      */
     void keyPressEvent(QKeyEvent *event) override;
 
-
 private:
     /**
      * @brief ui
@@ -61,16 +60,16 @@ private:
      * @brief _boardContainer : Container for the board grid. Used to control when the grid is visible and how it is positioned on the board
      */
     QGroupBox *_boardContainer;
-
     /**
      * @brief _inventoryGrid : Grid with labels that display the player's stats and equipment. It is only visible when the player inputs a certain command in the terminal
      */
     QGridLayout *_inventoryGrid;
-
     /**
      * @brief _inventoryContainer: Container for the inventory display. Used to control where the inventory menu is positioned and its visibility.
      */
     QGroupBox *_inventoryContainer;
+
+    QVBoxLayout *_Layout;
 
     /**
      * @brief _command :  Line edit input in which the player types text commands
@@ -84,32 +83,26 @@ private:
      * @brief _p: pointer to the player. Used to show information regarding the player
      */
     shared_ptr<Player> _p;
-
     /**
      * @brief _gameOver : Label which is only visible when the player loses
      */
     QLabel *_gameOver;
-
     /**
      * @brief _gameWon : Label which is only visible when the player wins
      */
     QLabel *_gameWon;
-
     /**
      * @brief UpdateInventory : Function which refreshes the player's stats on the board. Executed when the inventory opens.
      */
     void UpdateInventory();
-
     /**
      * @brief ClearGrid : Function used to clear a grid. Employed bith by the inventory and game board
      */
     void ClearGrid(QGridLayout *q);
-
     /**
      * @brief WinGame : Function which displays the win mesage when the player wins ( defeats all enemies on the board )
      */
     void WinGame();
-
     /**
      * @brief LoseGame : Function which displays the game over message ( player character is at 0 hp )
      */
