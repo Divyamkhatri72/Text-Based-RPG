@@ -7,8 +7,11 @@ class Entity{
 
     public:
         Entity();
-        void onRemove();
-        ~Entity();
+        virtual void onRemove();
+        int getX() const { return positionX; };
+        int getY() const { return positionY; };
+        void setPosition(int x, int y){ positionX= x; positionY = y;}
+        virtual ~Entity();
 };
 
 #endif // ENTITY_H

@@ -9,6 +9,9 @@
 #include "assets/environment/tilelist.h"
 #include "qobject.h"
 #include <random>
+#include <iostream>
+
+using namespace std;
 
 /**
  * @brief Environment::Environment : Constructor for the environment
@@ -30,35 +33,63 @@ void Environment::ReceiveCommand(QChar c)
     _nrOfMoves++;
     switch(c.toLatin1()){
     case 'N':
-        /// if the node above the player's current one doesn't point to an enemy, item or a barrier
-        ///     make that one point to the player instead
-        ///     make the node that previously pointed to the player point to the _empty entity instead
+        movePlayer(0,1);
         break;
+
     case 'E':
-        /// if the node to the right of the player's current one doesn't point to an enemy, item or a barrier
-        ///     make that one point to the player instead
-        ///     make the node that previously pointed to the player point to the _empty entity instead
-        ///
+        movePlayer(1,0);
         break;
+
     case 'W':
-        /// if the node to the left of the player's current one doesn't point to an enemy, item or a barrier
-        ///     make that one point to the player instead
-        ///     make the node that previously pointed to the player point to the _empty entity instead
+        movePlayer(-1,0);
         break;
+
     case 'S':
-        /// if the node above the player's current one doesn't point to an enemy, item or a barrier
-        ///     make that one point to the player instead
-        ///     make the node that previously pointed to the player point to the _empty entity instead
+        movePlayer(0,-1);
         break;
-    case 'p':
-        /// if any node around the player's current one points to an item
-        ///     add the item to the player's inventory
-        ///     remove item off the board
+
+    case 'p': {
+        auto& content = _gameGrid[_player->getY()]._list[_player->getX()].content;
+        auto item = dynamic_pointer_cast<Item>(content);
+
+        if(!item){
+            cout << "Nothing to pick up here." << endl;
+            _nrOfMoves--;
+            break;
+        }
+
+        _player->pickUp(*item);
+        content = nullptr;
         break;
-    case 'a':
-        /// if any node around the player's current points to an enemy
-        ///     attack enemy
+    }
+
+    case 'a': {
+        auto& content = _gameGrid[_player->getY()]._list[_player->getX()].content;
+        auto enemy = dynamic_pointer_cast<Character>(content);
+
+        if(!enemy){
+            cout << "Nothing to attack here." << endl;
+            _nrOfMoves--;                       // not a valid move
+            break;
+        }
+
+        _player->attacking(*enemy);             // player attacks
+
+        if(enemy->health <= 0){                 // enemy dead: player wins, clear the tile
+            _player->victory(*enemy);
+            content = nullptr;
+        }
+        else{
+            enemy->attacking(*_player);         // enemy attacks right after
+            if(_player->health <= 0){
+                _player->defeat();
+            }
+            else
+                cout << "Attack again or move away?" << endl;
+        }
         break;
+    }
+
     case 'l':
         //shows board, or at least some of it
         break;
@@ -134,14 +165,30 @@ void Environment::generateMap(int length, int width)
 }
 
 /**
- * @brief Environment::PlacePlayer : Assigns a player to the environment. Needs name change
+ * @brief Environment::PlacePlayer : Assigns a player to the environment. Initially the player is placed at an empty tilw
  * @param p
  */
 void Environment::PlacePlayer(shared_ptr<Player> p)
 {
-    _player=p;
-}
+    _player = p;
 
+    vector<pair<int,int>> emptyTiles;      // (row, col)
+    for(int row = 0; row < _y; row++)
+        for(int col = 0; col < _x; col++)
+            if(_gameGrid[row]._list[col].content == nullptr)
+                emptyTiles.emplace_back(row, col);
+
+    int row, col;
+    if(!emptyTiles.empty()){
+        tie(row, col) = emptyTiles[_rng() % emptyTiles.size()];
+    } else {
+        row = _rng() % _y;
+        col = _rng() % _x;
+    }
+
+    _gameGrid[row]._list[col].content = p;
+    p->setPosition(col, row);              // x = col, y = row
+}
 /**
  * @brief Environment::getTileEntity
  * @param x
@@ -171,4 +218,34 @@ int Environment::Width(){
  */
 int Environment::Height(){
     return _y;
+}
+
+void Environment::movePlayer(int dx, int dy)
+{
+    int oldX = _player->getX();
+    int oldY = _player->getY();
+    int x = oldX + dx;
+    int y = oldY + dy;
+
+    if(x < 0 || x >= _x || y < 0 || y >= _y){
+        cout << "out of index" << endl;
+        return;                      // player was never moved, so it stays on the old tile
+    }
+
+    _gameGrid[oldY]._list[oldX]._MoveableSpace = nullptr;
+    _gameGrid[y]._list[x]._MoveableSpace = _player;
+    _player->setPosition(x, y);
+
+    if(_gameGrid[y]._list[x].content != nullptr)
+        encounter(x, y);
+}
+
+void Environment::encounter(int x, int y)
+{
+    auto& content = _gameGrid[y]._list[x].content;
+
+    if(dynamic_pointer_cast<Character>(content))
+        cout << "An enemy is here. [a]ttack or move away?" << endl;
+    else if(dynamic_pointer_cast<Item>(content))
+        cout << "There is an item here. [p]ick it up or move on?" << endl;
 }

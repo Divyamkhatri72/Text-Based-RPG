@@ -156,6 +156,10 @@ void Character::defeat(Player& player){
     onRemove();
 }
 
+Race Character::getRace(){
+    return this->_race;
+}
+
 Player::Player(Race race, string n): Character(race,nullptr)
 {
     _name=n;

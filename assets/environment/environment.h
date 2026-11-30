@@ -41,6 +41,9 @@ public:
      */
     void ReceiveCommand(QChar c);
 
+    void movePlayer(int dx, int dy);
+
+    void encounter(int x, int y); // encounter at coordinated x,y
 
     bool *IsDayTime();    /// Returns the address for the boolean that dictates whether it is day or night
     /**
@@ -112,6 +115,7 @@ private:
      * @brief _barrier : Entity value used to signify the limits of the board . The pointers used to signify the edges of the grid point to this object.
      */
     Entity _barrier;
+
 };
 
 #endif // ENVIRONMENT_H

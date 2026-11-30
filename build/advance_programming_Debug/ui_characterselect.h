@@ -23,7 +23,7 @@ public:
     {
         if (CharacterSelect->objectName().isEmpty())
             CharacterSelect->setObjectName("CharacterSelect");
-        CharacterSelect->resize(400, 300);
+        CharacterSelect->resize(16, 16);
 
         retranslateUi(CharacterSelect);
 
@@ -32,7 +32,7 @@ public:
 
     void retranslateUi(QWidget *CharacterSelect)
     {
-        CharacterSelect->setWindowTitle(QCoreApplication::translate("CharacterSelect", "Form", nullptr));
+        CharacterSelect->setWindowTitle(QCoreApplication::translate("CharacterSelect", "Who are you?", nullptr));
     } // retranslateUi
 
 };

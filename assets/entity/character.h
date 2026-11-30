@@ -41,6 +41,7 @@ public:
     void attacking(Character& enemy);
     void defend(Character& enemy);
     void defeat(Player& player);
+    Race getRace();
 };
 
 class Player : public Character{
