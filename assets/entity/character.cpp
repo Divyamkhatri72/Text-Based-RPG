@@ -216,11 +216,15 @@ void Character::attacking(Character& enemy){
 
 void Character::defeat(Player& player){
     player.victory(*this);
-    onRemove();
+
 }
 
 Race Character::getRace(){
     return this->_race;
+}
+
+void Character::Interract(){
+
 }
 
 Player::Player(Race race, string n): Character(race,nullptr)
@@ -244,17 +248,15 @@ void Player::victory(Character& enemy){
 
 void Player::pickUp(Item& item){
     this->_inventory.push_back(item);
-    item.onRemove();
+
 }
 
+void Player::Interract(){
+
+}
 
 void Player::defeat(){
 
 }
 
 
-
-void Player::onRemove()
-{
-
-}
