@@ -65,16 +65,35 @@ void Environment::ReceiveCommand(QChar c)
     }
 
     case 'a': {
-        auto& content = _gameGrid[_player->getY()]._list[_player->getX()].content;
-        auto enemy = dynamic_pointer_cast<Character>(content);
 
-        if(!enemy){
-            cout << "Nothing to attack here." << endl;
+        if(shared_ptr<Entity> content = _gameGrid[_player->getY()]._list[_player->getX()].content)
+        {
+            if(content->getItemType()!="Character"){
+                cout << "An Enemy is here" << endl;
+
+            }
+            else
+            {
+                cout << "Nothing to attack here" << endl;
+                _nrOfMoves--;                       // not a valid move
+                break;
+            }
+
+        }
+        else
+        {
+            cout << "You can't attack free loot bozo" << endl;
             _nrOfMoves--;                       // not a valid move
             break;
         }
 
-        _player->attacking(*enemy);             // player attacks
+
+
+
+
+        /*
+
+        _player->attacking(content.get());             // player attacks
 
         if(enemy->health <= 0){                 // enemy dead: player wins, clear the tile
             _player->victory(*enemy);
@@ -88,6 +107,7 @@ void Environment::ReceiveCommand(QChar c)
             else
                 cout << "Attack again or move away?" << endl;
         }
+*/
         break;
     }
 
@@ -249,6 +269,23 @@ void Environment::movePlayer(int dx, int dy)
     if(_gameGrid[y]._list[x].content != nullptr)
         encounter(x, y);
     qDebug()<<_player->getX()<<"  "<<_player->getY();
+
+
+    if(shared_ptr<Entity> content = _gameGrid[_player->getY()]._list[_player->getX()].content)
+    {
+        if(content->getItemType()!="Character"){
+            cout << "Nothing to attack here." << endl;
+            _nrOfMoves--;                       // not a valid move
+        }
+        else
+        {
+            cout << "An enemy is here" << endl;
+        }
+
+    }
+
+
+
 }
 
 void Environment::encounter(int x, int y)

@@ -35,7 +35,7 @@ public:
     int attack, defence, health, strength;
     float attackChance, defenceChance;
 
-    void onRemove() override;                        //overrides the onRemove function of the entity class
+    void Interract() override;                        //overrides the onRemove function of the entity class
     void setRaceStats();
     void updateModifier();
     void attacking(Character& enemy);
@@ -48,7 +48,7 @@ class Player : public Character{
 public:
     Player(Race race=Race::Human, string name="");
     void SetDetails(Race race, string name);
-    void onRemove() override;
+    void Interract() override;
     void pickUp(Item& item);
     void victory(Character& enemy);
     void defeat();

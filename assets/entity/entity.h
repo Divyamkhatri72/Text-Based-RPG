@@ -11,7 +11,7 @@ class Entity{
 
     public:
         Entity();
-        virtual void onRemove();
+        virtual void Interract();
         std::string getItemType() const {return typeName;};
         int getItemSubtype() const {return subType;};
         int getX() const { return positionX; };

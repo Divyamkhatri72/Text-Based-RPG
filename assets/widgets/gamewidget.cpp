@@ -140,22 +140,46 @@ void GameWidget::UpdateBoard()
     int initX=_env->PlayerY();
     int initY=_env->PlayerX();
 
-    int devX{ initX<2? initX+2:initX>_env->Width()-2?initX-2:initX};///> Deviation from the initial X. Used to prevent the function from attempting to render the left and right edges of the map in the center of the board
-    int devY{ initY<2? initY+2:initY>_env->Height()-2?initY-2:initY};///> Deviation from the initial Y. Used to prevent the function from attempting to render the upper and lower edges of the map in the center of the board
+    for ( int i=-2;i<3; i++)
+    for (int j=-2;j<3;j++)
+    {
+        _boardGrid->addWidget(new TileSprite("tile"),i+2,j+2,1,1);///< Draw a grid tile for each valid tilenode
+
+        if(shared_ptr<Entity> possibleContent=_env->getTileEntity(initX+i,initY+j))///< try to get the entity at these coordinates
+        {
+            if(possibleContent->getItemType()=="item") ///< If the tileNode is occupied by an item
+            {
+                _boardGrid->addWidget(new TileSprite("item"),i+2,j+2,1,1); ///< draw the item Icon
+            }
+
+            if(possibleContent->getItemType()=="character")///< Else if it's a character
+            {
+                ///< Get the character's race and refference to do draw the associated sprite
+                _boardGrid->addWidget(new TileSprite(to_string(possibleContent->getItemSubtype())),i+2,j+2,1,1);//no definitive method to get the race of the character
+            }
+        }
+
+        int pRX=initX>=2&&initX<=_env->Width()-2? 2 : initX>_env->Width()-2? 5-(_env->Width()-initX) : initX;
+        int pRY=initY>=2&&initY<=_env->Height()-2? 2 : initY>_env->Height()-2? 5-(_env->Height()-initY) : initY;
+
+        _boardGrid->addWidget(new TileSprite("p"),pRX,pRY, 1,1);///< draw a marker at the original coordinates
+
+    }
+
+
 
     /// For every potential item in a 5x5 area around the initial set of coordinates ( with the deviations from X and Y as references )
-    for ( int i=devX-2;i<=devX+2;i++)
-        for (int j=devY-2;j<=devY+2;j++)
+    //for ( int i=devX-2;i<=devX+2; i++)
+        //for (int j=devY-2;j<=devY+2;j++)
         {
-            _boardGrid->addWidget(new TileSprite("tile"),i%5,j%5,1,1);///< Draw a grid tile for each valid tilenode
 
+            /*
             /// If the coordinates are not out of bounds
             if ((i&j)>=0 && i<_env->Width() && j<_env->Height())
             {
-
+                 _boardGrid->addWidget(new TileSprite("tile"),i%5,j%5,1,1);///< Draw a grid tile for each valid tilenode
                 if(shared_ptr<Entity> possibleContent=_env->getTileEntity(i,j))
                 {
-
                     if(possibleContent->getItemType()=="item") ///< If the tileNode is occupied by an item
                     {
                         _boardGrid->addWidget(new TileSprite("item"),i%5,j%5,1,1); ///< draw the item Icon
@@ -168,8 +192,16 @@ void GameWidget::UpdateBoard()
                     }
                 }
             }
+            */
         }
-    _boardGrid->addWidget(new TileSprite("p"),initX%5,initY%5,1,1);///< draw a marker at the original coordinates
+
+    /**
+             * if the initX and initY are above 1 and less than (width or height) -1
+             * keep them at the center and just render the stuff around them
+             *
+             *
+             */
+
 }
 
 /**
