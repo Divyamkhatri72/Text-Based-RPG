@@ -39,6 +39,9 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e)
     _inventoryContainer->setMinimumSize(350,350);
     _inventoryContainer->setVisible(false);
 
+    _commandOutput=new QLabel(this);
+    _commandOutput->setText(QString::fromStdString(_env->GetOutputMsg()));
+
     ///< Setup game over message
     _gameOver=new QLabel(this);
     _gameOver->setText("Game Over");
@@ -58,6 +61,7 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e)
     _Layout->addWidget(_inventoryContainer);
     _Layout->addWidget(_gameWon);
     _Layout->addWidget(_gameOver);
+    _Layout->addWidget(_commandOutput);
     _Layout->addWidget(_command);
 
 
@@ -80,12 +84,13 @@ void GameWidget::keyPressEvent(QKeyEvent *event)
     {
         QChar commandInit{_command->text().at(0)};///< Get the first character in the command
         _env->ReceiveCommand(commandInit);///< Have environment execute the command
+        _commandOutput->setText(QString::fromStdString(_env->GetOutputMsg()));///< Showcase the output for the command
 
-        /// If there are no more monsters on the board
-        if(false)//REPLACE false WITH A CONDITION FROM THE ENVIRONMENT
+        /// If all themonsters have been defeated
+        if(_env->hasWon())
             WinGame();///< Show Win message
-        /// Else If the player character's health is equal to 0
-        else if(false)//REPLACE false WITH A REFERENCE TO THE PLAYER'S HEALTH
+        /// Else If the player character's health is equal to or less than 0
+        else if(_env->hasLost())
             LoseGame();///< Show Lose message
         ///Else
         else{
@@ -103,14 +108,49 @@ void GameWidget::keyPressEvent(QKeyEvent *event)
                 _inventoryContainer->setVisible(false);///< Hide inventory
                 _boardContainer->setVisible(true);///< Show Board
             }
+            ///Else if the command was to close the game
+            else if (commandInit=='e')
+                this->close();///< Close this window
+
+
+
             /// if the board is visisble
             if(_boardContainer->isVisible())
-                // USE FUNCTION WHICH TAKES COORDINATES OF PLAYER ON THE BOARD HERE AND REPLACE THE 0'S WITH THE RESULTS OF THAT
                 UpdateBoard();///< Reset the grid (with the player character's coordinates) to reset the board's changes
         }
         _command->setText("");///< Clear command field
     }
 }
+
+
+bool GameWidget::Confirm()
+{
+    /// Generate confirmation popup
+    QMessageBox::StandardButton confirm = QMessageBox::warning(this, "Closing message prompt",
+                                                           "Are you sure you want to close the game?",
+                                                           QMessageBox::No | QMessageBox::Yes);
+
+    ///If the user selected to close the game
+    if (confirm == QMessageBox::Yes)
+    {
+        return true;///< accept closing request
+    }
+    ///Else
+    else
+        return false; ///< deny closing request
+
+}
+
+void GameWidget::closeEvent(QCloseEvent *event)
+{
+    ///If the player made a valid request to close the game
+    if(Confirm())
+        event->accept();///< close the game
+    else
+        event->ignore();///< keep game open
+
+}
+
 
 void GameWidget::ClearGrid(QGridLayout *q)
 {
@@ -181,42 +221,6 @@ void GameWidget::UpdateBoard()
     /// Draw the player
     _boardGrid->addWidget(new TileSprite("p"), pRX, pRY, 1, 1);///< draw a marker at the original coordinates
 
-
-
-
-    /// For every potential item in a 5x5 area around the initial set of coordinates ( with the deviations from X and Y as references )
-    //for ( int i=devX-2;i<=devX+2; i++)
-        //for (int j=devY-2;j<=devY+2;j++)
-        {
-
-            /*
-            /// If the coordinates are not out of bounds
-            if ((i&j)>=0 && i<_env->Width() && j<_env->Height())
-            {
-                 _boardGrid->addWidget(new TileSprite("tile"),i%5,j%5,1,1);///< Draw a grid tile for each valid tilenode
-                if(shared_ptr<Entity> possibleContent=_env->getTileEntity(i,j))
-                {
-                    if(possibleContent->getItemType()=="item") ///< If the tileNode is occupied by an item
-                    {
-                        _boardGrid->addWidget(new TileSprite("item"),i%5,j%5,1,1); ///< draw the item Icon
-                    }
-
-                    if(possibleContent->getItemType()=="character")///< Else if it's a character
-                    {
-                        ///< Get the character's race and refference to do draw the associated sprite
-                        _boardGrid->addWidget(new TileSprite(to_string(possibleContent->getItemSubtype())),i%5,j%5,1,1);//no definitive method to get the race of the character
-                    }
-                }
-            }
-            */
-        }
-
-    /**
-             * if the initX and initY are above 1 and less than (width or height) -1
-             * keep them at the center and just render the stuff around them
-             *
-             *
-             */
 
 }
 
@@ -317,6 +321,7 @@ GameWidget::~GameWidget()
     delete _gameWon;
     delete _inventoryGrid;
     delete _inventoryContainer;
+    delete _commandOutput;
 }
 
 /**

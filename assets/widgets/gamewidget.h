@@ -8,6 +8,7 @@
 #include <QGridLayout>
 #include <QGraphicsScene>
 #include <QGroupBox>
+#include <QMessageBox>
 
 namespace Ui {
 class GameWidget;
@@ -47,6 +48,12 @@ protected:
      */
     void keyPressEvent(QKeyEvent *event) override;
 
+    /**
+     * @brief closeEvent : event for when the player writes the command to end the game
+     * @param event
+     */
+    void closeEvent(QCloseEvent *event) override;
+
 private:
     /**
      * @brief ui
@@ -69,6 +76,14 @@ private:
      */
     QGroupBox *_inventoryContainer;
 
+    /**
+     * @brief _commandOutput : Response for the command written by the player
+     */
+    QLabel *_commandOutput;
+
+    /**
+     * @brief _Layout : Vertical Box layout that automatically arranges the elements in the window
+     */
     QVBoxLayout *_Layout;
 
     /**
@@ -107,6 +122,12 @@ private:
      * @brief LoseGame : Function which displays the game over message ( player character is at 0 hp )
      */
     void LoseGame();
+
+    /**
+     * @brief Confirm: Function used to confirm whether or not to close the game
+     * @return
+     */
+    bool Confirm();
 };
 
 /**
