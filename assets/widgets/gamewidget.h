@@ -81,6 +81,12 @@ private:
      */
     QLabel *_commandOutput;
 
+
+    /**
+     * @brief _PlayerPortrait : Image of the player character
+     */
+    QLabel *_PlayerPortrait;
+
     /**
      * @brief _Layout : Vertical Box layout that automatically arranges the elements in the window
      */
@@ -106,6 +112,11 @@ private:
      * @brief _gameWon : Label which is only visible when the player wins
      */
     QLabel *_gameWon;
+
+    /**
+     * @brief _finalCoinScore : shows how many coins did the player earn
+     */
+    QLabel *_finalCoinScore;
     /**
      * @brief UpdateInventory : Function which refreshes the player's stats on the board. Executed when the inventory opens.
      */
