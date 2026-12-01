@@ -459,7 +459,10 @@ entity.o: ../../assets/entity/entity.cpp ../../assets/entity/entity.h
 
 character.o: ../../assets/entity/character.cpp ../../assets/entity/character.h \
 		../../assets/entity/entity.h \
-		../../assets/entity/item.h
+		../../assets/entity/item.h \
+		../../assets/environment/environment.h \
+		../../assets/environment/tilelist.h \
+		../../assets/environment/tilenode.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o character.o ../../assets/entity/character.cpp
 
 item.o: ../../assets/entity/item.cpp ../../assets/entity/item.h \

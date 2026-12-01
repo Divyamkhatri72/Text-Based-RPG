@@ -12,6 +12,8 @@
 #include <random>
 #include <iostream>
 
+
+
 using namespace std;
 
 /**
@@ -119,6 +121,10 @@ void Environment::ReceiveCommand(QChar c)
  * @param x : width
  * @param y : height
  */
+
+bool Environment::IsDayTime(){
+    return _isDaytime;
+}
 
 void Environment::generateMap(int length, int width)
 {
