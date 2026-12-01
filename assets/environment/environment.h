@@ -45,7 +45,7 @@ public:
 
     void encounter(int x, int y); // encounter at coordinated x,y
 
-    bool *IsDayTime();    /// Returns the address for the boolean that dictates whether it is day or night
+    bool IsDayTime();    /// Returns the address for the boolean that dictates whether it is day or night
     /**
      * @brief generateMap : Used to generate the map after instantiation. it is used because the environment is initialized in the main function, before the menu opens.
      * This function is used when submitting the dimensions of the board.

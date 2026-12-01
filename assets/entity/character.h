@@ -38,6 +38,7 @@ public:
     void Interract() override;                        //overrides the onRemove function of the entity class
     void setRaceStats();
     void updateModifier();
+    void refreshOrcStats();
     void attacking(Character& enemy);
     void defend(Character& enemy);
     void defeat(Player& player);

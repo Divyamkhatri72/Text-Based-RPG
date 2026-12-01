@@ -1,6 +1,7 @@
 #include "character.h"
 #include <random>
 #include <QKeyEvent>
+#include "assets/environment/environment.h"
 
 Character::Character(Race race, shared_ptr<bool> isDay)
 {
@@ -22,6 +23,12 @@ void Character::setRaceStats(){
         _DefenceChance = 1.0f/2.0f;
         _Health = 60;
         _Strength = 100;
+        attack = _Attack;
+        attackChance = _AttackChance;
+        defence = _Defence;
+        defenceChance = _DefenceChance;
+        health = _Health;
+        strength = _Strength;
         break;
 
     case Race::Elf:
@@ -31,6 +38,12 @@ void Character::setRaceStats(){
         _DefenceChance = 1.0f/4.0f;
         _Health = 40;
         _Strength = 70;
+        attack = _Attack;
+        attackChance = _AttackChance;
+        defence = _Defence;
+        defenceChance = _DefenceChance;
+        health = _Health;
+        strength = _Strength;
         break;
 
     case Race::Dwarf:
@@ -40,6 +53,12 @@ void Character::setRaceStats(){
         _DefenceChance = 2.0f/3.0f;
         _Health = 50;
         _Strength = 130;
+        attack = _Attack;
+        attackChance = _AttackChance;
+        defence = _Defence;
+        defenceChance = _DefenceChance;
+        health = _Health;
+        strength = _Strength;
         break;
 
     case Race::Hobbit:
@@ -49,6 +68,12 @@ void Character::setRaceStats(){
         _DefenceChance = 2.0f/3.0f;
         _Health = 70;
         _Strength = 85;
+        attack = _Attack;
+        attackChance = _AttackChance;
+        defenceChance = _DefenceChance;
+        defence = _Defence;
+        health = _Health;
+        strength = _Strength;
         break;
 
     case Race::Orc:
@@ -57,6 +82,7 @@ void Character::setRaceStats(){
             _AttackChance = 1.0f/4.0f;
             _Defence = 10;
             _DefenceChance = 1.0f/4.0f;
+
         }else{
             _Attack = 45;
             _AttackChance = 1.0f;
@@ -65,6 +91,12 @@ void Character::setRaceStats(){
         }
         _Health = 50;
         _Strength = 130;
+        attack = _Attack;
+        attackChance = _AttackChance;
+        defence = _Defence;
+        defenceChance = _DefenceChance;
+        health = _Health;
+        strength = _Strength;
         break;
     }
 }
@@ -92,6 +124,28 @@ void Character::updateModifier(){
 
 
 
+void Character::onRemove()
+{
+
+
+}
+
+void Character::refreshOrcStats(){
+    Environment e;
+    if(_race != Race::Orc) return;
+
+    if(e.IsDayTime()){
+        _Attack = 25;  _AttackChance = 1.0f/4.0f;
+        _Defence = 10; _DefenceChance = 1.0f/4.0f;
+    } else {
+        _Attack = 45;  _AttackChance = 1.0f;
+        _Defence = 25; _DefenceChance = 1.0f/2.0f;
+    }
+    attack        = _Attack;
+    defence       = _Defence;
+    attackChance  = _AttackChance;
+    defenceChance = _DefenceChance;
+}
 
 void Character::defend(Character& enemy){
     mt19937 mt(time(0));
@@ -142,6 +196,15 @@ void Character::attacking(Character& enemy){
     mt19937 mt(time(0));
     int roll{};
     bool success;
+
+    if(_race == Race::Orc){
+        refreshOrcStats();
+    }
+
+    if(enemy._race == Race::Orc){
+        enemy.refreshOrcStats();
+    }
+
 
     roll = mt()%12;
     success = roll < 12*attackChance;
