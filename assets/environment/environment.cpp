@@ -36,19 +36,19 @@ void Environment::ReceiveCommand(QChar c)
     _nrOfMoves++;
     switch(c.toLatin1()){
     case 'N':
-        movePlayer(0,-1);
-        break;
-
-    case 'E':
-        movePlayer(1,0);
-        break;
-
-    case 'W':
         movePlayer(-1,0);
         break;
 
-    case 'S':
+    case 'E':
         movePlayer(0,1);
+        break;
+
+    case 'W':
+        movePlayer(0,-1);
+        break;
+
+    case 'S':
+        movePlayer(1,0);
         break;
 
     case 'p': {
