@@ -21,8 +21,6 @@ CharacterSelect::CharacterSelect(QWidget *parent,BoardSetup *b, shared_ptr<Playe
     _l1->setText("What is your name?");
     _l1->setAlignment(Qt::AlignCenter);
 
-
-
     ///< Setup instructional label
     _l2=new QLabel(this);
     _l2->setText("...and of what blood is your flesh?");

@@ -148,15 +148,22 @@ void GameWidget::UpdateBoard(int initX, int initY)
             {
                 _boardGrid->addWidget(new TileSprite("tile"),i%5,j%5,1,1);///< Draw a grid tile for each valid tilenode
 
-                auto occupant=_env->getTileEntity(i,j);///< Get the entity placed on that
+                shared_ptr<Entity> possibleContent=_env->getTileEntity(i,j);
 
-                if(typeid(occupant).name()==typeid(shared_ptr<Item>).name()) ///< If the tileNode is occupied by an item
-                    _boardGrid->addWidget(new TileSprite("item"),i%5,j%5,1,1); ///< draw the item Icon
-                else if(typeid(occupant).name()==typeid(shared_ptr<Character>).name())///< Else if it's a character
+                if(shared_ptr<Entity> possibleContent=_env->getTileEntity(i,j))
                 {
-                    ///< Get the character's race
-                    ///< switch based on said race do draw the associated sprite
-                    _boardGrid->addWidget(new TileSprite("orc"),i%5,j%5,1,1);//no definitive method to get the race of the character
+
+                    qDebug()<<possibleContent->getItemType();
+                    if(possibleContent->getItemType()=="item") ///< If the tileNode is occupied by an item
+                    {
+                        _boardGrid->addWidget(new TileSprite("item"),i%5,j%5,1,1); ///< draw the item Icon
+                    }
+
+                    if(possibleContent->getItemType()=="character")///< Else if it's a character
+                    {
+                            ///< Get the character's race and refference to do draw the associated sprite
+                            _boardGrid->addWidget(new TileSprite(to_string(possibleContent->getItemSubtype())),i%5,j%5,1,1);//no definitive method to get the race of the character
+                    }
                 }
             }
         }

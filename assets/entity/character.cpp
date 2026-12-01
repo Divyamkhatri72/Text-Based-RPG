@@ -4,6 +4,9 @@
 
 Character::Character(Race race, shared_ptr<bool> isDay)
 {
+    typeName= "character";
+    subType= static_cast<int>(race);
+
     _race=race;
     _isDay=isDay;
 
@@ -86,8 +89,13 @@ void Character::updateModifier(){
     if(health < 1) health = 1;   //Note: a ring shouldn't kill the character
 }
 
+
+
+
+
 void Character::onRemove()
 {
+
 
 }
 
@@ -163,6 +171,7 @@ Race Character::getRace(){
 Player::Player(Race race, string n): Character(race,nullptr)
 {
     _name=n;
+    typeName= "character";
 }
 
 void Player::SetDetails(Race race, string name)
@@ -183,9 +192,13 @@ void Player::pickUp(Item& item){
     item.onRemove();
 }
 
+
 void Player::defeat(){
 
 }
+
+
+
 void Player::onRemove()
 {
 

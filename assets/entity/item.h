@@ -48,8 +48,7 @@ public:
     int getDefenceMod() const { return _defenceMod; }
     int getHealthMod() const { return _healthMod; }
     int getStrengthMod() const { return _strengthMod; }
-
-    void onRemove();
+    void onRemove() override;
 };
 
 #endif // ITEM_H

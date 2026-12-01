@@ -1,6 +1,8 @@
 #include "item.h"
 
 Item::Item(ItemType type) : _type(type){
+
+    typeName= "item";
     switch(type){
     case ItemType::Sword:
         _name = "Sword";
@@ -62,6 +64,7 @@ Item::Item(ItemType type) : _type(type){
         break;
     }
 }
+
 
 void Item::onRemove(){
     //remove the item from the board

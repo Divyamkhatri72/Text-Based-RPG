@@ -7,6 +7,7 @@
  */
 #include "assets/environment/environment.h"
 #include "assets/environment/tilelist.h"
+#include "qdebug.h"
 #include "qobject.h"
 #include <random>
 #include <iostream>
@@ -143,14 +144,20 @@ void Environment::generateMap(int length, int width)
                 Character enemy =*new Character(race,make_shared<bool>(_isDaytime));
                 _enemies.push_back(enemy);
                 content = make_shared<Entity>(_enemies.back());
+
+                qDebug()<<"Enemy";
             }
             else{                    // 7-9: item (30%)
                 ItemType type = static_cast<ItemType>(_rng() % 8);
                 Item item{type};
                 _items.push_back(item);
                 content = make_shared<Entity>(_items.back());
+                qDebug()<<"Item";
+
             }
             list._list[col].content=content;
+
+
 
         }
         if(_gameGrid.size()>0)

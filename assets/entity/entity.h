@@ -1,13 +1,19 @@
 #ifndef ENTITY_H
 #define ENTITY_H
+#include <string>
 
 class Entity{
     protected:
-        int positionX, positionY;
+        int positionX, positionY, subType;
+
+        std::string typeName;
+
 
     public:
         Entity();
         virtual void onRemove();
+        std::string getItemType() const {return typeName;};
+        int getItemSubtype() const {return subType;};
         int getX() const { return positionX; };
         int getY() const { return positionY; };
         void setPosition(int x, int y){ positionX= x; positionY = y;}
