@@ -121,15 +121,6 @@ void Character::updateModifier(){
     if(health < 1) health = 1;   //Note: a ring shouldn't kill the character
 }
 
-
-
-
-void Character::onRemove()
-{
-
-
-}
-
 void Character::refreshOrcStats(){
     Environment e;
     if(_race != Race::Orc) return;
