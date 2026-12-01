@@ -35,7 +35,7 @@ public:
     /**
      * @brief UpdateBoard : Function which refreshes the grid displayed on the board. Used to update the visuals every time the player inputs a command
      */
-    void UpdateBoard(int initX, int initY);
+    void UpdateBoard();
     /**
     * @brief ~GameWidget : Destructor. Here, all the regular pointers used in the function are deleted once the popup closes
     */

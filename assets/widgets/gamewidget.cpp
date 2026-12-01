@@ -22,6 +22,7 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e)
     ///< Setup board grid
     _boardGrid=new QGridLayout();
 
+
     ///< Setup grid container in which the grid will be displayed
     _boardContainer=new QGroupBox(this);
     _boardContainer->setLayout(_boardGrid);
@@ -105,7 +106,7 @@ void GameWidget::keyPressEvent(QKeyEvent *event)
             /// if the board is visisble
             if(_boardContainer->isVisible())
                 // USE FUNCTION WHICH TAKES COORDINATES OF PLAYER ON THE BOARD HERE AND REPLACE THE 0'S WITH THE RESULTS OF THAT
-                UpdateBoard(0,0);///< Reset the grid (with the player character's coordinates) to reset the board's changes
+                UpdateBoard();///< Reset the grid (with the player character's coordinates) to reset the board's changes
         }
         _command->setText("");///< Clear command field
     }
@@ -131,10 +132,13 @@ void GameWidget::ClearGrid(QGridLayout *q)
  * @param initX
  * @param initY
  */
-void GameWidget::UpdateBoard(int initX, int initY)
+void GameWidget::UpdateBoard()
 {
     ///Remove all previous tiles in the widget
     ClearGrid(_boardGrid);
+
+    int initX=_env->PlayerY();
+    int initY=_env->PlayerX();
 
     int devX{ initX<2? initX+2:initX>_env->Width()-2?initX-2:initX};///> Deviation from the initial X. Used to prevent the function from attempting to render the left and right edges of the map in the center of the board
     int devY{ initY<2? initY+2:initY>_env->Height()-2?initY-2:initY};///> Deviation from the initial Y. Used to prevent the function from attempting to render the upper and lower edges of the map in the center of the board
@@ -143,17 +147,15 @@ void GameWidget::UpdateBoard(int initX, int initY)
     for ( int i=devX-2;i<=devX+2;i++)
         for (int j=devY-2;j<=devY+2;j++)
         {
+            _boardGrid->addWidget(new TileSprite("tile"),i%5,j%5,1,1);///< Draw a grid tile for each valid tilenode
+
             /// If the coordinates are not out of bounds
             if ((i&j)>=0 && i<_env->Width() && j<_env->Height())
             {
-                _boardGrid->addWidget(new TileSprite("tile"),i%5,j%5,1,1);///< Draw a grid tile for each valid tilenode
-
-                shared_ptr<Entity> possibleContent=_env->getTileEntity(i,j);
 
                 if(shared_ptr<Entity> possibleContent=_env->getTileEntity(i,j))
                 {
 
-                    qDebug()<<possibleContent->getItemType();
                     if(possibleContent->getItemType()=="item") ///< If the tileNode is occupied by an item
                     {
                         _boardGrid->addWidget(new TileSprite("item"),i%5,j%5,1,1); ///< draw the item Icon
@@ -161,8 +163,8 @@ void GameWidget::UpdateBoard(int initX, int initY)
 
                     if(possibleContent->getItemType()=="character")///< Else if it's a character
                     {
-                            ///< Get the character's race and refference to do draw the associated sprite
-                            _boardGrid->addWidget(new TileSprite(to_string(possibleContent->getItemSubtype())),i%5,j%5,1,1);//no definitive method to get the race of the character
+                        ///< Get the character's race and refference to do draw the associated sprite
+                        _boardGrid->addWidget(new TileSprite(to_string(possibleContent->getItemSubtype())),i%5,j%5,1,1);//no definitive method to get the race of the character
                     }
                 }
             }

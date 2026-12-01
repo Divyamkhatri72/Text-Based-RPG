@@ -34,7 +34,7 @@ void Environment::ReceiveCommand(QChar c)
     _nrOfMoves++;
     switch(c.toLatin1()){
     case 'N':
-        movePlayer(0,1);
+        movePlayer(0,-1);
         break;
 
     case 'E':
@@ -46,7 +46,7 @@ void Environment::ReceiveCommand(QChar c)
         break;
 
     case 'S':
-        movePlayer(0,-1);
+        movePlayer(0,1);
         break;
 
     case 'p': {
@@ -144,21 +144,14 @@ void Environment::generateMap(int length, int width)
                 Character enemy =*new Character(race,make_shared<bool>(_isDaytime));
                 _enemies.push_back(enemy);
                 content = make_shared<Entity>(_enemies.back());
-
-                qDebug()<<"Enemy";
             }
             else{                    // 7-9: item (30%)
                 ItemType type = static_cast<ItemType>(_rng() % 8);
                 Item item{type};
                 _items.push_back(item);
                 content = make_shared<Entity>(_items.back());
-                qDebug()<<"Item";
-
             }
             list._list[col].content=content;
-
-
-
         }
         if(_gameGrid.size()>0)
             _gameGrid.back().BindBelow(list);
@@ -227,6 +220,16 @@ int Environment::Height(){
     return _y;
 }
 
+int Environment::PlayerX()
+{
+    return _player->getX();
+}
+
+int Environment::PlayerY()
+{
+    return _player->getY();
+}
+
 void Environment::movePlayer(int dx, int dy)
 {
     int oldX = _player->getX();
@@ -245,6 +248,7 @@ void Environment::movePlayer(int dx, int dy)
 
     if(_gameGrid[y]._list[x].content != nullptr)
         encounter(x, y);
+    qDebug()<<_player->getX()<<"  "<<_player->getY();
 }
 
 void Environment::encounter(int x, int y)

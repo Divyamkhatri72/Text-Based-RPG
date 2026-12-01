@@ -82,9 +82,10 @@ void BoardSetup::Start(){
     if(_xInput->text().toInt()>4 && _yInput->text().toInt()>4)
     {
         _env->generateMap(x,y);///<< Set up the environment's grid with these coordinates
+        _env->PlacePlayer(_p);
         _g->show();///< Start game
         //REPLACE FUNCTION HERE IF PLAYER PLACEMENT FUNCTION HAS CHANGED
-        _g->UpdateBoard(_env->Width()/2,_env->Height()/2);///< Draw the board at startup ( with the player character in the center of it )
+        _g->UpdateBoard();///< Draw the board at startup ( with the player character in the center of it )
         this->close();///< Close this window
    }
 }
