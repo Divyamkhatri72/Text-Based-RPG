@@ -159,8 +159,19 @@ void GameWidget::UpdateBoard()
             }
         }
 
-        int pRX=initX>=2&&initX<=_env->Width()-2? 2 : initX>_env->Width()-2? 5-(_env->Width()-initX) : initX;
-        int pRY=initY>=2&&initY<=_env->Height()-2? 2 : initY>_env->Height()-2? 5-(_env->Height()-initY) : initY;
+
+        int pRX=initX;
+        int pRY=initY;
+
+        if(pRX>=2&&initX<=_env->Width()-2)
+            pRX=2;
+        else if(initX>_env->Width()-2)
+            pRX=5-(_env->Width()-initX);
+
+        if(pRY>=2&&initY<=_env->Height()-2)
+            pRY=2;
+        else if(initY>_env->Height()-2)
+            pRX=5-(_env->Height()-initY);
 
         _boardGrid->addWidget(new TileSprite("p"),pRX,pRY, 1,1);///< draw a marker at the original coordinates
 
