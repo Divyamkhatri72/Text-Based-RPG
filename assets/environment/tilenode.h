@@ -11,9 +11,15 @@
 #include <memory>
 using namespace std;
 
+struct Content{
+    int index;
+    string contentType;
+
+};
+
 struct TileNode {
-    shared_ptr<Entity> _MoveableSpace;
-    shared_ptr<Entity> content;
+    shared_ptr<Entity> moveableSpace;
+    Content content;
     shared_ptr<Entity> left;
     shared_ptr<Entity> right;
     shared_ptr<Entity> up;

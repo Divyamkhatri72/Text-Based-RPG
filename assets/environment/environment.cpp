@@ -33,8 +33,6 @@ Environment::Environment():
  */
 void Environment::ReceiveCommand(QChar c)
 {
-    //shared_ptr<Entity> content = getTileEntity( _player->getX(),_player->getY());
-
     /// Count that a move was made pre-amptively
     _nrOfMoves++;
     switch(c.toLatin1()){
@@ -62,22 +60,13 @@ void Environment::ReceiveCommand(QChar c)
         movePlayer(1,0);
         break;
 
-    case 'p': {        
-        if(shared_ptr<Entity> content = getTileEntity( _player->getX(),_player->getY()) )
-        {
-            qDebug()<<content->getItemType();
-
-            if(content->getItemType()=="item"){
-
-                shared_ptr<Item> item=dynamic_pointer_cast<Item>(content);
-
-                // _player->attacking(target);
-
-                //target->attacking(_player);
-                _outputMSG="You grab a "s+to_string(static_cast<int>(item->getItemSubtype()));
-                //_player->pickUp(*item);
+    case 'p': {
+        Content content = getTileContent( _player->getX(),_player->getY());
+            if(content.contentType=="item"){
+                _outputMSG="You grab a "s+_items.at(content.index).getName();
+                _player->pickUp(_items.at(content.index));
             }
-        }
+
         else
         {
            _outputMSG="There is nothing of worth here.";
@@ -89,20 +78,16 @@ void Environment::ReceiveCommand(QChar c)
     }
 
     case 'a': {
-        if(shared_ptr<Entity> content = getTileEntity( _player->getX(),_player->getY()) )
-        {
-            qDebug()<<content->getItemType();
+        Content content = getTileContent( _player->getX(),_player->getY());
 
-            if(content->getItemType()=="character"){
 
-                shared_ptr<Character> target=dynamic_pointer_cast<Character>(content);
 
-                // _player->attacking(target);
-
-                //target->attacking(_player);
-                _outputMSG="You strike at the "s+to_string(static_cast<int>(target->getRace()));
+            if(content.contentType=="character"){
+                _player->attacking(_enemies.at(content.index));
+               // _enemies.at(content.index).attacking(_player.get());
+                //_outputMSG="You strike at the "s+to_string(static_cast<int>(target->getRace()));
             }
-        }
+
         else
         {
             _outputMSG="You swung your weapon at the air.";
@@ -194,21 +179,21 @@ void Environment::generateMap(int length, int width)
 
         for(int col = 0; col < length; col++){
             int roll = _rng() % 10;
-            shared_ptr<Entity> content;
+            Content content;
 
             if(roll < 4){
-                content = nullptr;   // 0-3: empty (40%)
+                content = {-1,"empty"};   // 0-3: empty (40%)
             }
             else if(roll < 7){       // 4-6: enemy (30%)
                 Character enemy = generateNPC();
                 _enemies.push_back(enemy);
-                content = make_shared<Entity>(_enemies.back());
+                content = {static_cast<int>(_enemies.size()-1),"character"};
             }
             else{                    // 7-9: item (30%)
                 ItemType type = static_cast<ItemType>(_rng() % 8);
                 Item item{type};
                 _items.push_back(item);
-                content = make_shared<Entity>(_items.back());
+                content = {static_cast<int>(_items.size()-1),"item"};
             }
             list._list[col].content=content;
         }
@@ -229,7 +214,7 @@ void Environment::PlacePlayer(shared_ptr<Player> p)
     vector<pair<int,int>> emptyTiles;      // (row, col)
     for(int row = 0; row < _y; row++)
         for(int col = 0; col < _x; col++)
-            if(_gameGrid[row]._list[col].content == nullptr)
+            if(_gameGrid[row]._list[col].moveableSpace == nullptr)
                 emptyTiles.emplace_back(row, col);
 
     int row, col;
@@ -240,7 +225,7 @@ void Environment::PlacePlayer(shared_ptr<Player> p)
         col = _rng() % _x;
     }
 
-    _gameGrid[row]._list[col].content = p;
+    _gameGrid[row]._list[col].moveableSpace = p;
     p->setPosition(col, row);              // x = col, y = row
 }
 /**
@@ -249,14 +234,11 @@ void Environment::PlacePlayer(shared_ptr<Player> p)
  * @param y
  * @return the shared pointer to the entity at those coordinates
  */
-shared_ptr<Entity> Environment::getTileEntity( int x, int y)
+Content Environment::getTileContent( int x, int y)
 {
-    if((x<_x && x>0) && (y<_y && y>0))
-    {
-        return _gameGrid[x]._list[y].content;
-    }
-    else
-        return nullptr;
+
+    return _gameGrid[x]._list[y].content;
+
 }
 /**
  * @brief Environment::Width : returns the current width of the environment's grid
@@ -288,6 +270,15 @@ string Environment::GetOutputMsg()
     return _outputMSG;
 }
 
+Character Environment::getEnemy( int i){
+    return _enemies[i];
+}
+
+Item Environment::getItem( int i)
+{
+    return _items[i];
+}
+
 bool Environment::hasWon()
 {
     return _won;
@@ -312,14 +303,14 @@ void Environment::movePlayer(int dx, int dy)
         return;                      // player was never moved, so it stays on the old tile
     }
 
-    _gameGrid[oldY]._list[oldX]._MoveableSpace = nullptr;
-    _gameGrid[y]._list[x]._MoveableSpace = _player;
+    _gameGrid[oldY]._list[oldX].moveableSpace = nullptr;
+    _gameGrid[y]._list[x].moveableSpace = _player;
     _player->setPosition(x, y);
 
-    if(_gameGrid[y]._list[x].content != nullptr)
+    if(_gameGrid[y]._list[x].moveableSpace != nullptr)
         encounter(x, y);
 
-    if(shared_ptr<Entity> content = _gameGrid[_player->getY()]._list[_player->getX()].content)
+    if(shared_ptr<Entity> content = _gameGrid[_player->getY()]._list[_player->getX()].moveableSpace)
     {
         if(content->getItemType()!="Character"){
             _nrOfMoves--;                       // not a valid move
@@ -329,12 +320,12 @@ void Environment::movePlayer(int dx, int dy)
 
 void Environment::encounter(int x, int y)
 {
-    auto& content = _gameGrid[y]._list[x].content;
+    Content content = _gameGrid[x]._list[y].content;
 
-    if(dynamic_pointer_cast<Character>(content))
-         _outputMSG="Someone is here, ready to strike you.[a]ttack them or leave?";
-    else if(dynamic_pointer_cast<Item>(content))
-        _outputMSG="There is something here. [p]ick it up or move on?";
+    if(content.contentType=="character")
+        _outputMSG+="\n Someone is here, ready to strike you.[a]ttack them or leave?";
+    else if(content.contentType=="item")
+        _outputMSG+="\n There is something here. [p]ick it up or move on?";
 }
 
 

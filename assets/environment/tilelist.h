@@ -9,11 +9,6 @@
 using namespace std;
 class Player;
 
-///structure of
-
-
-
-
 /**
  * @brief The TileList class : A 'list' of tile nodes. Considerable as a row in the environment's grid.
   */
@@ -22,7 +17,7 @@ class TileList
 public:
     TileList( shared_ptr<Entity> b, int length);
 
-    int GetIndexForContent(shared_ptr<Entity> e );
+    int GetIndexForContent(Content e );
 
     void BindBelow(TileList t);
     /**

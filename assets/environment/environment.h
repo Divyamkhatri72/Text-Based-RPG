@@ -80,7 +80,11 @@ public:
      * @param y
      * @return
      */
-    shared_ptr<Entity> getTileEntity(int x, int y);
+    Content getTileContent(int x, int y);
+
+    Character getEnemy( int i);
+
+    Item getItem(int i);
 
     /**
      * @brief GetOutputMsg : Returns the output message test

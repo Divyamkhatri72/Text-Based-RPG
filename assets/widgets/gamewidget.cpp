@@ -201,21 +201,22 @@ void GameWidget::UpdateBoard()
             _boardGrid->addWidget(new TileSprite("tile"), i, j, 1, 1);
 
             /// Check whether the tile contains an entity
-            if (shared_ptr<Entity> possibleContent = _env->getTileEntity(tileX, tileY))
-            {
-                if (possibleContent->getItemType() == "item")
+            Content possibleContent = _env->getTileContent(tileX, tileY);
+
+                if (possibleContent.contentType== "item")
                 {
                     /// Draw item icon
                     _boardGrid->addWidget(new TileSprite("item"), i, j, 1, 1);
                 }
-                else if (possibleContent->getItemType() == "character")
+                else if (possibleContent.contentType == "character")
                 {
+                    shared_ptr<Character> characterRef= make_shared<Character>(_env->getEnemy(possibleContent.index));
                     /// Draw character sprite
                     _boardGrid->addWidget(
-                        new TileSprite(to_string(possibleContent->getItemSubtype())),
+                        new TileSprite(to_string(static_cast<int>(characterRef->getRace()))),
                         i, j, 1, 1);
                 }
-            }
+
         }
     }
 
