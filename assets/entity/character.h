@@ -57,12 +57,12 @@ public:
     void victory(Character& enemy);
     void defeat();
     Race getRace(){ return this->_race;}
-    int getAttack(){return attack;}
+    int getACurrentAttack(){return attack;}
     float getAttackChance(){return attackChance;}
-    int getDefence(){return defence;}
+    int getCurrentDefence(){return defence;}
     float getDefenceChance(){return defenceChance;}
-    int getHealth(){return health;}
-    int getStrength(){return strength;}
+    int getCurrentHealth(){return health;}
+    int getCurrentStrength(){return strength;}
     vector<Item> getInventory(){return _inventory;}
     int getGold(){return _gold;}
     string getName(){return _name;}

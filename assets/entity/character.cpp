@@ -246,6 +246,22 @@ void Player::victory(Character& enemy){
 
 void Player::pickUp(Item& item){
     this->_inventory.push_back(item);
+    updateModifier();
+    int itemWeight{};
+    int totalWeight{};
+    int allowedWeight = this->getCurrentStrength();
+
+    for(int i =0; i < static_cast<int>(_inventory.size()); i++){
+        itemWeight = item.getWeight();
+        totalWeight += itemWeight;
+
+        if(totalWeight > allowedWeight || item.getType() == _inventory[i].getType()){
+            _inventory.pop_back();
+            updateModifier();
+            break;
+        }
+
+    }
 
 }
 
