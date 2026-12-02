@@ -166,8 +166,7 @@ void Environment::generateMap(int length, int width)
                 content = nullptr;   // 0-3: empty (40%)
             }
             else if(roll < 7){       // 4-6: enemy (30%)
-                Race race = static_cast<Race>(_rng() % 5);
-                Character enemy =*new Character(race,make_shared<bool>(_isDaytime));
+                Character enemy = generateNPC();
                 _enemies.push_back(enemy);
                 content = make_shared<Entity>(_enemies.back());
             }

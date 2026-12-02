@@ -3,14 +3,13 @@
 #include <QKeyEvent>
 #include "assets/environment/environment.h"
 
-Character::Character(Race race, shared_ptr<bool> isDay)
+Character::Character(Race race)
 {
-    typeName= "character";
-    subType= static_cast<int>(race);
-
+    Environment e;
+    _isDay = e.IsDayTime();
     _race=race;
-    _isDay=isDay;
 
+    setRaceStats();
     updateModifier();
 }
 
@@ -218,7 +217,15 @@ void Character::Interract(){
 
 }
 
-Player::Player(Race race, string n): Character(race,nullptr)
+void Character::updateInventory(vector<Item> stuff){
+    _inventory = stuff;
+}
+
+void Character::updateName(string name){
+    _name = name;
+}
+
+Player::Player(Race race, string n): Character(race)
 {
     _name=n;
     typeName= "character";
@@ -250,4 +257,39 @@ void Player::defeat(){
 
 }
 
+Character generateNPC(){
+    Environment e;
+
+    int itemRoll{};
+    int nameRoll{};
+    int raceRoll{};
+    vector<string> nameList;
+    string name;
+    vector<Item> inventory;
+
+    mt19937 mt(time(nullptr));
+    nameList = {"Aldric", "Thalindra", "Vaelorn", "Eryndor", "Morgath", "Sylvara", "Kaelith", "Draven", "Nymeria", "Zephros"};
+    itemRoll = mt()%3;               ///NPC can have atmost 2 items;
+    nameRoll = mt()%10;
+    raceRoll = mt()%5;
+
+    name = nameList[nameRoll];
+    Race race = static_cast<Race>(raceRoll);
+
+    for (int i = 0; i < itemRoll; i++)
+    {
+        int typeRoll = mt() % 8;
+
+        ItemType type = static_cast<ItemType>(typeRoll);
+
+        Item item(type);
+
+        inventory.push_back(item);
+    }
+
+    Character npc(race);
+    npc.updateName(name);
+    npc.updateInventory(inventory);
+    return npc;
+}
 

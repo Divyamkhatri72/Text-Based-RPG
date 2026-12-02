@@ -5,7 +5,7 @@
 class Entity{
     protected:
         int positionX, positionY, subType;
-
+        int _Attack{}, _Defence{}, _Health{}, _Strength{};
         std::string typeName;
 
 
