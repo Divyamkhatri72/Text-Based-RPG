@@ -31,11 +31,7 @@ private:
     int _weight{};
 
     // Changes applied to the owner's stats (negative = decrease)
-    int _attackMod{};
-    int _defenceMod{};
-    int _healthMod{};
-    int _strengthMod{};
-
+    int _Attack{}, _Defence{}, _Health{}, _Strength{};
 public:
     explicit Item(ItemType type);
 
@@ -44,10 +40,10 @@ public:
     const std::string& getName() const { return _name; }
     int getWeight() const { return _weight; }
 
-    int getAttackMod() const { return _attackMod; }
-    int getDefenceMod() const { return _defenceMod; }
-    int getHealthMod() const { return _healthMod; }
-    int getStrengthMod() const { return _strengthMod; }
+    int getAttackMod() const { return _Attack; }
+    int getDefenceMod() const { return _Defence; }
+    int getHealthMod() const { return _Health; }
+    int getStrengthMod() const { return _Strength; }
     void Interract() override;
 };
 

@@ -5,6 +5,9 @@
 #include "item.h"
 #include <memory>
 #include <vector>
+#include <string>
+#include <random>
+#include <ctime>
 
 using namespace std;
 
@@ -22,16 +25,14 @@ enum class Race{
 class Character : virtual public Entity{
 protected:
     Race _race;
-    shared_ptr<bool> _isDay;
+    string _name;
+    bool _isDay;
     vector<Item> _inventory;
-
-private:
-    int _Attack, _Defence, _Health, _Strength;
     float _AttackChance, _DefenceChance;
 
 
 public:
-    explicit Character(Race _race=Race::Human, shared_ptr<bool> isDay=nullptr);
+    explicit Character(Race _race=Race::Human);
     int attack, defence, health, strength;
     float attackChance, defenceChance;
 
@@ -42,6 +43,8 @@ public:
     void attacking(Character& enemy);
     void defend(Character& enemy);
     void defeat(Player& player);
+    void updateInventory(vector<Item>);
+    void updateName(string name);
     Race getRace();
 };
 
@@ -53,10 +56,22 @@ public:
     void pickUp(Item& item);
     void victory(Character& enemy);
     void defeat();
+    Race getRace(){ return this->_race;}
+    int getAttack(){return attack;}
+    float getAttackChance(){return attackChance;}
+    int getDefence(){return defence;}
+    float getDefenceChance(){return defenceChance;}
+    int getHealth(){return health;}
+    int getStrength(){return strength;}
+    vector<Item> getInventory(){return _inventory;}
+    int getGold(){return _gold;}
+    string getName(){return _name;}
+
 
 private:
     int _gold;
     string _name;
 };
 
+Character generateNPC();
 #endif // CHARACTER_H
