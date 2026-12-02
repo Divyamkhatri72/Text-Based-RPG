@@ -37,27 +37,30 @@ void Environment::ReceiveCommand(QChar c)
     _nrOfMoves++;
     switch(c.toLatin1()){
     case 'N':
+        _outputMSG="You walk up north";
         if(_canMove)
         movePlayer(-1,0);
-        _outputMSG="You walk up north";
         break;
 
     case 'E':
+         _outputMSG="You go east-ward";
         if(_canMove)
         movePlayer(0,1);
-        _outputMSG="You go east-ward";
+
         break;
 
     case 'W':
+        _outputMSG="You go west-ward";
         if(_canMove)
         movePlayer(0,-1);
-        _outputMSG="You go west-ward";
+
         break;
 
     case 'S':
+        _outputMSG="You go down south";
         if(_canMove)
         movePlayer(1,0);
-        _outputMSG="You go down south";
+
         break;
 
     case 'p': {
@@ -80,12 +83,13 @@ void Environment::ReceiveCommand(QChar c)
         if(shared_ptr<Entity> content = _gameGrid[_player->getY()]._list[_player->getX()].content)
         {
             if(content->getItemType()!="Character"){
-                cout << "An Enemy is here" << endl;
+                _outputMSG="You strike at soneone.";
+
 
             }
             else
             {
-                cout << "Nothing to attack here" << endl;
+               _outputMSG="You swung your weapon at the air.";
                 _nrOfMoves--;                       // not a valid move
                 break;
             }
@@ -311,6 +315,7 @@ void Environment::movePlayer(int dx, int dy)
     int y = oldY + dy;
 
     if(x < 0 || x >= _x || y < 0 || y >= _y){
+
         _outputMSG+=",into a stone wall.";
         //cout << "out of index" << endl;
         return;                      // player was never moved, so it stays on the old tile
@@ -326,7 +331,6 @@ void Environment::movePlayer(int dx, int dy)
     if(shared_ptr<Entity> content = _gameGrid[_player->getY()]._list[_player->getX()].content)
     {
         if(content->getItemType()!="Character"){
-            _outputMSG="You swung your weapon at the air.";
             _nrOfMoves--;                       // not a valid move
         }
         else

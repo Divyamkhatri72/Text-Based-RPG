@@ -8,11 +8,13 @@
  * @param e
  * @param p
  */
-GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e)
+GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e,shared_ptr<Player> p)
     : QWidget(parent)
     , ui(new Ui::GameWidget)
 {
     _env=e;///< Assign environment pointer
+
+    _p=p;
 
     ///< Setup field for text commands
     _command=new QLineEdit(this);
@@ -176,6 +178,7 @@ void GameWidget::ClearGrid(QGridLayout *q)
  */
 void GameWidget::UpdateBoard()
 {
+
     ///Remove all previous tiles in the widget
     ClearGrid(_boardGrid);
 
@@ -220,7 +223,11 @@ void GameWidget::UpdateBoard()
     int pRX = initX - startX;
     int pRY = initY - startY;
 
-    /// Draw the player
+    _boardGrid->addWidget(
+        new TileSprite(to_string(static_cast<int>(_p->getRace()))),
+        pRX, pRY, 1, 1);
+
+    /// Draw the player pointer
     _boardGrid->addWidget(new TileSprite("p"), pRX, pRY, 1, 1);///< draw a marker at the original coordinates
 
 
@@ -234,22 +241,24 @@ void GameWidget::UpdateInventory()
     /// Remove all previous information in the widget
     ClearGrid(_inventoryGrid);
 
+
     ///Retrieve player stats
     //NOT IMPLEMENTED YET. APPEND INFO ONCE IT IS RETRIEVED IN THE FOLLOWING WIDGETS ( CURRENT VALUES ARE ONLY PLACEHOLDERS )
-    string name{"Name"};
-    int race{0};
-    int hp{0};
-    int atk{222};
-    int def{222};
-    int atkC{0};
-    int defC{0};
+    string name{_p->getName()};
+    int race{static_cast<int>(_p->getRace())};
+    int hp{_p->getHealth()};
+    int atk{_p->getAttack()};
+    int def{_p->getDefence()};
+    int atkC{static_cast<int>(_p->getAttackChance()*100)};
+    int defC{static_cast<int>(_p->getDefenceChance()*100)};
+
     string weaponName{"none"};
     string armorName{"none"};
     string shieldName{"none"};
     vector<string> ringName{};
-    int strength{23};
-    int remainingCapacity{111};
-    int money{0};
+    int strength{_p->getStrength()};
+    int remainingCapacity{0};
+    int money{_p->getGold()};
 
     /// Player portrait
     _inventoryGrid->addWidget(new QLabel(QString::fromStdString("<img src='../../assets/graphics/portraits/portrait_"s+to_string(race)+".png'  height='300' /> "s)),0,0,8,3);///< Add widget with player's name

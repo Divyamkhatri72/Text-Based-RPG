@@ -32,7 +32,7 @@ public:
      * @param e : pointer to environment
      * @param p : pointer to the player character
      */
-    GameWidget(QWidget *parent=nullptr,shared_ptr<Environment> e=nullptr);
+    GameWidget(QWidget *parent=nullptr,shared_ptr<Environment> e=nullptr,shared_ptr<Player> p=nullptr);
     /**
      * @brief UpdateBoard : Function which refreshes the grid displayed on the board. Used to update the visuals every time the player inputs a command
      */

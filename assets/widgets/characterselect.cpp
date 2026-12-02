@@ -49,7 +49,7 @@ CharacterSelect::CharacterSelect(QWidget *parent,BoardSetup *b, shared_ptr<Playe
 
     ///< Setup picture showcasing the player character
     _picture=new QLabel(this);
-    _picture->setText(QString::fromStdString("<img src='../../assets/graphics/portraits/portrait_Human.png' width='100'/>"s));
+    _picture->setText(QString::fromStdString("<img src='../../assets/graphics/portraits/portrait_0.png' width='100'/>"s));
     _picture->setMinimumWidth(100);
     connect(_raceSelect,&QComboBox::currentIndexChanged,this,&CharacterSelect::SwitchPortrait);///< Assign SwitchPortrait to execute when the player changes the race they selected
 
