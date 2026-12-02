@@ -33,6 +33,8 @@ Environment::Environment():
  */
 void Environment::ReceiveCommand(QChar c)
 {
+    //shared_ptr<Entity> content = getTileEntity( _player->getX(),_player->getY());
+
     /// Count that a move was made pre-amptively
     _nrOfMoves++;
     switch(c.toLatin1()){
@@ -46,58 +48,64 @@ void Environment::ReceiveCommand(QChar c)
          _outputMSG="You go east-ward";
         if(_canMove)
         movePlayer(0,1);
-
         break;
 
     case 'W':
         _outputMSG="You go west-ward";
         if(_canMove)
         movePlayer(0,-1);
-
         break;
 
     case 'S':
         _outputMSG="You go down south";
         if(_canMove)
         movePlayer(1,0);
-
         break;
 
-    case 'p': {
-        auto& content = _gameGrid[_player->getY()]._list[_player->getX()].content;
-        auto item = dynamic_pointer_cast<Item>(content);
+    case 'p': {        
+        if(shared_ptr<Entity> content = getTileEntity( _player->getX(),_player->getY()) )
+        {
+            qDebug()<<content->getItemType();
 
-        if(!item){
-            cout << "Nothing to pick up here." << endl;
-            _nrOfMoves--;
+            if(content->getItemType()=="item"){
+
+                shared_ptr<Item> item=dynamic_pointer_cast<Item>(content);
+
+                // _player->attacking(target);
+
+                //target->attacking(_player);
+                _outputMSG="You grab a "s+to_string(static_cast<int>(item->getItemSubtype()));
+                //_player->pickUp(*item);
+            }
+        }
+        else
+        {
+           _outputMSG="There is nothing of worth here.";
+            _nrOfMoves--;                       // not a valid move
             break;
         }
 
-        _player->pickUp(*item);
-        content = nullptr;
         break;
     }
 
     case 'a': {
-
-        if(shared_ptr<Entity> content = _gameGrid[_player->getY()]._list[_player->getX()].content)
+        if(shared_ptr<Entity> content = getTileEntity( _player->getX(),_player->getY()) )
         {
-            if(content->getItemType()!="Character"){
-                _outputMSG="You strike at soneone.";
+            qDebug()<<content->getItemType();
 
+            if(content->getItemType()=="character"){
 
+                shared_ptr<Character> target=dynamic_pointer_cast<Character>(content);
+
+                // _player->attacking(target);
+
+                //target->attacking(_player);
+                _outputMSG="You strike at the "s+to_string(static_cast<int>(target->getRace()));
             }
-            else
-            {
-               _outputMSG="You swung your weapon at the air.";
-                _nrOfMoves--;                       // not a valid move
-                break;
-            }
-
         }
         else
         {
-            cout << "You can't attack free loot bozo" << endl;
+            _outputMSG="You swung your weapon at the air.";
             _nrOfMoves--;                       // not a valid move
             break;
         }
@@ -106,23 +114,6 @@ void Environment::ReceiveCommand(QChar c)
 
 
 
-        /*
-
-        _player->attacking(content.get());             // player attacks
-
-        if(enemy->health <= 0){                 // enemy dead: player wins, clear the tile
-            _player->victory(*enemy);
-            content = nullptr;
-        }
-        else{
-            enemy->attacking(*_player);         // enemy attacks right after
-            if(_player->health <= 0){
-                _player->defeat();
-            }
-            else
-                cout << "Attack again or move away?" << endl;
-        }
-*/
         break;
     }
 
@@ -333,15 +324,7 @@ void Environment::movePlayer(int dx, int dy)
         if(content->getItemType()!="Character"){
             _nrOfMoves--;                       // not a valid move
         }
-        else
-        {
-            cout << "An enemy is here" << endl;
-        }
-
     }
-
-
-
 }
 
 void Environment::encounter(int x, int y)
