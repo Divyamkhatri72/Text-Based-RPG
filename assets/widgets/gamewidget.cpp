@@ -39,29 +39,35 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e)
     _inventoryContainer->setMinimumSize(350,350);
     _inventoryContainer->setVisible(false);
 
+    _commandOutput=new QLabel(this);
+    _commandOutput->setText(QString::fromStdString(_env->GetOutputMsg()));
+
     ///< Setup game over message
     _gameOver=new QLabel(this);
     _gameOver->setText("Game Over");
-    _gameOver->move(200,200);
+    _gameOver->setAlignment(Qt::AlignCenter);
+    _gameOver->setFont(QFont("Arial",20));
     _gameOver->setVisible(false);
+
+    _finalCoinScore=new QLabel(this);
+    _finalCoinScore->setVisible(false);
 
     ///< Setup game won message
     _gameWon=new QLabel(this);
     _gameWon->setText("You Won !");
-    _gameWon->move(200,200);
+    _gameWon->setAlignment(Qt::AlignCenter);
+    _gameWon->setFont(QFont("Arial",30));
     _gameWon->setVisible(false);
 
 
     _Layout=new QVBoxLayout(this);
-
     _Layout->addWidget(_boardContainer);
     _Layout->addWidget(_inventoryContainer);
     _Layout->addWidget(_gameWon);
+    _Layout->addWidget(_finalCoinScore);
     _Layout->addWidget(_gameOver);
+    _Layout->addWidget(_commandOutput);
     _Layout->addWidget(_command);
-
-
-
 
     ///< Set the size to fixed dimensions
     this->setFixedSize(370,480);
@@ -80,12 +86,13 @@ void GameWidget::keyPressEvent(QKeyEvent *event)
     {
         QChar commandInit{_command->text().at(0)};///< Get the first character in the command
         _env->ReceiveCommand(commandInit);///< Have environment execute the command
+        _commandOutput->setText(QString::fromStdString(_env->GetOutputMsg()));///< Showcase the output for the command
 
-        /// If there are no more monsters on the board
-        if(false)//REPLACE false WITH A CONDITION FROM THE ENVIRONMENT
+        /// If all themonsters have been defeated
+        if(_env->hasWon())
             WinGame();///< Show Win message
-        /// Else If the player character's health is equal to 0
-        else if(false)//REPLACE false WITH A REFERENCE TO THE PLAYER'S HEALTH
+        /// Else If the player character's health is equal to or less than 0
+        else if(_env->hasLost())
             LoseGame();///< Show Lose message
         ///Else
         else{
@@ -103,14 +110,49 @@ void GameWidget::keyPressEvent(QKeyEvent *event)
                 _inventoryContainer->setVisible(false);///< Hide inventory
                 _boardContainer->setVisible(true);///< Show Board
             }
+            ///Else if the command was to close the game
+            else if (commandInit=='e')
+                this->close();///< Close this window
+
+
+
             /// if the board is visisble
             if(_boardContainer->isVisible())
-                // USE FUNCTION WHICH TAKES COORDINATES OF PLAYER ON THE BOARD HERE AND REPLACE THE 0'S WITH THE RESULTS OF THAT
                 UpdateBoard();///< Reset the grid (with the player character's coordinates) to reset the board's changes
         }
         _command->setText("");///< Clear command field
     }
 }
+
+
+bool GameWidget::Confirm()
+{
+    /// Generate confirmation popup
+    QMessageBox::StandardButton confirm = QMessageBox::warning(this, "Closing message prompt",
+                                                           "Are you sure you want to close the game?",
+                                                           QMessageBox::No | QMessageBox::Yes);
+
+    ///If the user selected to close the game
+    if (confirm == QMessageBox::Yes)
+    {
+        return true;///< accept closing request
+    }
+    ///Else
+    else
+        return false; ///< deny closing request
+
+}
+
+void GameWidget::closeEvent(QCloseEvent *event)
+{
+    ///If the player made a valid request to close the game
+    if(Confirm())
+        event->accept();///< close the game
+    else
+        event->ignore();///< keep game open
+
+}
+
 
 void GameWidget::ClearGrid(QGridLayout *q)
 {
@@ -182,42 +224,6 @@ void GameWidget::UpdateBoard()
     _boardGrid->addWidget(new TileSprite("p"), pRX, pRY, 1, 1);///< draw a marker at the original coordinates
 
 
-
-
-    /// For every potential item in a 5x5 area around the initial set of coordinates ( with the deviations from X and Y as references )
-    //for ( int i=devX-2;i<=devX+2; i++)
-        //for (int j=devY-2;j<=devY+2;j++)
-        {
-
-            /*
-            /// If the coordinates are not out of bounds
-            if ((i&j)>=0 && i<_env->Width() && j<_env->Height())
-            {
-                 _boardGrid->addWidget(new TileSprite("tile"),i%5,j%5,1,1);///< Draw a grid tile for each valid tilenode
-                if(shared_ptr<Entity> possibleContent=_env->getTileEntity(i,j))
-                {
-                    if(possibleContent->getItemType()=="item") ///< If the tileNode is occupied by an item
-                    {
-                        _boardGrid->addWidget(new TileSprite("item"),i%5,j%5,1,1); ///< draw the item Icon
-                    }
-
-                    if(possibleContent->getItemType()=="character")///< Else if it's a character
-                    {
-                        ///< Get the character's race and refference to do draw the associated sprite
-                        _boardGrid->addWidget(new TileSprite(to_string(possibleContent->getItemSubtype())),i%5,j%5,1,1);//no definitive method to get the race of the character
-                    }
-                }
-            }
-            */
-        }
-
-    /**
-             * if the initX and initY are above 1 and less than (width or height) -1
-             * keep them at the center and just render the stuff around them
-             *
-             *
-             */
-
 }
 
 /**
@@ -228,60 +234,82 @@ void GameWidget::UpdateInventory()
     /// Remove all previous information in the widget
     ClearGrid(_inventoryGrid);
 
-    ///< Retrieve player stats
-    // NOT IMPLEMENTED YET. EITHER HAVE THE DATA SAVED IN THE VARIABLES BELOW OR CHANGE THAT TO STH. ELSE
-    string name{""};
-    string race{""};
+    ///Retrieve player stats
+    //NOT IMPLEMENTED YET. APPEND INFO ONCE IT IS RETRIEVED IN THE FOLLOWING WIDGETS ( CURRENT VALUES ARE ONLY PLACEHOLDERS )
+    string name{"Name"};
+    int race{0};
     int hp{0};
-    int atk{0};
-    int def{0};
+    int atk{222};
+    int def{222};
     int atkC{0};
     int defC{0};
     string weaponName{"none"};
     string armorName{"none"};
     string shieldName{"none"};
-    string ringName{"none"};
-    int weightCapacity{0};
-    int remainingCapacity{0};
+    vector<string> ringName{};
+    int strength{23};
+    int remainingCapacity{111};
     int money{0};
 
-    /// Basic stats
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Name : "s+name)),0,0,2,1);///< Add widget with player's name
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Race : "s+race)),0,2,2,1);///< Add widget with player's race
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Health : "s+to_string(hp))),1,0,1,4);///< Add widget for the player's current health
+    /// Player portrait
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString("<img src='../../assets/graphics/portraits/portrait_"s+to_string(race)+".png'  height='300' /> "s)),0,0,8,3);///< Add widget with player's name
+    ///Basic stats
+    string raceString{""};
+    switch(race){
+    default:
+    case 0:
+        raceString="Human";
+        break;
+    case 1:
+        raceString="Elf";
+        break;
+    case 2:
+        raceString="Dwarf";
+        break;
+    case 3:
+        raceString="Hobbit";
+        break;
+    case 4:
+        raceString="Orc";
+        break;
+
+    }
+
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(name + " the "s+raceString)),0,3,1,2);///< Add widget with player's name
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Health : "s+to_string(hp))),1,3,1,2);///< Add widget for the player's current health
 
     /// Combat stats
-    _inventoryGrid->addWidget(new QLabel(" Attack "),2,0,1,1,Qt::AlignCenter);///< Add widgets for attack
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(to_string(atk))),3,0,1,1,Qt::AlignCenter);
-
-    _inventoryGrid->addWidget(new QLabel(" Defense "),2,1,1,1,Qt::AlignCenter);///< Add widgets for defense
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(to_string(def))),3,1,1,1,Qt::AlignCenter);
-
-    _inventoryGrid->addWidget(new QLabel(" Atk. chance "),2,2,1,1,Qt::AlignCenter);///< Add widgets for attack chance
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(to_string(atkC)+"%")),3,2,1,1,Qt::AlignCenter);
-
-    _inventoryGrid->addWidget(new QLabel(" Def. chance "),2,3,1,1,Qt::AlignCenter);///< Add widgets for attack chance
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(to_string(defC)+"%")),3,3,1,1,Qt::AlignCenter);
+    /// Attack
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Atk : "+to_string(atk) + "\n ( " + to_string(atkC)+"%"+" chance to hit )")),2,3,1,2);
+    /// Defense
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Def : "s+to_string(def)+ "\n ( " + to_string(defC)+"%"+" chance to parry )")),3,3,1,2);
 
     /// Equipped items
-    _inventoryGrid->addWidget(new QLabel(" Weapon "),4,0,1,1,Qt::AlignCenter);///< Add widgets for the currently equipped weapon
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(weaponName)),5,0,1,1,Qt::AlignCenter);
+    QLabel* w=new QLabel(QString::fromStdString(" Weapon : "s+weaponName));
+    QLabel* a=new QLabel(QString::fromStdString(" Armor : "s+armorName));
+    QLabel* s=new QLabel(QString::fromStdString(" Shield : "s+shieldName));
+    string rings{""};
+    for(string names : ringName)
+    {
+        rings+=names;
+        if(names!=ringName.back())
+            rings+=", ";
+    }
+    QLabel* r=new QLabel(QString::fromStdString(" Rings : "s+rings));
+    w->setWordWrap(true);
+    a->setWordWrap(true);
+    s->setWordWrap(true);
+    r->setWordWrap(true);
 
-    _inventoryGrid->addWidget(new QLabel(" Armor "),4,1,1,1,Qt::AlignCenter);///< Add widgets for the currently equipped armor
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(armorName)),5,1,1,1,Qt::AlignCenter);
-
-    _inventoryGrid->addWidget(new QLabel(" Shield "),4,2,1,1,Qt::AlignCenter);///< Add widgets for the currently equipped shield
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(shieldName)),5,2,1,1,Qt::AlignCenter);
-
-    _inventoryGrid->addWidget(new QLabel(" Ring "),4,3,1,1,Qt::AlignCenter);///< Add widgets for the currently equipped ring
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(ringName)),5,3,1,1,Qt::AlignCenter);
+    _inventoryGrid->addWidget(w,4,3,1,2);
+    _inventoryGrid->addWidget(a,5,3,1,2);
+    _inventoryGrid->addWidget(s,6,3,1,2);
+    _inventoryGrid->addWidget(r,7,3,1,2);
 
     /// Weight capapcity
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Total Capacity : "s+to_string(weightCapacity))),6,0,2,1);
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Remaining Capacity : "s+to_string(remainingCapacity))),6,2,2,1);
-
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Capacity : "s+to_string(remainingCapacity)+" / "+to_string(strength))),9,0);
     /// Money
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Money : "s+to_string(money))),7,0,4,2,Qt::AlignBottom);///< Add widget for the ammount of money gained
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Money : "s+to_string(money))),9,4,Qt::AlignRight);///< Add widget for the ammount of money gained
 }
 
 /**
@@ -289,9 +317,13 @@ void GameWidget::UpdateInventory()
  */
 void GameWidget::WinGame()
 {
+    ///Retrieve how many coins the player gathered
+    int score{0};
     _inventoryContainer->setVisible(false);///< Hide inventory
     _boardContainer->setVisible(false);///< Hide Board
     _gameWon->setVisible(true);
+    _finalCoinScore->setText(QString::fromStdString("Score : "+to_string(score)));
+    _finalCoinScore->setVisible(true);
 }
 
 /**
@@ -317,6 +349,10 @@ GameWidget::~GameWidget()
     delete _gameWon;
     delete _inventoryGrid;
     delete _inventoryContainer;
+    delete _commandOutput;
+    delete _PlayerPortrait;
+    delete _Layout;
+    delete _finalCoinScore;
 }
 
 /**

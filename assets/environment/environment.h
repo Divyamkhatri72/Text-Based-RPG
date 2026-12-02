@@ -54,15 +54,23 @@ public:
      */
     void generateMap(int length, int width);
 
+    /**
+     * @brief Width , Height : Functions used to return the width and height of the board. Used for rendering the board
+     * @return
+     */
     int Width();
     int Height();
 
     /**
-     * @brief PlacePlayer : Used so that the environment has a pointer to the player character so that it can interract with the environment. Nees to be re-named
+     * @brief PlacePlayer : Saves a pointer to the player in the environment and places the player somewhere in it
      * @param p : shared pointer to the player
      */
     void PlacePlayer(shared_ptr<Player> p);
 
+    /**
+     * @brief PlayerX , PlayerY : Functions that return the player's X and Y coordinates, respectively. Used for render the player on the board
+     * @return
+     */
     int PlayerX();
     int PlayerY();
 
@@ -74,11 +82,51 @@ public:
      */
     shared_ptr<Entity> getTileEntity(int x, int y);
 
+    /**
+     * @brief GetOutputMsg : Returns the output message test
+     * @return
+     */
+    string GetOutputMsg();
+
+    /**
+     * @brief hasWon : Function which returns whether the player won the game yet
+     * @return
+     */
+    bool hasWon();
+    /**
+     * @brief hasWon : Function which returns whether the player lost or not
+     * @return
+     */
+    bool hasLost();
+
 
 private:
 
     int _x, _y;
+
+
     mt19937 _rng;
+
+    /**
+     * @brief canMove : Used when the inventory menu is opened to not allow for the player to move/attack when the inventory menu is open
+     */
+    bool _canMove;
+
+    /**
+     * @brief _won : Used to determine if the player won the game
+     */
+    bool _won;
+
+    /**
+     * @brief _lost : Usedto determine if the player lost the game
+     */
+    bool _lost;
+
+
+    /**
+     * @brief _outputMSG : Output message that indicates the results of the command to the player.
+     */
+    string _outputMSG;
 
     /**
      * @brief _nrOfMoves : used to determine how many moves/ commands the player has set. Usedin calculating the day/ night cycle

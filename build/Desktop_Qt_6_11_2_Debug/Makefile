@@ -1106,6 +1106,10 @@ moc_boardsetup.cpp: ../../assets/widgets/boardsetup.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgraphicsscene.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGroupBox \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgroupbox.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QMessageBox \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qmessagebox.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qdialog.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qdialogbuttonbox.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QPushButton \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qpushbutton.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qabstractbutton.h \
@@ -1337,6 +1341,10 @@ moc_gamewidget.cpp: ../../assets/widgets/gamewidget.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgraphicsscene.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGroupBox \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgroupbox.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QMessageBox \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qmessagebox.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qdialog.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qdialogbuttonbox.h \
 		moc_predefs.h \
 		/home/uberus/Qt/6.11.2/gcc_64/libexec/moc
 	/home/uberus/Qt/6.11.2/gcc_64/libexec/moc $(DEFINES) --include '/home/uberus/Git/Github Repositories/Text-Based-RPG/build/Desktop_Qt_6_11_2_Debug/moc_predefs.h' -I/home/uberus/Qt/6.11.2/gcc_64/mkspecs/linux-g++ -I'/home/uberus/Git/Github Repositories/Text-Based-RPG' -I/home/uberus/Qt/6.11.2/gcc_64/include -I/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets -I/home/uberus/Qt/6.11.2/gcc_64/include/QtGui -I/home/uberus/Qt/6.11.2/gcc_64/include/QtCore -I. -I/usr/include/c++/13 -I/usr/include/x86_64-linux-gnu/c++/13 -I/usr/include/c++/13/backward -I/usr/lib/gcc/x86_64-linux-gnu/13/include -I/usr/local/include -I/usr/include/x86_64-linux-gnu -I/usr/include ../../assets/widgets/gamewidget.h -o moc_gamewidget.cpp
@@ -1567,6 +1575,10 @@ moc_characterselect.cpp: ../../assets/widgets/characterselect.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgraphicsscene.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGroupBox \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgroupbox.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QMessageBox \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qmessagebox.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qdialog.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qdialogbuttonbox.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QPushButton \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qpushbutton.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qabstractbutton.h \
@@ -1798,7 +1810,10 @@ character.o: ../../assets/entity/character.cpp ../../assets/entity/character.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qinputmethod.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qlocale.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qguiapplication_platform.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qkeysequence.h
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qkeysequence.h \
+		../../assets/environment/environment.h \
+		../../assets/environment/tilelist.h \
+		../../assets/environment/tilenode.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o character.o ../../assets/entity/character.cpp
 
 item.o: ../../assets/entity/item.cpp ../../assets/entity/item.h \
@@ -1920,7 +1935,19 @@ environment.o: ../../assets/environment/environment.cpp ../../assets/environment
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcontainerinfo.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qscopeguard.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject_impl.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qbindingstorage.h
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qbindingstorage.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qdebug.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtextstream.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcontiguouscache.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qsharedpointer.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qshareddata.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qsharedpointer_impl.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qmap.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qshareddata_impl.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qset.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qhash.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qvarlengtharray.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qalloc.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o environment.o ../../assets/environment/environment.cpp
 
 tilelist.o: ../../assets/environment/tilelist.cpp ../../assets/environment/tilelist.h \
@@ -2153,10 +2180,17 @@ boardsetup.o: ../../assets/widgets/boardsetup.cpp ../../assets/widgets/boardsetu
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgraphicsscene.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGroupBox \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgroupbox.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QMessageBox \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qmessagebox.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qdialog.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qdialogbuttonbox.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QPushButton \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qpushbutton.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qabstractbutton.h \
 		ui_boardsetup.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/QVariant \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QApplication \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qapplication.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/QIntValidator \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtGui/qvalidator.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qregularexpression.h \
@@ -2387,7 +2421,14 @@ gamewidget.o: ../../assets/widgets/gamewidget.cpp ../../assets/widgets/gamewidge
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgraphicsscene.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGroupBox \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgroupbox.h \
-		ui_gamewidget.h
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QMessageBox \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qmessagebox.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qdialog.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qdialogbuttonbox.h \
+		ui_gamewidget.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/QVariant \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QApplication \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qapplication.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o gamewidget.o ../../assets/widgets/gamewidget.cpp
 
 characterselect.o: ../../assets/widgets/characterselect.cpp ../../assets/widgets/characterselect.h \
@@ -2616,6 +2657,10 @@ characterselect.o: ../../assets/widgets/characterselect.cpp ../../assets/widgets
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgraphicsscene.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGroupBox \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgroupbox.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QMessageBox \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qmessagebox.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qdialog.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qdialogbuttonbox.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QPushButton \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qpushbutton.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qabstractbutton.h \
@@ -2633,7 +2678,10 @@ characterselect.o: ../../assets/widgets/characterselect.cpp ../../assets/widgets
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qtabwidget.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qrubberband.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qabstractitemmodel.h \
-		ui_characterselect.h
+		ui_characterselect.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/QVariant \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QApplication \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qapplication.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o characterselect.o ../../assets/widgets/characterselect.cpp
 
 main.o: ../../main.cpp ../../assets/environment/environment.h \
@@ -2861,6 +2909,10 @@ main.o: ../../main.cpp ../../assets/environment/environment.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgraphicsscene.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QGroupBox \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qgroupbox.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QMessageBox \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qmessagebox.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qdialog.h \
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qdialogbuttonbox.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/QPushButton \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qpushbutton.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtWidgets/qabstractbutton.h \

@@ -12,8 +12,6 @@
 #include <random>
 #include <iostream>
 
-
-
 using namespace std;
 
 /**
@@ -24,7 +22,10 @@ Environment::Environment():
      _rng(random_device{}()), _nrOfMoves(0),
     _isDaytime(true)
 {
-
+    _outputMSG="You're awake now. Time to begin your journey";
+    _canMove=true;
+    _lost=false;
+    _won=false;
 }
 /**
  * @brief Environment::ReceiveCommand
@@ -36,19 +37,27 @@ void Environment::ReceiveCommand(QChar c)
     _nrOfMoves++;
     switch(c.toLatin1()){
     case 'N':
+        if(_canMove)
         movePlayer(-1,0);
+        _outputMSG="You walk up north";
         break;
 
     case 'E':
+        if(_canMove)
         movePlayer(0,1);
+        _outputMSG="You go east-ward";
         break;
 
     case 'W':
+        if(_canMove)
         movePlayer(0,-1);
+        _outputMSG="You go west-ward";
         break;
 
     case 'S':
+        if(_canMove)
         movePlayer(1,0);
+        _outputMSG="You go down south";
         break;
 
     case 'p': {
@@ -114,10 +123,12 @@ void Environment::ReceiveCommand(QChar c)
     }
 
     case 'l':
-        //shows board, or at least some of it
+        _outputMSG="Time to get back to your task.";
+        _canMove=true;///< Player can move when the inventory is closed.
         break;
     case 'i':
-        //shows inventory
+        _outputMSG="You inspect your belongings.";
+        _canMove=false;///< the player cannot move while the inventory is opened.
         break;
     case 'e':
         //exit the game
@@ -125,14 +136,42 @@ void Environment::ReceiveCommand(QChar c)
         break;
     default:
         /// Command is not recognised, therefore it is no longer counted as a valid move
+        _outputMSG="This isn't a proper command. Try something else";
         _nrOfMoves--;
         break;
     }
     ///> If 5 command were succesfully executed, the time is switched from day to night or vice-versa
     if(_nrOfMoves>=5)
     {
-        _isDaytime=_isDaytime?false:true;
+        if(_isDaytime)
+        {
+            _outputMSG="The sun has set.";
+            _isDaytime=false;
+            if(_player->getRace()==Race::Orc)
+                _outputMSG+=" You feel your strength grow amids the darkness.";
+        }
+        else
+        {
+            _outputMSG="The sun rose again.";
+            _isDaytime=true;
+            if(_player->getRace()==Race::Orc)
+                _outputMSG+="The light is making you feel more feeble than before.";
+        }
         _nrOfMoves=0;
+    }
+
+    /// If the player character died
+    if(_player->health<=0)
+    {
+        _lost=true;
+        _canMove=false;
+
+    }
+    /// If all the enemies were defeated
+    if(_enemies.size()<=0)
+    {
+        _won=true;
+        _canMove=false;
     }
 }
 
@@ -181,11 +220,6 @@ void Environment::generateMap(int length, int width)
         if(_gameGrid.size()>0)
             _gameGrid.back().BindBelow(list);
         _gameGrid.push_back(list);
-    }
-
-    // Link each row to the one below it
-    for(int row = 0; row + 1 < width; row++){
-   //     _gameGrid[row].BindBelow(_gameGrid[row + 1]);
     }
 }
 
@@ -254,6 +288,20 @@ int Environment::PlayerY()
 {
     return _player->getY();
 }
+string Environment::GetOutputMsg()
+{
+    return _outputMSG;
+}
+
+bool Environment::hasWon()
+{
+    return _won;
+}
+
+bool Environment::hasLost()
+{
+    return _lost;
+}
 
 void Environment::movePlayer(int dx, int dy)
 {
@@ -263,7 +311,8 @@ void Environment::movePlayer(int dx, int dy)
     int y = oldY + dy;
 
     if(x < 0 || x >= _x || y < 0 || y >= _y){
-        cout << "out of index" << endl;
+        _outputMSG+=",into a stone wall.";
+        //cout << "out of index" << endl;
         return;                      // player was never moved, so it stays on the old tile
     }
 
@@ -273,13 +322,11 @@ void Environment::movePlayer(int dx, int dy)
 
     if(_gameGrid[y]._list[x].content != nullptr)
         encounter(x, y);
-    qDebug()<<_player->getX()<<"  "<<_player->getY();
-
 
     if(shared_ptr<Entity> content = _gameGrid[_player->getY()]._list[_player->getX()].content)
     {
         if(content->getItemType()!="Character"){
-            cout << "Nothing to attack here." << endl;
+            _outputMSG="You swung your weapon at the air.";
             _nrOfMoves--;                       // not a valid move
         }
         else
@@ -298,7 +345,9 @@ void Environment::encounter(int x, int y)
     auto& content = _gameGrid[y]._list[x].content;
 
     if(dynamic_pointer_cast<Character>(content))
-        cout << "An enemy is here. [a]ttack or move away?" << endl;
+         _outputMSG="Someone is here, ready to strike you.[a]ttack them or leave?";
     else if(dynamic_pointer_cast<Item>(content))
-        cout << "There is an item here. [p]ick it up or move on?" << endl;
+        _outputMSG="There is something here. [p]ick it up or move on?";
 }
+
+

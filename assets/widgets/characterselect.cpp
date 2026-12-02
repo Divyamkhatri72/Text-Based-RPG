@@ -103,7 +103,7 @@ void CharacterSelect::closeEvent(QCloseEvent *event)
  * @brief CharacterSelect::SwitchPortrait
  */
 void CharacterSelect::SwitchPortrait(){
-    _picture->setText(QString::fromStdString("<img src='../../assets/graphics/portraits/portrait_"s+_raceSelect->currentText().toStdString()+".png' width='100'/>"s));
+    _picture->setText(QString::fromStdString("<img src='../../assets/graphics/portraits/portrait_"s+to_string(_raceSelect->currentIndex())+".png' width='100'/>"s));
 }
 /**
  * @brief CharacterSelect::~CharacterSelect : destructor
