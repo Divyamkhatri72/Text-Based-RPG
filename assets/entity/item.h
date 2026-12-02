@@ -44,6 +44,7 @@ public:
     int getDefenceMod() const { return _Defence; }
     int getHealthMod() const { return _Health; }
     int getStrengthMod() const { return _Strength; }
+    int getweight() const { return _weight;}
     void Interract() override;
 };
 
