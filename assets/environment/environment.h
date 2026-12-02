@@ -12,6 +12,7 @@
  * @brief The Environment class
  */
 #include "assets/entity/character.h"
+#include "assets/entity/player.h"
 #include "assets/entity/entity.h"
 #include "assets/environment/tilelist.h"
 #include "qobject.h"

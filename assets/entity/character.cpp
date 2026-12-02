@@ -110,7 +110,7 @@ void Character::updateModifier(){
     attackChance = _AttackChance;
     defenceChance = _DefenceChance;
 
-    for(const Item& item : _inventory){
+    for(Item item : rings){
         attack   += item.getAttackMod();
         defence  += item.getDefenceMod();
         health   += item.getHealthMod();
@@ -204,108 +204,52 @@ void Character::attacking(Character& enemy){
     }
 }
 
-void Character::defeat(Player& player){
-    player.victory(*this);
-
-}
 
 Race Character::getRace(){
     return this->_race;
 }
 
-void Character::Interract(){
 
-}
-
-void Character::updateInventory(vector<Item> stuff){
-    _inventory = stuff;
-}
 
 void Character::updateName(string name){
     _name = name;
 }
 
-Player::Player(Race race, string n): Character(race)
-{
-    _name=n;
-    typeName= "character";
-}
-
-void Player::SetDetails(Race race, string name)
-{
-    _race=race;
-    _name=name;
-}
-
-void Player::victory(Character& enemy){
-    int gold;
-    gold = enemy.defence;
-    this->_gold += gold;
-
-}
-
-void Player::pickUp(Item& item){
-    this->_inventory.push_back(item);
-    updateModifier();
-    int itemWeight{};
-    int totalWeight{};
-    int allowedWeight = this->getCurrentStrength();
-
-    for(int i =0; i < static_cast<int>(_inventory.size()); i++){
-        itemWeight = item.getWeight();
-        totalWeight += itemWeight;
-
-        if(totalWeight > allowedWeight || item.getType() == _inventory[i].getType()){
-            _inventory.pop_back();
-            updateModifier();
-            break;
-        }
-
-    }
-
-}
-
-void Player::Interract(){
-
-}
-
-void Player::defeat(){
-
-}
-
-Character generateNPC(){
+void Character::generateNPC(){
     Environment e;
 
-    int itemRoll{};
-    int nameRoll{};
-    int raceRoll{};
-    vector<string> nameList;
-    string name;
-    vector<Item> inventory;
-
     mt19937 mt(time(nullptr));
-    nameList = {"Aldric", "Thalindra", "Vaelorn", "Eryndor", "Morgath", "Sylvara", "Kaelith", "Draven", "Nymeria", "Zephros"};
-    itemRoll = mt()%3;               ///NPC can have atmost 2 items;
+
+    int nameRoll{0};
+    int raceRoll{0};
     nameRoll = mt()%10;
-    raceRoll = mt()%5;
 
-    name = nameList[nameRoll];
-    Race race = static_cast<Race>(raceRoll);
 
-    for (int i = 0; i < itemRoll; i++)
-    {
-        int typeRoll = mt() % 8;
+    vector<string> nameList{"Behelet", "Marrawan", "Mordred", "Kallagan", "Phobos", "Silvan", "Alamaaar", "Gkruwne", "Eme", "Princess"};
+raceRoll = mt()%5;
+    _race=static_cast<Race>(raceRoll);
+    _name=nameList[nameRoll];
 
-        ItemType type = static_cast<ItemType>(typeRoll);
+    int typeRoll = mt() % 3;
+    if(typeRoll<2)
+        weapon.setItem(static_cast<ItemType>(typeRoll));
 
-        Item item(type);
+    typeRoll = mt() % 3;
+    if(typeRoll<2)
+        armor.setItem(static_cast<ItemType>(typeRoll+2));
 
-        inventory.push_back(item);
-    }
+    typeRoll = mt() % 3;
+    if(typeRoll<2)
+        shield.setItem(static_cast<ItemType>(typeRoll+4));
 
-    Character npc(race);
-    npc.updateName(name);
-    npc.updateInventory(inventory);
-    return npc;
+    typeRoll = mt() % 2;
+
+    if(typeRoll<2)
+        for( int i=0;i<=typeRoll;i++)
+        {
+            typeRoll = mt() % 2;
+            Item it{static_cast<ItemType>(typeRoll+6)};
+
+        }
 }
 

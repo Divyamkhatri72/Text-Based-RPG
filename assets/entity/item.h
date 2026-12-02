@@ -33,7 +33,9 @@ private:
     // Changes applied to the owner's stats (negative = decrease)
     int _Attack{}, _Defence{}, _Health{}, _Strength{};
 public:
-    explicit Item(ItemType type);
+    Item();
+    Item(ItemType type);
+    void setItem(ItemType type);
 
     ItemType getType() const { return _type; }
     ItemCategory getCategory() const { return _category; }
@@ -45,7 +47,6 @@ public:
     int getHealthMod() const { return _Health; }
     int getStrengthMod() const { return _Strength; }
     int getweight() const { return _weight;}
-    void Interract() override;
 };
 
 #endif // ITEM_H

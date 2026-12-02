@@ -10,6 +10,7 @@ SOURCES += \
     assets/entity/entity.cpp \
     assets/entity/character.cpp \
     assets/entity/item.cpp \
+    assets/entity/player.cpp \
     assets/environment/environment.cpp \
     assets/environment/tilelist.cpp \
     assets/widgets/boardsetup.cpp \
@@ -22,6 +23,7 @@ HEADERS += \
     assets/entity/entity.h \
     assets/entity/character.h \
     assets/entity/item.h \
+    assets/entity/player.h \
     assets/environment/environment.h \
     assets/environment/tilelist.h \
     assets/environment/tilenode.h \

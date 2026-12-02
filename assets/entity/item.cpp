@@ -1,6 +1,13 @@
 #include "item.h"
 
-Item::Item(ItemType type) : _type(type){
+
+Item::Item() :_type(ItemType::Sword){}
+Item::Item(ItemType type)
+{
+    setItem(type);
+}
+
+void Item::setItem(ItemType type){
 
     typeName= "item";
     switch(type){
@@ -65,6 +72,3 @@ Item::Item(ItemType type) : _type(type){
     }
 }
 
-void Item::Interract(){
-
-}

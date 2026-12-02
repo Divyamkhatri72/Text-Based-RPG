@@ -11,7 +11,6 @@ class Entity{
 
     public:
         Entity();
-        virtual void Interract();
         std::string getItemType() const {return typeName;};
         int getItemSubtype() const {return subType;};
         int getAttack(){return _Attack;}

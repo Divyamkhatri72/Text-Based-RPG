@@ -7,10 +7,8 @@
  */
 #include "assets/environment/environment.h"
 #include "assets/environment/tilelist.h"
-#include "qdebug.h"
 #include "qobject.h"
 #include <random>
-#include <iostream>
 
 using namespace std;
 
@@ -185,7 +183,8 @@ void Environment::generateMap(int length, int width)
                 content = {-1,"empty"};   // 0-3: empty (40%)
             }
             else if(roll < 7){       // 4-6: enemy (30%)
-                Character enemy = generateNPC();
+                Character enemy;
+                enemy.generateNPC();
                 _enemies.push_back(enemy);
                 content = {static_cast<int>(_enemies.size()-1),"character"};
             }

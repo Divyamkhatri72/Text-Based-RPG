@@ -55,6 +55,7 @@ OBJECTS_DIR   = ./
 SOURCES       = ../../assets/entity/entity.cpp \
 		../../assets/entity/character.cpp \
 		../../assets/entity/item.cpp \
+		../../assets/entity/player.cpp \
 		../../assets/environment/environment.cpp \
 		../../assets/environment/tilelist.cpp \
 		../../assets/widgets/boardsetup.cpp \
@@ -66,6 +67,7 @@ SOURCES       = ../../assets/entity/entity.cpp \
 OBJECTS       = entity.o \
 		character.o \
 		item.o \
+		player.o \
 		environment.o \
 		tilelist.o \
 		boardsetup.o \
@@ -317,6 +319,7 @@ DIST          = /home/uberus/Qt/6.11.2/gcc_64/mkspecs/features/spec_pre.prf \
 		../../../../Text-Based-RPG.pro ../../assets/entity/entity.h \
 		../../assets/entity/character.h \
 		../../assets/entity/item.h \
+		../../assets/entity/player.h \
 		../../assets/environment/environment.h \
 		../../assets/environment/tilelist.h \
 		../../assets/environment/tilenode.h \
@@ -325,6 +328,7 @@ DIST          = /home/uberus/Qt/6.11.2/gcc_64/mkspecs/features/spec_pre.prf \
 		../../assets/widgets/characterselect.h ../../assets/entity/entity.cpp \
 		../../assets/entity/character.cpp \
 		../../assets/entity/item.cpp \
+		../../assets/entity/player.cpp \
 		../../assets/environment/environment.cpp \
 		../../assets/environment/tilelist.cpp \
 		../../assets/widgets/boardsetup.cpp \
@@ -844,8 +848,8 @@ distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
 	$(COPY_FILE) --parents /home/uberus/Qt/6.11.2/gcc_64/mkspecs/features/data/dummy.cpp $(DISTDIR)/
-	$(COPY_FILE) --parents ../../assets/entity/entity.h ../../assets/entity/character.h ../../assets/entity/item.h ../../assets/environment/environment.h ../../assets/environment/tilelist.h ../../assets/environment/tilenode.h ../../assets/widgets/boardsetup.h ../../assets/widgets/gamewidget.h ../../assets/widgets/characterselect.h $(DISTDIR)/
-	$(COPY_FILE) --parents ../../assets/entity/entity.cpp ../../assets/entity/character.cpp ../../assets/entity/item.cpp ../../assets/environment/environment.cpp ../../assets/environment/tilelist.cpp ../../assets/widgets/boardsetup.cpp ../../assets/widgets/gamewidget.cpp ../../assets/widgets/characterselect.cpp ../../main.cpp $(DISTDIR)/
+	$(COPY_FILE) --parents ../../assets/entity/entity.h ../../assets/entity/character.h ../../assets/entity/item.h ../../assets/entity/player.h ../../assets/environment/environment.h ../../assets/environment/tilelist.h ../../assets/environment/tilenode.h ../../assets/widgets/boardsetup.h ../../assets/widgets/gamewidget.h ../../assets/widgets/characterselect.h $(DISTDIR)/
+	$(COPY_FILE) --parents ../../assets/entity/entity.cpp ../../assets/entity/character.cpp ../../assets/entity/item.cpp ../../assets/entity/player.cpp ../../assets/environment/environment.cpp ../../assets/environment/tilelist.cpp ../../assets/widgets/boardsetup.cpp ../../assets/widgets/gamewidget.cpp ../../assets/widgets/characterselect.cpp ../../main.cpp $(DISTDIR)/
 	$(COPY_FILE) --parents ../../assets/widgets/boardsetup.ui ../../assets/widgets/gamewidget.ui ../../assets/widgets/characterselect.ui $(DISTDIR)/
 
 
@@ -1819,6 +1823,12 @@ character.o: ../../assets/entity/character.cpp ../../assets/entity/character.h \
 item.o: ../../assets/entity/item.cpp ../../assets/entity/item.h \
 		../../assets/entity/entity.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o item.o ../../assets/entity/item.cpp
+
+player.o: ../../assets/entity/player.cpp ../../assets/entity/player.h \
+		../../assets/entity/character.h \
+		../../assets/entity/entity.h \
+		../../assets/entity/item.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o player.o ../../assets/entity/player.cpp
 
 environment.o: ../../assets/environment/environment.cpp ../../assets/environment/environment.h \
 		../../assets/entity/character.h \
