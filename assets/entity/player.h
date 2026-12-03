@@ -99,11 +99,6 @@ public:
      */
     int getGold(){return _gold;}
     /**
-     * @brief addGold : Function which adds a certain ammount of gold to the player
-     * @param ammount
-     */
-    void addGold(int ammount);
-    /**
      * @brief getName
      * @return the player's name
      */

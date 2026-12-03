@@ -86,8 +86,8 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e,shared_ptr<Pla
     _Layout->addWidget(_gameWon);
     _Layout->addWidget(_finalCoinScore);
     _Layout->addWidget(_gameOver);
-    _Layout->addWidget(_extraCommandOutput);
     _Layout->addWidget(_commandOutput);
+    _Layout->addWidget(_extraCommandOutput);
     _Layout->addWidget(_command);
 
     /// Set the base size of the board

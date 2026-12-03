@@ -17,14 +17,15 @@ Character::Character(Race race):_race(race)
 {
     Environment e;
     _isDay = e.IsDayTime();
-    setRaceStats();
-    updateModifier();
-    isDefeated=false;
+    setRaceStats();///< Set the stats of the character based on race
+    updateModifier();///< Set stat modifiers based on equipment
+    isDefeated=false;///< Set character as not defeated
 }
 /**
  * @brief Character::setRaceStats
  */
 void Character::setRaceStats(){
+    ///Based on the character's race, different base stats will be assigned to them
     switch(_race){
     case Race::Human:
         _Attack = 30;
@@ -114,8 +115,7 @@ void Character::setRaceStats(){
  * @brief Character::updateModifier
  */
 void Character::updateModifier(){
-
-    setRaceStats();
+    setRaceStats();///<Refresh base stats
 
     ///Add all the bonuses of the sword, armor and shield on the equipping character
     attack = _Attack + weapon.getAttackMod()+armor.getAttackMod()+shield.getAttackMod();
@@ -279,7 +279,7 @@ void Character::attacking(Character& enemy,string& output){
     }
     ///Else
     else
-        output+=_name+" whiffed their attack.\n";///< Notify that the character failed their attack
+        output+=_name+" whiffed the attack.\n";///< Notify that the character failed their attack
 }
 
 /**
@@ -288,38 +288,44 @@ void Character::attacking(Character& enemy,string& output){
 void Character::generateNPC(){
     Environment e;
 
-    random_device r;
-    mt19937 mt(r());
+    random_device r;///< Initialize random device
+    mt19937 mt(r());///< Initialize a mersenne twister and have the random device generate a seed for it
 
-    int nameRoll{0};
-    int raceRoll{0};
-    nameRoll = mt()%10;
+    int nameRoll{0};///< Initialize name roll
+    int raceRoll{0};///< Initialize race roll
+    nameRoll = mt()%10;///< Roll a random number between 0 and 9
 
-    vector<string> nameList{"Behelet", "Marrawan", "Mordred", "Kallagan", "Phobos", "Silvan", "Alamaaar", "Gkruwne", "Eme", "Princess"};
-raceRoll = mt()%5;
-    _race=static_cast<Race>(raceRoll);
-    _name=nameList[nameRoll];
+    vector<string> nameList{"Behelet", "Marrawan", "Mordred", "Kallagan", "Phobos", "Silvan", "Alamaaar", "Gkruwne", "Eme", "Princess"}; ///< Initialize the list of name options
+    raceRoll = mt()%5; ///< Roll a random number between 0 and 4
+    _race=static_cast<Race>(raceRoll);///< Convert the randomly generated number into the character's race
+    _name=nameList[nameRoll];///< Use nameroll as an index for the list of name options. Pick the name at that index as the name of the character
 
-    int typeRoll = mt() % 3;
+    int typeRoll = mt() % 3;///< Initialize type roll as a random number between 0 and 2
+    ///If it's less than 2
     if(typeRoll<2)
-        weapon.setItem(static_cast<ItemType>(typeRoll));
+        weapon.setItem(static_cast<ItemType>(typeRoll));///< the character will be equipped with one of the 2 weapons in the game
 
-    typeRoll = mt() % 3;
+    typeRoll = mt() % 3;///< reroll type roll
+    ///If it's less than 2
     if(typeRoll<2)
-        armor.setItem(static_cast<ItemType>(typeRoll+2));
+        armor.setItem(static_cast<ItemType>(typeRoll+2));///< the character will be equipped with one of the 2 armor types in the game
 
-    typeRoll = mt() % 3;
+    typeRoll = mt() % 3;///< reroll type roll
+    ///If it's less than 2
     if(typeRoll<2)
-        shield.setItem(static_cast<ItemType>(typeRoll+4));
+        shield.setItem(static_cast<ItemType>(typeRoll+4));///< the character will be equipped with one of the 2 shields in the game
 
-    typeRoll = mt() % 2;
+    typeRoll = mt() % 3;///< reroll type roll
 
-    if(typeRoll<2)
+    int typeRingRoll{};///< Initialize type ring roll
+    ///If type roll is larger than 0
+    if(typeRoll>0)
+        ///For every number less than typeroll
         for( int i=0;i<=typeRoll;i++)
         {
-            typeRoll = mt() % 2;
-            Item it{static_cast<ItemType>(typeRoll+6)};
-
+            typeRingRoll = mt() % 2;///< assign type ring roll to be either 0 and 1
+            Item it{static_cast<ItemType>(typeRingRoll+6)};///< use the typeroll to create one of the 2 rings in the game
+            rings.push_back(it);///< the character will be equipped with the ring
         }
 }
 

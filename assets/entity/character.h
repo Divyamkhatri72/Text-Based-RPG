@@ -87,7 +87,7 @@ public:
      */
     float attackChance, defenceChance;
     /**
-     * @brief generateNPC : function which randomly assigns the race and equipment of the character. Used by enemies when they are generated on the board.
+     * @brief generateNPC : function which randomly assigns the race and equipment of the character. Used by enemies when they are generated on the board
      */
     void generateNPC();
     /**

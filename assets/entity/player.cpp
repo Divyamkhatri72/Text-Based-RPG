@@ -106,7 +106,3 @@ int Player::getInventoryWeight()
     return weight;///< return the total weight
 }
 
-void Player::addGold(int ammount)
-{
-    _gold+=ammount;
-}
