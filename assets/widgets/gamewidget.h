@@ -81,6 +81,17 @@ private:
      */
     QLabel *_commandOutput;
 
+    /**
+     * @brief _extraCommandOutput : Additional label used for responses during combat
+     */
+    QLabel *_extraCommandOutput;
+
+    /**
+     * @brief _DayNightCycle : Label used for showcasing the day-night cycle in a readable manner
+     */
+
+    QLabel *_dayNightCycle;
+
 
     /**
      * @brief _PlayerPortrait : Image of the player character

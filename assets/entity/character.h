@@ -29,6 +29,7 @@ protected:
     Item weapon;
     Item armor;
     Item shield;
+    bool isDefeated;
     std::vector<Item> rings;
 
     float _AttackChance, _DefenceChance;
@@ -46,6 +47,7 @@ public:
     void defend(Character& enemy, string& output);
     void updateName(string name);
     Race getRace();
+    bool IsDefeated(){return isDefeated;};
 };
 
 #endif // CHARACTER_H

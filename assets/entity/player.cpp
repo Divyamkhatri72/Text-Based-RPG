@@ -5,6 +5,7 @@ Player::Player(Race race, string n): Character(race)
 {
     _name=n;
     typeName= "character";
+    _gold=0;
 }
 
 void Player::SetDetails(Race race, string name)
@@ -21,7 +22,7 @@ void Player::victory(Character& enemy){
 }
 
 void Player::pickUp(Item newItem){
-    if(newItem.getWeight()+getRemainingCapacity()<=strength)
+    if(newItem.getWeight()+getInventoryWeight()<=strength)
         switch (newItem.getCategory())
         {
             case ItemCategory::Armour:
@@ -46,17 +47,18 @@ void Player::pickUp(Item newItem){
 string Player::getRingNames()
 {
     string rNames;
-    for( Item &ring : rings)
+    for(int i=0;i<static_cast<int>(rings.size());i++)
     {
-        rNames+=ring.getName();
-        if(ring.getName()!=rings.back().getName())
+        rNames+=rings[i].getName();
+        if(i+1<static_cast<int>(rings.size()))
             rNames+=", ";
-            }
+
+    }
     return rNames;
 }
 
 
-int Player::getRemainingCapacity()
+int Player::getInventoryWeight()
 {
     int weight{armor.getWeight()+weapon.getWeight()+shield.getWeight()};
 

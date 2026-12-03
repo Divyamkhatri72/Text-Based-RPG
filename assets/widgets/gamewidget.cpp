@@ -41,10 +41,22 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e,shared_ptr<Pla
     _inventoryContainer->setMinimumSize(350,350);
     _inventoryContainer->setVisible(false);
 
+    ///< Setup the output message for the commands
     _commandOutput=new QLabel(this);
     _commandOutput->setText(QString::fromStdString(_env->GetOutputMsg()));
     _commandOutput->setAlignment(Qt::AlignCenter);
     _commandOutput->setWordWrap(true);
+
+    //< setup a bonus output area for combat
+    _extraCommandOutput=new QLabel(this);
+    _extraCommandOutput->setAlignment(Qt::AlignCenter);
+    _extraCommandOutput->setWordWrap(true);
+
+
+    ///< Setup a label through which the day-night cycle can be displayed
+    _dayNightCycle=new QLabel(this);
+    _dayNightCycle->setText(QString::fromStdString("<img src='../../assets/graphics/t_0.png' width='50' height='50' />"s));
+    _dayNightCycle->setAlignment(Qt::AlignCenter);
 
     ///< Setup game over message
     _gameOver=new QLabel(this);
@@ -66,16 +78,23 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e,shared_ptr<Pla
 
 
     _Layout=new QVBoxLayout(this);
+
+    _Layout->addWidget(_dayNightCycle);
     _Layout->addWidget(_boardContainer);
     _Layout->addWidget(_inventoryContainer);
     _Layout->addWidget(_gameWon);
     _Layout->addWidget(_finalCoinScore);
     _Layout->addWidget(_gameOver);
+    _Layout->addWidget(_extraCommandOutput);
     _Layout->addWidget(_commandOutput);
     _Layout->addWidget(_command);
 
     ///< Set the size to fixed dimensions
-    this->setFixedSize(370,480);
+
+
+    this->setBaseSize(370,500);
+    this->setSizePolicy(QSizePolicy::Fixed,QSizePolicy::MinimumExpanding);
+
     ///< Setup the Ui with the given settings
     ui->setupUi(this);
 }
@@ -92,7 +111,16 @@ void GameWidget::keyPressEvent(QKeyEvent *event)
         QChar commandInit{_command->text().at(0)};///< Get the first character in the command
         _env->ReceiveCommand(commandInit);///< Have environment execute the command
         _commandOutput->setText(QString::fromStdString(_env->GetOutputMsg()));///< Showcase the output for the command
+        _extraCommandOutput->setText(QString::fromStdString(_env->GetOutputMsgBonus()));///> Showcase bonus output separately, above the main output text
 
+        if(_env->IsDayTime())
+        {
+            _dayNightCycle->setText(QString::fromStdString("<img src='../../assets/graphics/t_0.png' width='50' height='50' />"s));
+        }
+        else
+        {
+            _dayNightCycle->setText(QString::fromStdString("<img src='../../assets/graphics/t_1.png' width='50' height='50' />"s));
+        }
         /// If all themonsters have been defeated
         if(_env->hasWon())
             WinGame();///< Show Win message
@@ -126,6 +154,8 @@ void GameWidget::keyPressEvent(QKeyEvent *event)
                 UpdateBoard();///< Reset the grid (with the player character's coordinates) to reset the board's changes
         }
         _command->setText("");///< Clear command field
+
+        this->adjustSize();
     }
 }
 
@@ -261,7 +291,7 @@ void GameWidget::UpdateInventory()
     string shieldName{_p->getShieldName()!=""? _p->getShieldName() : "none" };
     string ringNames{_p->getRingNames()!=""? _p->getRingNames() : "none" };
 
-    int remainingCapacity{_p->getRemainingCapacity()};
+    int remainingCapacity{_p->getInventoryWeight()};
     int money{_p->getGold()};
 
     /// Player portrait
@@ -360,6 +390,8 @@ GameWidget::~GameWidget()
     delete _PlayerPortrait;
     delete _Layout;
     delete _finalCoinScore;
+    delete  _extraCommandOutput;
+    delete _dayNightCycle;
 
 }
 

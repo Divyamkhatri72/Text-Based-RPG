@@ -91,7 +91,9 @@ public:
      * @brief GetOutputMsg : Returns the output message test
      * @return
      */
-    string GetOutputMsg();
+    string GetOutputMsg(){return _outputMSG;};
+
+    string GetOutputMsgBonus(){return _outputMSGBonus;};
 
     /**
      * @brief hasWon : Function which returns whether the player won the game yet
@@ -132,6 +134,11 @@ private:
      * @brief _outputMSG : Output message that indicates the results of the command to the player.
      */
     string _outputMSG;
+
+    /**
+     * @brief _outputMSG2 : Output message used to separate messages in two for certain situations ( ex: for results in combat )
+     */
+    string _outputMSGBonus;
 
     /**
      * @brief _nrOfMoves : used to determine how many moves/ commands the player has set. Usedin calculating the day/ night cycle

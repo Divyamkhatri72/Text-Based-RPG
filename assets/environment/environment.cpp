@@ -22,6 +22,7 @@ Environment::Environment():
     _isDaytime(true)
 {
     _outputMSG="You're awake now. Time to begin your journey";
+    _outputMSGBonus="";
     _canMove=true;
     _lost=false;
     _won=false;
@@ -32,29 +33,34 @@ Environment::Environment():
  */
 void Environment::ReceiveCommand(QChar c)
 {
+    qDebug()<<_items.size();
     /// Count that a move was made pre-amptively
     _nrOfMoves++;
     switch(c.toLatin1()){
     case 'N':
         _outputMSG="You walk up north";
+        _outputMSGBonus="";
         if(_canMove)
         movePlayer(-1,0);
         break;
 
     case 'E':
          _outputMSG="You go east-ward";
+        _outputMSGBonus="";
         if(_canMove)
         movePlayer(0,1);
         break;
 
     case 'W':
         _outputMSG="You go west-ward";
+        _outputMSGBonus="";
         if(_canMove)
         movePlayer(0,-1);
         break;
 
     case 'S':
         _outputMSG="You go down south";
+        _outputMSGBonus="";
         if(_canMove)
         movePlayer(1,0);
         break;
@@ -62,8 +68,20 @@ void Environment::ReceiveCommand(QChar c)
     case 'p': {
         Content content = getTileContent( _player->getX(),_player->getY());
             if(content.contentType=="item"){
-                _outputMSG="You grab a "s+_items.at(content.index).getName();
-                _player->pickUp(_items.at(content.index));
+
+                if(_player->getStrength()-_player->getInventoryWeight()>=_items[content.index].getWeight())
+                {
+                    _outputMSG="You grab a "s+_items.at(content.index).getName();
+                    _player->pickUp(_items[content.index]);
+                    _gameGrid[_player->getX()]._list[_player->getY()].content={-1,"empty"};
+                    qDebug()<<_items.size();
+                }
+                else
+                {
+                    _outputMSG="You realised the weight was too much for you to carry.";
+                }
+
+
             }
 
         else
@@ -72,43 +90,47 @@ void Environment::ReceiveCommand(QChar c)
             _nrOfMoves--;                       // not a valid move
             break;
         }
-
-
     }
         break;
 
     case 'a': {
         Content content = getTileContent( _player->getX(),_player->getY());
             if(content.contentType=="character"){
-            string tempNameReg=_player->getName();
+                string tempNameReg=_player->getName();
                 _player->updateName("You");
-            _outputMSG="";
+                _outputMSG="";
+                _outputMSGBonus="";
                 _player->attacking(_enemies[content.index],_outputMSG);
-
-                _enemies[content.index].attacking(*_player,_outputMSG);
-
-                 _player->updateName(tempNameReg);
-
+                _enemies[content.index].attacking(*_player,_outputMSGBonus);
+                _player->updateName(tempNameReg);
                 qDebug()<<_enemies[content.index].health;
-
-
 
                 if(_enemies[content.index].health<=0)
                 {
-                     _player->addGold(_enemies[content.index].getDefence());
+                    _player->addGold(_enemies[content.index].getDefence());
                     _outputMSG="With one more hit, you struck your foe down, earning you "+to_string(_enemies[content.index].getDefence())+" coins.";
-                    _enemies.erase(_enemies.begin()+content.index);
+                     _outputMSGBonus="";
                     _gameGrid[_player->getX()]._list[_player->getY()].content={-1,"empty"};
+
+                    /// If all the enemies were defeated
+                    _won=true;
+                    for(Character enemies : _enemies)
+                    {
+                        if(!enemies.IsDefeated())
+                        {
+                            _won=false;
+                            break;
+                        }
+
+                    }
                 }
             }
-
-        else
-        {
-            _outputMSG="You swung your weapon at the air.";
-            _nrOfMoves--;                       // not a valid move
-            break;
-        }
-
+            else
+            {
+                _outputMSG="You swung your weapon at the air.";
+                _nrOfMoves--;                       // not a valid move
+                break;
+            }
         }
          break;
 
@@ -133,19 +155,28 @@ void Environment::ReceiveCommand(QChar c)
     ///> If 5 command were succesfully executed, the time is switched from day to night or vice-versa
     if(_nrOfMoves>=5)
     {
-        if(_isDaytime)
+        if(_isDaytime )
         {
-            _outputMSG+="\n The sun has set.";
             _isDaytime=false;
-            if(_player->getRace()==Race::Orc)
-                _outputMSG+=" You feel your strength grow amids the darkness.";
+
+            if(_outputMSGBonus=="")
+            {
+                _outputMSGBonus="The sun has set.";
+
+                if(_player->getRace()==Race::Orc)
+                    _outputMSGBonus+=" You feel your strength grow amids the darkness.";
+            }
+
         }
         else
         {
-            _outputMSG="\n The sun rose again.";
             _isDaytime=true;
-            if(_player->getRace()==Race::Orc)
-                _outputMSG+="The light is making you feel more feeble than before.";
+            if(_outputMSGBonus=="")
+            {
+                 _outputMSGBonus="The sun rose again.";
+                if(_player->getRace()==Race::Orc)
+                    _outputMSGBonus+="The light is making you feel more feeble than before.";
+            }
         }
         _nrOfMoves=0;
     }
@@ -153,18 +184,13 @@ void Environment::ReceiveCommand(QChar c)
     /// If the player character died
     if(_player->health<=0)
     {
-        _outputMSG+="";
         _lost=true;
         _canMove=false;
+    }
 
-    }
-    /// If all the enemies were defeated
-    if(_enemies.size()<=0)
-    {
-        _outputMSG+="";
-        _won=true;
+    if(_won)
         _canMove=false;
-    }
+
 }
 
 /**
@@ -278,10 +304,6 @@ int Environment::PlayerY()
 {
     return _player->getY();
 }
-string Environment::GetOutputMsg()
-{
-    return _outputMSG;
-}
 
 Character Environment::getEnemy( int i){
     return _enemies[i];
@@ -323,12 +345,6 @@ void Environment::movePlayer(int dx, int dy)
     if(_gameGrid[y]._list[x].moveableSpace != nullptr)
         encounter(x, y);
 
-    if(shared_ptr<Entity> content = _gameGrid[_player->getY()]._list[_player->getX()].moveableSpace)
-    {
-        if(content->getItemType()!="Character"){
-            _nrOfMoves--;                       // not a valid move
-        }
-    }
 }
 
 void Environment::encounter(int x, int y)

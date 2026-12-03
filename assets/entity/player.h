@@ -23,7 +23,7 @@ public:
     string getArmorName(){return armor.getName();};
     string getShieldName(){return shield.getName();};
     string getRingNames();
-    int getRemainingCapacity();
+    int getInventoryWeight();
 
     int getGold(){return _gold;}
     void addGold(int ammount);

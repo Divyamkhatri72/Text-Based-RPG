@@ -9,6 +9,7 @@ Character::Character(Race race):_race(race)
     _isDay = e.IsDayTime();
     setRaceStats();
     updateModifier();
+    isDefeated=false;
 }
 
 void Character::setRaceStats(){
@@ -185,7 +186,14 @@ void Character::defend(Character& enemy , string& output){
         int damage;
         damage = enemy.attack - defence;            //note that attack and defence are calculated by taking items into account
         health -= damage;
+        if(health<=0)
+        {
+            isDefeated=true;
+            output+="dealing "+ to_string(damage)+" damage.\n\n";
+        }
+        else
         output+="dealing "+ to_string(damage)+" damage.\n\n";
+
     }
 
 }
