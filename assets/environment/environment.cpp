@@ -73,16 +73,33 @@ void Environment::ReceiveCommand(QChar c)
             break;
         }
 
-        break;
+
     }
+        break;
 
     case 'a': {
         Content content = getTileContent( _player->getX(),_player->getY());
             if(content.contentType=="character"){
+            string tempNameReg=_player->getName();
+                _player->updateName("You");
             _outputMSG="";
                 _player->attacking(_enemies[content.index],_outputMSG);
 
-                _enemies.at(content.index).attacking(*_player,_outputMSG);
+                _enemies[content.index].attacking(*_player,_outputMSG);
+
+                 _player->updateName(tempNameReg);
+
+                qDebug()<<_enemies[content.index].health;
+
+
+
+                if(_enemies[content.index].health<=0)
+                {
+                     _player->addGold(_enemies[content.index].getDefence());
+                    _outputMSG="With one more hit, you struck your foe down, earning you "+to_string(_enemies[content.index].getDefence())+" coins.";
+                    _enemies.erase(_enemies.begin()+content.index);
+                    _gameGrid[_player->getX()]._list[_player->getY()].content={-1,"empty"};
+                }
             }
 
         else
@@ -91,8 +108,9 @@ void Environment::ReceiveCommand(QChar c)
             _nrOfMoves--;                       // not a valid move
             break;
         }
-        break;
-    }
+
+        }
+         break;
 
     case 'l':
         _outputMSG="Time to get back to your task.";

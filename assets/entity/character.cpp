@@ -145,26 +145,26 @@ void Character::defend(Character& enemy , string& output){
     success = roll < 12*_DefenceChance;
 
     if(success){
-        output+=" only for "+ _name+" to parry the blow.\n";
+        output+=" only for "+ _name+" to parry the blow";
         switch(_race){
         case Race::Human:
-            output+=" They are unscathed.\n\n";
+            output+=".\n No wound was present.\n\n";
             break;
 
         case Race::Elf:
             health++;
-            output+="At the point they were struck, "+_name+" drained a smidget of their foe's vitality.\n\n";
+            output+=" and drain a smidget of vitality from the surrounding shrubbery.\n\n";
             break;
 
         case Race::Dwarf:
-            output+=" They are unscathed.\n\n";
+            output+=".\n No wound was present.\n\n";
             break;
 
         case Race::Hobbit:
             int reduced;
             reduced=mt()%6;
             health -= reduced;
-            output+="They only lost "+to_string(reduced)+" points of health!\n\n";
+            output+="enough to only lose"+to_string(reduced)+" points of health.\n\n";
             break;
 
         case Race::Orc:
@@ -173,10 +173,10 @@ void Character::defend(Character& enemy , string& output){
                 damage = enemy.attack - defence;
                 damage /=4;
                 health -= damage;
-                output+="Although, "+_name+" was too feeble to tank the hit, losing "+ to_string(damage)+" health in the process.\n\n";
+                output+="\n However, it was still strong enough to deal "+ to_string(damage)+" damage.\n\n";
             }else{
                 health++;
-                output+="At the point they were struck, "+_name+" drained a smidget of their foe's vitality.\n\n";
+                output+=" and drain a smidget of vitality from the pitch black darkness.\n\n";
             }
             break;
 
@@ -185,7 +185,7 @@ void Character::defend(Character& enemy , string& output){
         int damage;
         damage = enemy.attack - defence;            //note that attack and defence are calculated by taking items into account
         health -= damage;
-        output+="dealing "+ to_string(damage)+" damage to "+_name+" .\n\n";
+        output+="dealing "+ to_string(damage)+" damage.\n\n";
     }
 
 }
@@ -203,12 +203,11 @@ void Character::attacking(Character& enemy,string& output){
         enemy.refreshOrcStats();
     }
 
-
     roll = mt()%12;
     success = roll < 12*attackChance;
 
     if(success){
-        output+=_name+" proceeds to strike "+enemy._name+", ";
+        output+=_name+" struck "+enemy._name+", ";
         enemy.defend(*this, output);
     }
     else

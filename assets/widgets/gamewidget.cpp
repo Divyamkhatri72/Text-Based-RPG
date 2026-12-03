@@ -54,6 +54,7 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e,shared_ptr<Pla
     _gameOver->setVisible(false);
 
     _finalCoinScore=new QLabel(this);
+    _finalCoinScore->setWordWrap(true);
     _finalCoinScore->setVisible(false);
 
     ///< Setup game won message
@@ -322,12 +323,11 @@ void GameWidget::UpdateInventory()
  */
 void GameWidget::WinGame()
 {
-    ///Retrieve how many coins the player gathered
-    int score{0};
+
     _inventoryContainer->setVisible(false);///< Hide inventory
     _boardContainer->setVisible(false);///< Hide Board
     _gameWon->setVisible(true);
-    _finalCoinScore->setText(QString::fromStdString("Score : "+to_string(score)));
+    _finalCoinScore->setText(QString::fromStdString("Score : "+to_string(_p->getGold())));///Retrieve how many coins the player gathered and display the number
     _finalCoinScore->setVisible(true);
 }
 

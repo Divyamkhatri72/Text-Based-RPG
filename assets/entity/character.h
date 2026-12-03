@@ -48,6 +48,4 @@ public:
     Race getRace();
 };
 
-
-Character generateNPC();
 #endif // CHARACTER_H

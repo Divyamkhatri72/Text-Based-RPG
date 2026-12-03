@@ -25,13 +25,12 @@ public:
     string getRingNames();
     int getRemainingCapacity();
 
-
-
     int getGold(){return _gold;}
+    void addGold(int ammount);
     string getName(){return _name;}
+
 private:
     int _gold;
-    string _name;
 };
 
 #endif // PLAYER_H

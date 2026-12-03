@@ -66,3 +66,7 @@ int Player::getRemainingCapacity()
     return weight;
 }
 
+void Player::addGold(int ammount)
+{
+    _gold+=ammount;
+}
