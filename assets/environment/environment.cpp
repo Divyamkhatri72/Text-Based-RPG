@@ -137,32 +137,37 @@ void Environment::ReceiveCommand(QChar c)
         if(_canMove)
         {
             ///Get the content struct for the item at the player's position
-        Content content = getTileContent( _player->getX(),_player->getY());
+            Content content = getTileContent( _player->getX(),_player->getY());
             ///If said content is for a character
             if(content.contentType=="character"){
-                /// Temporarily replace theplayer's name with something else so it shows up during the messages
+                /// Temporarily replace the player's name with something else so it shows up during the messages
                 string tempNameReg=_player->getName();
                 _player->updateName("You");
+                ///Set the output text to be empty
                 _outputMSG="";
                 _outputMSGBonus="";
-                ///Player attacks enemy
-                _player->attacking(_enemies[content.index],_outputMSG);
-                ///Enemy attacks player
-                _enemies[content.index].attacking(*_player,_outputMSGBonus);
-                ///Player gets their original name value back
-                _player->updateName(tempNameReg);
 
-                ///If the enemy was slain
+                /// If the enemy is an orc
+                if(_enemies[content.index].getRace()==Race::Orc)
+                {
+                    _enemies[content.index].setDayTime(_isDaytime);///< Set internal time reference to the current time on the map
+                    _enemies[content.index].updateModifier();///< Refresh character stats
+                }
+                _player->attacking(_enemies[content.index],_outputMSG);///< Player attacks enemy
+                _enemies[content.index].attacking(*_player,_outputMSGBonus);///< Enemy attacks player
+                _player->updateName(tempNameReg);///< Player gets their original name  back
+
+                /// If the enemy was slain
                 if(_enemies[content.index].health<=0)
                 {
-                    _player->victory(_enemies[content.index]);///< Collect coins
+                    _player->victory(_enemies[content.index]);///< Collect coins as reward
                     _outputMSG="With one more hit, you struck your foe down, earning you "+to_string(_enemies[content.index].getDefence())+" coins.";
                     _outputMSGBonus="";
                     _gameGrid[_player->getX()]._list[_player->getY()].content={-1,"empty"};///< Clear content pointing to the enemy in the list
 
                     /// Temporarily set the _won value to true
                     _won=true;
-                    ///Check every enemy on the board
+                    /// Check every enemy on the board
                     for(Character enemies : _enemies)
                     {
                         /// If any of them are still alive
@@ -245,6 +250,12 @@ void Environment::ReceiveCommand(QChar c)
                 if(_player->getRace()==Race::Orc)
                     _outputMSGBonus+="The light is making you feel more feeble than before.";
             }
+        }
+        ///If the player character is an orc
+        if(_player->getRace()==Race::Orc)
+        {
+            _player->setDayTime(_isDaytime);///< Set the player character's reference to time to match the environment
+            _player->updateModifier();///< Update player stats
         }
         _nrOfMoves=0;///< reset moves counter
     }

@@ -71,7 +71,6 @@ protected:
      */
     float _AttackChance, _DefenceChance;
 
-
 public:
     /**
      * @brief Character : Constructor: creates a blank character
@@ -99,10 +98,6 @@ public:
      */
     void updateModifier();
     /**
-     * @brief refreshOrcStats: Function which updates the character's base stats based on the time
-     */
-    void refreshOrcStats();
-    /**
      * @brief attacking : function which processes the attack a character does to another character
      * @param enemy : the target of the attack
      * @param output : pointer to the text output used in the game window to indicate the results of the player's actions
@@ -120,6 +115,11 @@ public:
      */
     void updateName(string name){ _name = name; };
     /**
+     * @brief setDayTime : sets the time of day for the character
+     * @param time
+     */
+    void setDayTime(bool time){ _isDay=time;};
+    /**
      * @brief getRace
      * @return the race of the character
      */
@@ -129,6 +129,7 @@ public:
      * @return boolean value that determines whether an enemy was defeated or not
      */
     bool IsDefeated(){ return isDefeated; };
+
 };
 
 #endif // CHARACTER_H

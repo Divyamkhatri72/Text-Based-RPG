@@ -305,12 +305,12 @@ void GameWidget::UpdateInventory()
         break;
 
     }
-    int hp{_p->getCurrentHealth()};///<  the player's current health
-    int atk{_p->getACurrentAttack()};///< the player's current attack
-    int def{_p->getCurrentDefence()};///< the player's current defence
-    int strength{_p->getCurrentStrength()};///< the player's current strength
-    int atkC{static_cast<int>(_p->getAttackChance()*100)};///< the player's current chance tp succesfully attack
-    int defC{static_cast<int>(_p->getDefenceChance()*100)};///< The player's current chance to succesfully defend
+    int hp{_p->health};///<  the player's current health
+    int atk{_p->attack};///< the player's current attack
+    int def{_p->defence};///< the player's current defence
+    int strength{_p->strength};///< the player's current strength
+    int atkC{static_cast<int>(_p->attackChance*100)};///< the player's current chance tp succesfully attack
+    int defC{static_cast<int>(_p->defenceChance*100)};///< The player's current chance to succesfully defend
 
     string weaponName{_p->getWeaponName()!=""? _p->getWeaponName() : "..." };///< The name of the player's weapon ( replaced with "..."  when none were assigned )
     string armorName{_p->getArmorName()!=""? _p->getArmorName() : "..." };///< The name of the player's armor ( replaced with "..."  when none were assigned )
@@ -354,7 +354,7 @@ void GameWidget::UpdateInventory()
     /// Weight capapcity
     _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Capacity : "s+to_string(remainingCapacity)+" / "+to_string(strength))),9,0);
     /// Money
-    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Money : "s+to_string(money))),9,4,Qt::AlignRight);
+    _inventoryGrid->addWidget(new QLabel(QString::fromStdString(" Gold : "s+to_string(money))),9,4,Qt::AlignRight);
 }
 
 /**

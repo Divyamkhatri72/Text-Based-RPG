@@ -8,15 +8,13 @@
 #include "character.h"
 #include <random>
 #include <QKeyEvent>
-#include "assets/environment/environment.h"
 /**
  * @brief Character::Character
  * @param race
  */
 Character::Character(Race race):_race(race)
 {
-    Environment e;
-    _isDay = e.IsDayTime();
+    _isDay = true;///< set day value to true at the start
     setRaceStats();///< Set the stats of the character based on race
     updateModifier();///< Set stat modifiers based on equipment
     isDefeated=false;///< Set character as not defeated
@@ -34,12 +32,6 @@ void Character::setRaceStats(){
         _DefenceChance = 1.0f/2.0f;
         _Health = 60;
         _Strength = 100;
-        attack = _Attack;
-        attackChance = _AttackChance;
-        defence = _Defence;
-        defenceChance = _DefenceChance;
-        health = _Health;
-        strength = _Strength;
         break;
 
     case Race::Elf:
@@ -49,12 +41,6 @@ void Character::setRaceStats(){
         _DefenceChance = 1.0f/4.0f;
         _Health = 40;
         _Strength = 70;
-        attack = _Attack;
-        attackChance = _AttackChance;
-        defence = _Defence;
-        defenceChance = _DefenceChance;
-        health = _Health;
-        strength = _Strength;
         break;
 
     case Race::Dwarf:
@@ -64,12 +50,6 @@ void Character::setRaceStats(){
         _DefenceChance = 2.0f/3.0f;
         _Health = 50;
         _Strength = 130;
-        attack = _Attack;
-        attackChance = _AttackChance;
-        defence = _Defence;
-        defenceChance = _DefenceChance;
-        health = _Health;
-        strength = _Strength;
         break;
 
     case Race::Hobbit:
@@ -79,12 +59,6 @@ void Character::setRaceStats(){
         _DefenceChance = 2.0f/3.0f;
         _Health = 70;
         _Strength = 85;
-        attack = _Attack;
-        attackChance = _AttackChance;
-        defenceChance = _DefenceChance;
-        defence = _Defence;
-        health = _Health;
-        strength = _Strength;
         break;
 
     case Race::Orc:
@@ -102,21 +76,22 @@ void Character::setRaceStats(){
         }
         _Health = 50;
         _Strength = 130;
-        attack = _Attack;
-        attackChance = _AttackChance;
-        defence = _Defence;
-        defenceChance = _DefenceChance;
-        health = _Health;
-        strength = _Strength;
         break;
     }
+    /// Assign the modified attack values with the value of the base stats
+    attack = _Attack;
+    attackChance = _AttackChance;
+    defence = _Defence;
+    defenceChance = _DefenceChance;
+    health = _Health;
+    strength = _Strength;
 }
 /**
  * @brief Character::updateModifier
  */
 void Character::updateModifier(){
-    setRaceStats();///<Refresh base stats
 
+    setRaceStats();///< resets the race stats for the characters
     ///Add all the bonuses of the sword, armor and shield on the equipping character
     attack = _Attack + weapon.getAttackMod()+armor.getAttackMod()+shield.getAttackMod();
     defence = _Defence+ weapon.getDefenceMod()+armor.getDefenceMod()+shield.getDefenceMod();
@@ -135,32 +110,6 @@ void Character::updateModifier(){
 
     ///A ring shouldn't kill the character equiping it, so the statsare set in the chance this occurs
     if(health < 1) health = 1;
-}
-/**
- * @brief Character::refreshOrcStats
- */
-void Character::refreshOrcStats(){
-
-    Environment e;///< Environment reference
-    ///If the player is not an orc, the function closes
-    if(_race != Race::Orc) return;
-
-    ///If it's daytime, set a specific set of stats
-    if(e.IsDayTime()){
-        _Attack = 25;  _AttackChance = 1.0f/4.0f;
-        _Defence = 10; _DefenceChance = 1.0f/4.0f;
-    }
-    ///Or if it's night time, set a different set
-    else {
-        _Attack = 45;  _AttackChance = 1.0f;
-        _Defence = 25; _DefenceChance = 1.0f/2.0f;
-    }
-
-    ///assign stats to the main function
-    attack        = _Attack;
-    defence       = _Defence;
-    attackChance  = _AttackChance;
-    defenceChance = _DefenceChance;
 }
 
 /**
@@ -230,6 +179,9 @@ void Character::defend(Character& enemy , string& output){
         int damage;
         ///Calculate damage based on the characters' values after equipment bonuses are calculated
         damage = enemy.attack - defence;
+        ///If the damage is negative
+        if(damage<0)
+            damage=0;///< Have damage set to 0
         health -= damage;
         ///If the character has no health left
         if(health<=0)
@@ -251,16 +203,6 @@ void Character::attacking(Character& enemy,string& output){
     mt19937 mt(time(0));///< mersenne twister. Used for random number generation
     int roll{};///< Integer value where the value for each roll is assigned
     bool success;///< Boolean value which determines the success chance of the attack
-
-    /// If the character is an orc
-    if(_race == Race::Orc){
-        refreshOrcStats();///< Refresh the character's stats
-    }
-
-    ///If the enemy is an orc
-    if(enemy._race == Race::Orc){
-        enemy.refreshOrcStats();///< Refresh the enemy orc's stats
-    }
 
     /// Roll a 1 out of 12 with the mt random number generator.
     /// It is 12 because that's the least common multiplier of 2,3 and 4, which are the denominators for the attack chance.
@@ -286,7 +228,6 @@ void Character::attacking(Character& enemy,string& output){
  * @brief Character::generateNPC
  */
 void Character::generateNPC(){
-    Environment e;
 
     random_device r;///< Initialize random device
     mt19937 mt(r());///< Initialize a mersenne twister and have the random device generate a seed for it

@@ -31,43 +31,16 @@ public:
      * @param item
      */
     void pickUp(Item item);
-
+    /**
+     * @brief victory : function executed when a player defeats an enemy. Function adds a certain ammount of gold gased on the enemy's defence
+     * @param enemy
+     */
     void victory(Character& enemy);
     /**
      * @brief getRace
      * @return the player's race
      */
     Race getRace(){ return this->_race;}
-    /**
-     * @brief getACurrentAttack
-     * @return the player's attack
-     */
-    int getACurrentAttack(){return attack;}
-    /**
-     * @brief getAttackChance
-     * @return the player's current attack chance after equipment buffs
-     */
-    float getAttackChance(){return attackChance;}
-    /**
-     * @brief getCurrentDefence
-     * @return the player's current defence after equipment buffs
-     */
-    int getCurrentDefence(){return defence;}
-    /**
-     * @brief getDefenceChance
-     * @return the player's current defence chance after equipment buffs
-     */
-    float getDefenceChance(){return defenceChance;}
-    /**
-     * @brief getCurrentHealth
-     * @return the player's current health after equipment buffs
-     */
-    int getCurrentHealth(){return health;}
-    /**
-     * @brief getCurrentStrength
-     * @return the player's strength after equipment buffs
-     */
-    int getCurrentStrength(){return strength;}
     /**
      * @brief getWeaponName
      * @return the name of the player's weapon
