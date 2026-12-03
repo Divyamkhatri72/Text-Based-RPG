@@ -1,15 +1,34 @@
+/**
+ * @file item.cpp
+ * @author Divyam Khatri
+ * @brief The file where the functions of an item are defined
+ * @version 1
+ */
 #include "item.h"
 
-
+/**
+ * @brief Item::Item :constructor with no arguments. Sets the type of the item as a sword automatically, without changing the other values
+ */
 Item::Item() :_type(ItemType::Sword){}
+
+/**
+ * @brief Item::Item : constructor
+ * @param type
+ */
 Item::Item(ItemType type)
 {
     setItem(type);
 }
 
+/**
+ * @brief Item::setItem
+ * @param type
+ */
 void Item::setItem(ItemType type){
 
     typeName= "item";
+
+    ///Based on the value of the itemtype, assign the appropriate values
     switch(type){
     case ItemType::Sword:
         _name = "Sword";

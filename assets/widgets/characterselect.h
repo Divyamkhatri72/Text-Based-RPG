@@ -1,3 +1,10 @@
+
+/**
+ * @file characterselect.h
+ * @author Radu Dimitrie Lecca
+ * @brief Fle where the properties of the character setup window are defined
+ * @version 1
+ */
 #ifndef CHARACTERSELECT_H
 #define CHARACTERSELECT_H
 

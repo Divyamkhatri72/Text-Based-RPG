@@ -1,3 +1,9 @@
+/**
+ * @file characterselect.cpp
+ * @author Radu Dimitrie Lecca
+ * @brief The file where the functions of the character selection window are defiend
+ * @version 1
+ */
 #include "characterselect.h"
 #include "qevent.h"
 #include "ui_characterselect.h"
@@ -41,7 +47,6 @@ CharacterSelect::CharacterSelect(QWidget *parent,BoardSetup *b, shared_ptr<Playe
     connect(_nextBttn,&QPushButton::pressed,this,&CharacterSelect::Next);///< Assigns Next to execute when the button is pressed
     _nextBttn->setEnabled(false);
     _nextBttn->setText("Proceed");
-
 
     ///< Setup field where player imputs their character's name
     _name=new QLineEdit(this);
@@ -111,6 +116,7 @@ void CharacterSelect::SwitchPortrait(){
  */
 CharacterSelect::~CharacterSelect()
 {
+    /// Delete pointers to the elements in the widget
     delete ui;
     delete _b;
     delete _raceSelect;

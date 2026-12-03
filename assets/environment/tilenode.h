@@ -1,3 +1,10 @@
+/**
+ * @file tilenode.h
+ * @author Radu Dimitrie Lecca
+ * @brief Fle where the properties of the environment are defined
+ * @version 1
+ */
+
 #ifndef TILENODE_H
 #define TILENODE_H
 

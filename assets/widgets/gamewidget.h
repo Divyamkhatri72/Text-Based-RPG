@@ -1,3 +1,9 @@
+/**
+ * @file gamewidget.h
+ * @author Radu Dimitrie Lecca
+ * @brief Fle where the properties of the game window are defined
+ * @version 1
+ */
 #ifndef GAMEWIDGET_H
 #define GAMEWIDGET_H
 
@@ -47,7 +53,6 @@ protected:
      * @param event
      */
     void keyPressEvent(QKeyEvent *event) override;
-
     /**
      * @brief closeEvent : event for when the player writes the command to end the game
      * @param event
@@ -75,34 +80,26 @@ private:
      * @brief _inventoryContainer: Container for the inventory display. Used to control where the inventory menu is positioned and its visibility.
      */
     QGroupBox *_inventoryContainer;
-
     /**
      * @brief _commandOutput : Response for the command written by the player
      */
     QLabel *_commandOutput;
-
     /**
      * @brief _extraCommandOutput : Additional label used for responses during combat
      */
     QLabel *_extraCommandOutput;
-
     /**
      * @brief _DayNightCycle : Label used for showcasing the day-night cycle in a readable manner
      */
-
     QLabel *_dayNightCycle;
-
-
     /**
      * @brief _PlayerPortrait : Image of the player character
      */
     QLabel *_PlayerPortrait;
-
     /**
      * @brief _Layout : Vertical Box layout that automatically arranges the elements in the window
      */
     QVBoxLayout *_Layout;
-
     /**
      * @brief _command :  Line edit input in which the player types text commands
      */
@@ -123,7 +120,6 @@ private:
      * @brief _gameWon : Label which is only visible when the player wins
      */
     QLabel *_gameWon;
-
     /**
      * @brief _finalCoinScore : shows how many coins did the player earn
      */
@@ -144,7 +140,6 @@ private:
      * @brief LoseGame : Function which displays the game over message ( player character is at 0 hp )
      */
     void LoseGame();
-
     /**
      * @brief Confirm: Function used to confirm whether or not to close the game
      * @return

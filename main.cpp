@@ -1,3 +1,9 @@
+/**
+ * @file main.cpp
+ * @author Radu Dimitrie Lecca
+ * @brief Fle where the properties of the game board setup meny are defined
+ * @version 1
+ */
 #include "assets/environment/environment.h"
 #include "assets/widgets/boardsetup.h"
 #include "assets/widgets/characterselect.h"

@@ -1,3 +1,9 @@
+/**
+ * @file boardsetup.h
+ * @author Radu Dimitrie Lecca
+ * @brief Fle where the properties of the game board setup window are defined
+ * @version 1
+ */
 #ifndef BOARDSETUP_H
 #define BOARDSETUP_H
 
@@ -24,12 +30,12 @@ public:
      * @param parent
      */
     explicit BoardSetup(QWidget *parent = nullptr);
-
     /**
      * @brief BoardSetup : Alternative constructor for assigning the necessary pointers
      * @param parent : parent widget, will stay null here
-     * @param g
-     * @param e
+     * @param g : pointer to game window
+     * @param e : pointer to game environment
+     * @param p : pointer to player character
      */
     BoardSetup(QWidget *parent = nullptr,GameWidget *g=nullptr, shared_ptr<Environment> e=nullptr, shared_ptr<Player> p=nullptr);
     /**
@@ -52,8 +58,6 @@ protected:
      */
     void AllowNext();
 
-
-
 private:
     /**
      * @brief ui
@@ -69,17 +73,14 @@ private:
      * @brief _nextBttn : Button which starts the game
      */
     QPushButton *_startBttn;
-
     /**
      * @brief _l : Label with instructional text
      */
     QLabel *_l;
-
     /**
      * @brief _g : Pointer to the game window
      */
     GameWidget * _g;
-
     /**
      * @brief _vLayout : Vertical layout component. All elements in thewidget are placed here to allign them properly
      */
@@ -93,7 +94,6 @@ private:
      * @brief _p : Pointer to the player. Used to initialize the player's position in the environment
      */
     shared_ptr<Player> _p;
-
 };
 
 #endif // BOARDSETUP_H
