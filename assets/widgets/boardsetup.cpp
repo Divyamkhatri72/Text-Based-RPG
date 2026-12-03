@@ -20,7 +20,7 @@ BoardSetup::BoardSetup(QWidget *parent, GameWidget *g, shared_ptr<Environment> e
     : QWidget(parent)
     , ui(new Ui::BoardSetup)
 {
-    ///< Assign pointers to the environment,player and main game menu
+    /// Assign pointers to the environment,player and main game menu
     _env=e;
     _p=p;
     _g=g;

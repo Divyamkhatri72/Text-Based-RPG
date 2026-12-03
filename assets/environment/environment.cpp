@@ -155,12 +155,12 @@ void Environment::ReceiveCommand(QChar c)
                 ///If the enemy was slain
                 if(_enemies[content.index].health<=0)
                 {
-                    _player->victory(_enemies[content.index]);///< collect coins
+                    _player->victory(_enemies[content.index]);///< Collect coins
                     _outputMSG="With one more hit, you struck your foe down, earning you "+to_string(_enemies[content.index].getDefence())+" coins.";
                     _outputMSGBonus="";
                     _gameGrid[_player->getX()]._list[_player->getY()].content={-1,"empty"};///< Clear content pointing to the enemy in the list
 
-                    /// temporarily set the _won value to true
+                    /// Temporarily set the _won value to true
                     _won=true;
                     ///Check every enemy on the board
                     for(Character enemies : _enemies)
@@ -179,13 +179,13 @@ void Environment::ReceiveCommand(QChar c)
             {
                 ///Do nothing
                 _outputMSG="You swung your weapon at the air.";
-                _nrOfMoves--;/// Ignore move, as it is an invalid move
+                _nrOfMoves--;///< Ignore move, as it is an invalid move
                 break;
             }
         }
         ///Else
         else
-            _nrOfMoves--;/// Ignore move, as it is an invalid move
+            _nrOfMoves--;///< Ignore move, as it is an invalid move
          break;
 
     /// l -> leave the inventory menu
@@ -213,10 +213,10 @@ void Environment::ReceiveCommand(QChar c)
     default:
         /// Command is not recognised
         _outputMSG="This isn't a proper command. Try something else";
-        _nrOfMoves--;/// Ignore move, as it is an invalid move
+        _nrOfMoves--;///, Ignore move, as it is an invalid move
         break;
     }
-    ///> If 5 command were succesfully executed,
+    /// If 5 command were succesfully executed,
     if(_nrOfMoves>=5)
     {
         ///time is switched from day to night
@@ -252,13 +252,13 @@ void Environment::ReceiveCommand(QChar c)
     /// If the player character died
     if(_player->health<=0)
     {
-        _lost=true;/// mark game as lost
-        _canMove=false;/// do not allow for them to move
+        _lost=true;///< mark game as lost
+        _canMove=false;///< do not allow for them to move
     }
 
     /// If the player won
     if(_won)
-        _canMove=false; /// do not allow for them to move
+        _canMove=false; ///< do not allow for them to move
 
 }
 

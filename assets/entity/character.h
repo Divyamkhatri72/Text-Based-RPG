@@ -116,23 +116,21 @@ public:
      * @param output : pointer to the text output used in the game window to indicate the results of the player's actions
      */
     void defend(Character& enemy, string& output);
-
     /**
      * @brief updateName : function which changes the name of the character
      * @param name
      */
-    void updateName(string name);
-
+    void updateName(string name){ _name = name; };
     /**
      * @brief getRace
      * @return the race of the character
      */
-    Race getRace();
+    Race getRace(){ return _race; };
     /**
      * @brief IsDefeated
      * @return boolean value that determines whether an enemy was defeated or not
      */
-    bool IsDefeated(){return isDefeated;};
+    bool IsDefeated(){ return isDefeated; };
 };
 
 #endif // CHARACTER_H

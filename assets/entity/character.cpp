@@ -175,7 +175,7 @@ void Character::defend(Character& enemy , string& output){
     bool success;///< Boolean value which determines the success chance of the defence
 
     /// Roll a 1 out of 12 with the mt random number generator.
-    /// It is 12 because that's the least common multiplier of 2,3 and 4, which are the denominator for defence chance.
+    /// It is 12 because that's the least common multiplier of 2,3 and 4, which are the denominator for the defence chance.
     /// As a result, this makes calculations easier
     roll = mt()%12;
 
@@ -189,13 +189,13 @@ void Character::defend(Character& enemy , string& output){
         ///Human / Dwarf -> no damage taken
         case Race::Human:
         case Race::Dwarf:
-            output+=".\n No wound was present.\n\n";
+            output+=".\n No wound was present.\n";
             break;
 
         ///Elf -> heal by 1
         case Race::Elf:
             health++;
-            output+=" and drain a smidget of vitality from the surrounding shrubbery.\n\n";
+            output+=" and drain a smidget of vitality from the surrounding shrubbery.\n";
             break;
 
         ///Hobbit -> take a random ammount of damage between 0 to 6
@@ -203,7 +203,7 @@ void Character::defend(Character& enemy , string& output){
             int reduced;
             reduced=mt()%6;
             health -= reduced;
-            output+="enough to only lose "+to_string(reduced)+" points of health.\n\n";
+            output+="enough to only lose "+to_string(reduced)+" points of health.\n";
             break;
 
         ///Orc -> behavior changes based on day
@@ -216,13 +216,13 @@ void Character::defend(Character& enemy , string& output){
                 damage = enemy.attack - defence;
                 damage /=4;
                 health -= damage;
-                output+="\n However, it was still strong enough to deal "+ to_string(damage)+" damage.\n\n";
+                output+="\n However, it was still strong enough to deal "+ to_string(damage)+" damage.\n";
             }
             ///Else
             else{
                 ///heal by 1
                 health++;
-                output+=" and drain a smidget of vitality from the pitch black darkness.\n\n";
+                output+=" and drain a smidget of vitality from the pitch black darkness.\n";
             }
             break;
         }
@@ -235,10 +235,10 @@ void Character::defend(Character& enemy , string& output){
         if(health<=0)
         {
             isDefeated=true;///mark character as defeated
-            output+="dealing "+ to_string(damage)+" damage.\n\n";
+            output+="dealing "+ to_string(damage)+" damage.\n";
         }
         else
-            output+="dealing "+ to_string(damage)+" damage.\n\n";
+            output+="dealing "+ to_string(damage)+" damage.\n";
     }
 }
 /**
@@ -252,31 +252,36 @@ void Character::attacking(Character& enemy,string& output){
     int roll{};///< Integer value where the value for each roll is assigned
     bool success;///< Boolean value which determines the success chance of the attack
 
+    /// If the character is an orc
     if(_race == Race::Orc){
-        refreshOrcStats();
+        refreshOrcStats();///< Refresh the character's stats
     }
 
+    ///If the enemy is an orc
     if(enemy._race == Race::Orc){
-        enemy.refreshOrcStats();
+        enemy.refreshOrcStats();///< Refresh the enemy orc's stats
     }
 
+    /// Roll a 1 out of 12 with the mt random number generator.
+    /// It is 12 because that's the least common multiplier of 2,3 and 4, which are the denominators for the attack chance.
+    /// As a result, this makes calculations easier
     roll = mt()%12;
     success = roll < 12*attackChance;
 
+    ///If the enemy is the player character
+    if(enemy._name=="You")
+        enemy._name="you";///< capitalize the name
+
+    ///If the player successfully hits the enemy
     if(success){
         output+=_name+" struck "+enemy._name+", ";
-        enemy.defend(*this, output);
+        enemy.defend(*this, output);///< have the enemy try to defend themselves
     }
+    ///Else
     else
-        output+=_name+" whiffed their attack.\n\n";
+        output+=_name+" whiffed their attack.\n";///< Notify that the character failed their attack
 }
 
-Race Character::getRace(){
-    return this->_race;
-}
-void Character::updateName(string name){
-    _name = name;
-}
 /**
  * @brief Character::generateNPC
  */
