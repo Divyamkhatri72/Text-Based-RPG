@@ -1,7 +1,7 @@
 /**
  * @file tilenode.h
  * @author Radu Dimitrie Lecca
- * @brief Fle where the properties of the environment are defined
+ * @brief File where the properties of the environment are defined
  * @version 1
  */
 

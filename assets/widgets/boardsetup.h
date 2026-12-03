@@ -1,7 +1,7 @@
 /**
  * @file boardsetup.h
  * @author Radu Dimitrie Lecca
- * @brief Fle where the properties of the game board setup window are defined
+ * @brief File where the properties of the game board setup window are defined
  * @version 1
  */
 #ifndef BOARDSETUP_H
@@ -31,7 +31,7 @@ public:
      */
     explicit BoardSetup(QWidget *parent = nullptr);
     /**
-     * @brief BoardSetup : Alternative constructor for assigning the necessary pointers
+     * @brief BoardSetup : Alternative constructor for assigning the necessary pointers and generating the widget's contents
      * @param parent : parent widget, will stay null here
      * @param g : pointer to game window
      * @param e : pointer to game environment

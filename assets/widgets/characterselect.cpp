@@ -18,23 +18,23 @@ CharacterSelect::CharacterSelect(QWidget *parent,BoardSetup *b, shared_ptr<Playe
     : QWidget(parent)
     , ui(new Ui::CharacterSelect)
 {
-    ///< Assign pointers to the player and board setup menu
+    /// Assign pointers to the player and board setup menu
     _p=p;
     _b=b;
 
-    ///< Setup instructional label
+    /// Setup instructional label
     _l1=new QLabel(this);
     _l1->setText("What is your name?");
     _l1->setAlignment(Qt::AlignCenter);
 
-    ///< Setup instructional label
+    /// Setup instructional label
     _l2=new QLabel(this);
     _l2->setText("...and of what blood is your flesh?");
     _l2->setAlignment(Qt::AlignCenter);
     _l2->setMaximumWidth(250);
     _l2->setWordWrap(true);
 
-    ///< Setup combobox with race options for the player
+    /// Setup combobox with race options for the player
     _raceSelect=new QComboBox(this);
     _raceSelect->addItem("Human");
     _raceSelect->addItem("Elf");
@@ -42,23 +42,23 @@ CharacterSelect::CharacterSelect(QWidget *parent,BoardSetup *b, shared_ptr<Playe
     _raceSelect->addItem("Hobbit");
     _raceSelect->addItem("Orc");
 
-    ///< Setup button which assigns the function to move to the next step of the process
+    /// Setup button which assigns the function to move to the next step of the process
     _nextBttn=new QPushButton(this);
     connect(_nextBttn,&QPushButton::pressed,this,&CharacterSelect::Next);///< Assigns Next to execute when the button is pressed
     _nextBttn->setEnabled(false);
     _nextBttn->setText("Proceed");
 
-    ///< Setup field where player imputs their character's name
+    /// Setup field where player imputs their character's name
     _name=new QLineEdit(this);
     connect(_name,&QLineEdit::textChanged,this,&CharacterSelect::AllowNext);///< Assign AllowNext to execute when the user tyoes a name
 
-    ///< Setup picture showcasing the player character
+    /// Setup picture showcasing the player character
     _picture=new QLabel(this);
     _picture->setText(QString::fromStdString("<img src='../../assets/graphics/portraits/portrait_0.png' width='100'/>"s));
     _picture->setMinimumWidth(100);
     connect(_raceSelect,&QComboBox::currentIndexChanged,this,&CharacterSelect::SwitchPortrait);///< Assign SwitchPortrait to execute when the player changes the race they selected
 
-    ///<Setup vertical box layout to arrange all the elements of the widget
+    /// Setup vertical box layout to arrange all the elements of the widget
     _Layout=new QGridLayout(this);
     _Layout->addWidget(_picture,0,0,5,1,Qt::AlignLeft);
     _Layout->addWidget(_l1,0,1,1,1);
@@ -66,13 +66,12 @@ CharacterSelect::CharacterSelect(QWidget *parent,BoardSetup *b, shared_ptr<Playe
     _Layout->addWidget(_l2,2,1,1,1);
     _Layout->addWidget(_raceSelect,3,1,1,1);
     _Layout->addWidget(_nextBttn,4,1,1,1);
-
     this->setLayout(_Layout);///< Assign as the widget's layout
 
-    ///< Set the size to fixed dimensions
+    /// Set the size to fixed dimensions
     this->setFixedSize(300,230);
 
-    ///< Setup the Ui with the given settings
+    /// Setup the Ui with the given settings
     ui->setupUi(this);
 }
 
@@ -82,7 +81,7 @@ CharacterSelect::CharacterSelect(QWidget *parent,BoardSetup *b, shared_ptr<Playe
 void CharacterSelect::Next()
 {
     _p->SetDetails(static_cast<Race>(_raceSelect->currentIndex()),_name->text().toStdString());///< Edit player character to match the settings input in the widget
-    _p->setRaceStats();
+    _p->setRaceStats();///< Set the base stats based on the player character's race
     _b->show();///< Show the board setup window
     this->close();///< Close this window
 }
@@ -92,10 +91,11 @@ void CharacterSelect::Next()
  */
 void CharacterSelect::AllowNext()
 {
+    /// If the player did type in their character's name
     if(_name->text()!="")
-        _nextBttn->setEnabled(true);
+        _nextBttn->setEnabled(true);///< Allow the player to open the game board setup menu
     else
-        _nextBttn->setEnabled(false);
+        _nextBttn->setEnabled(false);///< Keep the button disabled
 
 }
 /**
@@ -103,7 +103,9 @@ void CharacterSelect::AllowNext()
  * @param event
  */
 void CharacterSelect::closeEvent(QCloseEvent *event)
-{ event->accept(); }
+{
+    event->accept();
+}
 
 /**
  * @brief CharacterSelect::SwitchPortrait

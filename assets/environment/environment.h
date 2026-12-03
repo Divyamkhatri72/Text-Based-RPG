@@ -1,7 +1,7 @@
 /**
  * @file environment.h
  * @author Divyam Khatri, Radu Dimitrie Lecca
- * @brief Fle where the properties of the environment are defined
+ * @brief File where the properties of the environment are defined
  * @version 1
  */
 
@@ -20,7 +20,6 @@ using namespace std;
 
 /**
  * @brief The Environment class : This is the area where data for items and enemies is stored, where the grid board is saved and determines where everything is placed and where the player's input is processed.
- *
  */
 class Environment
 {
@@ -123,27 +122,22 @@ private:
      * @brief _x,_y : parameters for the size of the board
      */
     int _x, _y;
-
     /**
      * @brief _rng : mersenne-twister random number generator. Used to retrieve random numbers
      */
     mt19937 _rng;
-
     /**
      * @brief canMove : Used when the inventory menu is opened to not allow for the player to move/attack when the inventory menu is open
      */
     bool _canMove;
-
     /**
      * @brief _won : Used to determine if the player won the game
      */
     bool _won;
-
     /**
      * @brief _lost : Usedto determine if the player lost the game
      */
     bool _lost;
-
     /**
      * @brief _outputMSG : Output message that indicates the results of the command to the player.
      */

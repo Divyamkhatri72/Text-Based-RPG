@@ -1,7 +1,7 @@
 /**
  * @file gamewidget.h
  * @author Radu Dimitrie Lecca
- * @brief Fle where the properties of the game window are defined
+ * @brief File where the properties of the game window are defined
  * @version 1
  */
 #ifndef GAMEWIDGET_H
@@ -33,7 +33,7 @@ public:
      */
     explicit GameWidget(QWidget *parent = nullptr);
     /**
-     * @brief GameWidget : Alternative constructor for assigning the necessary pointers to run the game
+     * @brief GameWidget : Alternative constructor for assigning the necessary pointers to run the game and generating the widget's contents for the game's UI
      * @param parent : parent widget, will stay null here
      * @param e : pointer to environment
      * @param p : pointer to the player character

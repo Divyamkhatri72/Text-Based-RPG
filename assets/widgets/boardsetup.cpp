@@ -71,7 +71,7 @@ BoardSetup::BoardSetup(QWidget *parent, GameWidget *g, shared_ptr<Environment> e
  * @brief BoardSetup::AllowNext
  */
 void BoardSetup::AllowNext(){
-    ///If both the width and height are larger than 4 ( smaller imputs result in render errors)
+    /// If both the width and height are larger than 4 ( smaller imputs result in render errors)
     if(_xInput->text().toInt()>4 && _yInput->text().toInt()>4)
         _startBttn->setEnabled(true);///< Allow the player to start the game
     else

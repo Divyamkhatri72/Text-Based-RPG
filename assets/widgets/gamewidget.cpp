@@ -19,7 +19,6 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e,shared_ptr<Pla
     , ui(new Ui::GameWidget)
 {
     _env=e;///< Assign environment pointer
-
     _p=p;///< assign player pointer
 
     /// Setup field for text commands
@@ -56,7 +55,6 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e,shared_ptr<Pla
     _extraCommandOutput->setAlignment(Qt::AlignCenter);
     _extraCommandOutput->setWordWrap(true);
 
-
     /// Setup a label through which the day-night cycle can be displayed
     _dayNightCycle=new QLabel(this);
     _dayNightCycle->setText(QString::fromStdString("<img src='../../assets/graphics/t_0.png' width='50' height='50' />"s));
@@ -80,10 +78,8 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e,shared_ptr<Pla
     _gameWon->setFont(QFont("Arial",30));
     _gameWon->setVisible(false);
 
-
     /// Setup vertical layout to place all the items in
     _Layout=new QVBoxLayout(this);
-
     _Layout->addWidget(_dayNightCycle);
     _Layout->addWidget(_boardContainer);
     _Layout->addWidget(_inventoryContainer);

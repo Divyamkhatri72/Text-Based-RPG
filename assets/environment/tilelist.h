@@ -1,7 +1,7 @@
 /**
  * @file tilelist.h
  * @author Radu Dimitrie Lecca
- * @brief Fle where the properties of the environment are defined
+ * @brief File where the properties of the environment are defined
  * @version 1
  */
 #ifndef TILELIST_H
@@ -27,14 +27,12 @@ public:
      * @param length : the length of the list
      */
     TileList( shared_ptr<Entity> b, int length);
-
     /**
      * @brief GetIndexForContent :
      * @param e
      * @return
      */
     int GetIndexForContent(Content e );
-
     /**
      * @brief BindBelow : function which takes a tilelist and links all of its tile nodes to be below this one. Used when generating the tilemap
      * @param t : the tile list to be linked
@@ -44,7 +42,9 @@ public:
      * @brief _list : The list of nodes on the row
      */
     vector<TileNode> _list;
-
+    /**
+     * @brief ~TileList : destructor
+     */
     ~TileList();
 
 private:

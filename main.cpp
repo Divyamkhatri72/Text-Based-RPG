@@ -1,7 +1,7 @@
 /**
  * @file main.cpp
  * @author Radu Dimitrie Lecca
- * @brief Fle where the properties of the game board setup meny are defined
+ * @brief File where the game is initalized
  * @version 1
  */
 #include "assets/environment/environment.h"
@@ -13,7 +13,7 @@
 
 
 /**
- * @brief main : Where the game is initialized
+ * @brief main
  * @param argc
  * @param argv
  * @return
@@ -30,19 +30,19 @@ int main(int argc, char *argv[])
     ///Game window. Here, pointers to the player and environment are used for the game.
     GameWidget g{nullptr,E,P};
 
-    ///Game board setup menu. Here, the menu takes a pointer to the environment,
-    /// to have the changes remain after setting up its size,
+    /// Game board setup menu. Here, the menu takes a pointer to the environment and one to the player,
+    /// to have the changes remain after setting up its size and where the player is positioned,
     /// and to the game menu so it can be opened afterward.
     BoardSetup b{nullptr,&g,E,P};
 
-    ///Character edit menu. Here, the menu takes pointers to the player character,
+    /// Character edit menu. Here, the menu takes pointers to the player character,
     ///  to have the changes remain after closing the menu,
     ///  and to the game board setup menu to open it afterwards.
     CharacterSelect c{nullptr,&b,P};
 
-    ///Start the setup process with setting up the player character
+    /// Start the setup process with setting up the player character
     c.show();
 
-    ///Opens window
+    /// Opens window
     return QApplication::exec();
 }
