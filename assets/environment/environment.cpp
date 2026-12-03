@@ -7,6 +7,7 @@
  */
 #include "assets/environment/environment.h"
 #include "assets/environment/tilelist.h"
+#include "qdebug.h"
 #include "qobject.h"
 #include <random>
 
@@ -77,12 +78,9 @@ void Environment::ReceiveCommand(QChar c)
 
     case 'a': {
         Content content = getTileContent( _player->getX(),_player->getY());
-
-
-
             if(content.contentType=="character"){
                 _player->attacking(_enemies.at(content.index));
-               // _enemies.at(content.index).attacking(_player.get());
+               _enemies.at(content.index).attacking(*_player);
                 //_outputMSG="You strike at the "s+to_string(static_cast<int>(target->getRace()));
             }
 
@@ -92,11 +90,6 @@ void Environment::ReceiveCommand(QChar c)
             _nrOfMoves--;                       // not a valid move
             break;
         }
-
-
-
-
-
         break;
     }
 
@@ -324,7 +317,19 @@ void Environment::encounter(int x, int y)
     if(content.contentType=="character")
         _outputMSG+="\n Someone is here, ready to strike you.[a]ttack them or leave?";
     else if(content.contentType=="item")
-        _outputMSG+="\n There is something here. [p]ick it up or move on?";
+    {
+        _outputMSG+="\n There is a "+_items[content.index].getName()+" here. [p]ick it up or move on?\n [ Weight:"+to_string(_items[content.index].getWeight());
+        if(_items[content.index].getAttackMod()!=0)
+            _outputMSG+=" atk:"+to_string(_items[content.index].getAttackMod());
+        if(_items[content.index].getDefenceMod()!=0)
+            _outputMSG+=" def:"+to_string(_items[content.index].getDefenceMod());
+        if(_items[content.index].getHealthMod()!=0)
+            _outputMSG+=" hp:"+to_string(_items[content.index].getHealthMod());
+        if(_items[content.index].getStrengthMod()!=0)
+            _outputMSG+=" str:"+to_string(_items[content.index].getStrengthMod());
+
+        _outputMSG+=" ]";
+    }
 }
 
 

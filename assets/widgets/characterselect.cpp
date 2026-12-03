@@ -77,6 +77,7 @@ CharacterSelect::CharacterSelect(QWidget *parent,BoardSetup *b, shared_ptr<Playe
 void CharacterSelect::Next()
 {
     _p->SetDetails(static_cast<Race>(_raceSelect->currentIndex()),_name->text().toStdString());///< Edit player character to match the settings input in the widget
+    _p->setRaceStats();
     _b->show();///< Show the board setup window
     this->close();///< Close this window
 }

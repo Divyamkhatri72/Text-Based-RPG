@@ -3,12 +3,10 @@
 #include <QKeyEvent>
 #include "assets/environment/environment.h"
 
-Character::Character(Race race)
+Character::Character(Race race):_race(race)
 {
     Environment e;
     _isDay = e.IsDayTime();
-    _race=race;
-
     setRaceStats();
     updateModifier();
 }
@@ -103,10 +101,10 @@ void Character::setRaceStats(){
 void Character::updateModifier(){
     setRaceStats();
 
-    attack = _Attack;
-    defence = _Defence;
-    health = _Health;
-    strength = _Strength;
+    attack = _Attack + weapon.getAttackMod()+armor.getAttackMod()+shield.getAttackMod();
+    defence = _Defence+ weapon.getDefenceMod()+armor.getDefenceMod()+shield.getDefenceMod();
+    health = _Health+ weapon.getHealthMod()+armor.getHealthMod()+shield.getHealthMod();
+    strength = _Strength+ weapon.getStrengthMod()+armor.getStrengthMod()+shield.getStrengthMod();
     attackChance = _AttackChance;
     defenceChance = _DefenceChance;
 
@@ -218,12 +216,12 @@ void Character::updateName(string name){
 void Character::generateNPC(){
     Environment e;
 
-    mt19937 mt(time(nullptr));
+    random_device r;
+    mt19937 mt(r());
 
     int nameRoll{0};
     int raceRoll{0};
     nameRoll = mt()%10;
-
 
     vector<string> nameList{"Behelet", "Marrawan", "Mordred", "Kallagan", "Phobos", "Silvan", "Alamaaar", "Gkruwne", "Eme", "Princess"};
 raceRoll = mt()%5;

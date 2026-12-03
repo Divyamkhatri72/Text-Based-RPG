@@ -17,6 +17,16 @@ public:
     float getDefenceChance(){return defenceChance;}
     int getCurrentHealth(){return health;}
     int getCurrentStrength(){return strength;}
+
+
+    string getWeaponName(){return weapon.getName();};
+    string getArmorName(){return armor.getName();};
+    string getShieldName(){return shield.getName();};
+    string getRingNames();
+    int getRemainingCapacity();
+
+
+
     int getGold(){return _gold;}
     string getName(){return _name;}
 private:

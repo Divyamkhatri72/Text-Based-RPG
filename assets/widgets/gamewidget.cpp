@@ -43,6 +43,7 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e,shared_ptr<Pla
 
     _commandOutput=new QLabel(this);
     _commandOutput->setText(QString::fromStdString(_env->GetOutputMsg()));
+    _commandOutput->setAlignment(Qt::AlignCenter);
 
     ///< Setup game over message
     _gameOver=new QLabel(this);
@@ -242,23 +243,23 @@ void GameWidget::UpdateInventory()
     /// Remove all previous information in the widget
     ClearGrid(_inventoryGrid);
 
-
     ///Retrieve player stats
     //NOT IMPLEMENTED YET. APPEND INFO ONCE IT IS RETRIEVED IN THE FOLLOWING WIDGETS ( CURRENT VALUES ARE ONLY PLACEHOLDERS )
     string name{_p->getName()};
     int race{static_cast<int>(_p->getRace())};
-    int hp{_p->getHealth()};
-    int atk{_p->getAttack()};
-    int def{_p->getDefence()};
+    int hp{_p->getCurrentHealth()};
+    int atk{_p->getACurrentAttack()};
+    int def{_p->getCurrentDefence()};
+    int strength{_p->getCurrentStrength()};
     int atkC{static_cast<int>(_p->getAttackChance()*100)};
     int defC{static_cast<int>(_p->getDefenceChance()*100)};
 
-    string weaponName{"none"};
-    string armorName{"none"};
-    string shieldName{"none"};
-    vector<string> ringName{};
-    int strength{_p->getStrength()};
-    int remainingCapacity{0};
+    string weaponName{_p->getWeaponName()!=""? _p->getWeaponName() : "none" };
+    string armorName{_p->getArmorName()!=""? _p->getArmorName() : "none" };
+    string shieldName{_p->getShieldName()!=""? _p->getShieldName() : "none" };
+    string ringNames{_p->getRingNames()!=""? _p->getRingNames() : "none" };
+
+    int remainingCapacity{_p->getRemainingCapacity()};
     int money{_p->getGold()};
 
     /// Player portrait
@@ -298,14 +299,7 @@ void GameWidget::UpdateInventory()
     QLabel* w=new QLabel(QString::fromStdString(" Weapon : "s+weaponName));
     QLabel* a=new QLabel(QString::fromStdString(" Armor : "s+armorName));
     QLabel* s=new QLabel(QString::fromStdString(" Shield : "s+shieldName));
-    string rings{""};
-    for(string names : ringName)
-    {
-        rings+=names;
-        if(names!=ringName.back())
-            rings+=", ";
-    }
-    QLabel* r=new QLabel(QString::fromStdString(" Rings : "s+rings));
+    QLabel* r=new QLabel(QString::fromStdString(" Rings : "s+ringNames));
     w->setWordWrap(true);
     a->setWordWrap(true);
     s->setWordWrap(true);
@@ -351,6 +345,8 @@ void GameWidget::LoseGame()
  */
 GameWidget::~GameWidget()
 {
+    ClearGrid(_boardGrid);
+    ClearGrid(_inventoryGrid);
     delete ui;
     delete _boardGrid;
     delete _command;
@@ -363,6 +359,7 @@ GameWidget::~GameWidget()
     delete _PlayerPortrait;
     delete _Layout;
     delete _finalCoinScore;
+
 }
 
 /**
