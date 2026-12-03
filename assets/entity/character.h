@@ -66,7 +66,6 @@ protected:
      * @brief isDefeated: boolean value that determines whether the character wasa defeated or not
      */
     bool isDefeated;
-
     /**
      * @brief _AttackChance : variables used to determine the chance a character will land their attack or succesfully defend from one
      */
@@ -91,7 +90,6 @@ public:
      * @brief generateNPC : function which randomly assigns the race and equipment of the character. Used by enemies when they are generated on the board.
      */
     void generateNPC();
-
     /**
      * @brief setRaceStats: function which assigns the base stats of the character based on the race
      */
