@@ -79,9 +79,10 @@ void Environment::ReceiveCommand(QChar c)
     case 'a': {
         Content content = getTileContent( _player->getX(),_player->getY());
             if(content.contentType=="character"){
-                _player->attacking(_enemies.at(content.index));
-               _enemies.at(content.index).attacking(*_player);
-                //_outputMSG="You strike at the "s+to_string(static_cast<int>(target->getRace()));
+            _outputMSG="";
+                _player->attacking(_enemies[content.index],_outputMSG);
+
+                _enemies.at(content.index).attacking(*_player,_outputMSG);
             }
 
         else
@@ -116,14 +117,14 @@ void Environment::ReceiveCommand(QChar c)
     {
         if(_isDaytime)
         {
-            _outputMSG="The sun has set.";
+            _outputMSG+="\n The sun has set.";
             _isDaytime=false;
             if(_player->getRace()==Race::Orc)
                 _outputMSG+=" You feel your strength grow amids the darkness.";
         }
         else
         {
-            _outputMSG="The sun rose again.";
+            _outputMSG="\n The sun rose again.";
             _isDaytime=true;
             if(_player->getRace()==Race::Orc)
                 _outputMSG+="The light is making you feel more feeble than before.";
@@ -134,6 +135,7 @@ void Environment::ReceiveCommand(QChar c)
     /// If the player character died
     if(_player->health<=0)
     {
+        _outputMSG+="";
         _lost=true;
         _canMove=false;
 
@@ -141,6 +143,7 @@ void Environment::ReceiveCommand(QChar c)
     /// If all the enemies were defeated
     if(_enemies.size()<=0)
     {
+        _outputMSG+="";
         _won=true;
         _canMove=false;
     }

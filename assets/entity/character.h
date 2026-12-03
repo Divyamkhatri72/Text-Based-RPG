@@ -3,6 +3,7 @@
 
 #include "entity.h"
 #include "item.h"
+#include <memory>
 #include <vector>
 #include <string>
 #include <ctime>
@@ -41,8 +42,8 @@ public:
     void setRaceStats();
     void updateModifier();
     void refreshOrcStats();
-    void attacking(Character& enemy);
-    void defend(Character& enemy);
+    void attacking(Character& enemy, string& output);
+    void defend(Character& enemy, string& output);
     void updateName(string name);
     Race getRace();
 };

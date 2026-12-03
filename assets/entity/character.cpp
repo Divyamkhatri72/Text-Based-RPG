@@ -108,7 +108,7 @@ void Character::updateModifier(){
     attackChance = _AttackChance;
     defenceChance = _DefenceChance;
 
-    for(Item item : rings){
+    for(const Item &item : rings){
         attack   += item.getAttackMod();
         defence  += item.getDefenceMod();
         health   += item.getHealthMod();
@@ -135,7 +135,7 @@ void Character::refreshOrcStats(){
     defenceChance = _DefenceChance;
 }
 
-void Character::defend(Character& enemy){
+void Character::defend(Character& enemy , string& output){
     mt19937 mt(time(0));
     int roll;
     bool success;
@@ -145,19 +145,26 @@ void Character::defend(Character& enemy){
     success = roll < 12*_DefenceChance;
 
     if(success){
+        output+=" only for "+ _name+" to parry the blow.\n";
         switch(_race){
         case Race::Human:
+            output+=" They are unscathed.\n\n";
             break;
 
         case Race::Elf:
             health++;
+            output+="At the point they were struck, "+_name+" drained a smidget of their foe's vitality.\n\n";
             break;
 
         case Race::Dwarf:
+            output+=" They are unscathed.\n\n";
             break;
 
         case Race::Hobbit:
-            health -= mt()%6;
+            int reduced;
+            reduced=mt()%6;
+            health -= reduced;
+            output+="They only lost "+to_string(reduced)+" points of health!\n\n";
             break;
 
         case Race::Orc:
@@ -166,8 +173,10 @@ void Character::defend(Character& enemy){
                 damage = enemy.attack - defence;
                 damage /=4;
                 health -= damage;
+                output+="Although, "+_name+" was too feeble to tank the hit, losing "+ to_string(damage)+" health in the process.\n\n";
             }else{
                 health++;
+                output+="At the point they were struck, "+_name+" drained a smidget of their foe's vitality.\n\n";
             }
             break;
 
@@ -176,11 +185,12 @@ void Character::defend(Character& enemy){
         int damage;
         damage = enemy.attack - defence;            //note that attack and defence are calculated by taking items into account
         health -= damage;
+        output+="dealing "+ to_string(damage)+" damage to "+_name+" .\n\n";
     }
 
 }
 
-void Character::attacking(Character& enemy){
+void Character::attacking(Character& enemy,string& output){
     mt19937 mt(time(0));
     int roll{};
     bool success;
@@ -198,17 +208,16 @@ void Character::attacking(Character& enemy){
     success = roll < 12*attackChance;
 
     if(success){
-        enemy.defend(*this);
+        output+=_name+" proceeds to strike "+enemy._name+", ";
+        enemy.defend(*this, output);
     }
+    else
+        output+=_name+" whiffed their attack.\n\n";
 }
-
 
 Race Character::getRace(){
     return this->_race;
 }
-
-
-
 void Character::updateName(string name){
     _name = name;
 }

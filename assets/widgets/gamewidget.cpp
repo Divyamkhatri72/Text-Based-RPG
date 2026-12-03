@@ -44,6 +44,7 @@ GameWidget::GameWidget(QWidget *parent, shared_ptr<Environment> e,shared_ptr<Pla
     _commandOutput=new QLabel(this);
     _commandOutput->setText(QString::fromStdString(_env->GetOutputMsg()));
     _commandOutput->setAlignment(Qt::AlignCenter);
+    _commandOutput->setWordWrap(true);
 
     ///< Setup game over message
     _gameOver=new QLabel(this);

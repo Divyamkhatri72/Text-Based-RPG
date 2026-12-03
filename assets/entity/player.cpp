@@ -52,7 +52,6 @@ string Player::getRingNames()
         if(ring.getName()!=rings.back().getName())
             rNames+=", ";
             }
-
     return rNames;
 }
 
