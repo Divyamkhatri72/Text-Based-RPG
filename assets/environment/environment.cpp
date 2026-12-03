@@ -262,15 +262,6 @@ void Environment::ReceiveCommand(QChar c)
 
 }
 
-/**
- * @brief Environment::setGridSize
- * @param x : width
- * @param y : height
- */
-
-bool Environment::IsDayTime(){
-    return _isDaytime;
-}
 
 /**
  * @brief Environment::generateMap
@@ -356,62 +347,6 @@ void Environment::PlacePlayer(shared_ptr<Player> p)
 
     _gameGrid[row]._list[col].moveableSpace = p;///< place player at said coordinates
     p->setPosition(col, row);///<Set the reference for the player's position (x = col, y = row)
-}
-/**
- * @brief Environment::getTileEntity
- * @param x
- * @param y
- * @return the shared pointer to the entity at those coordinates
- */
-Content Environment::getTileContent( int x, int y)
-{
-
-    return _gameGrid[x]._list[y].content;
-
-}
-/**
- * @brief Environment::Width : returns the current width of the environment's grid
- * @return integer value
- */
-int Environment::Width(){
-    return _x;
-}
-
-/**
- * @brief Environment::Height : returns the current height of the environment's grid
- * @return integer value
- */
-int Environment::Height(){
-    return _y;
-}
-
-int Environment::PlayerX()
-{
-    return _player->getX();
-}
-
-int Environment::PlayerY()
-{
-    return _player->getY();
-}
-
-Character Environment::getEnemy( int i){
-    return _enemies[i];
-}
-
-Item Environment::getItem( int i)
-{
-    return _items[i];
-}
-
-bool Environment::hasWon()
-{
-    return _won;
-}
-
-bool Environment::hasLost()
-{
-    return _lost;
 }
 
 /**

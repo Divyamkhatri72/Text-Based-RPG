@@ -52,7 +52,7 @@ public:
      * @brief IsDayTime
      * @return the boolean that dictates whether it is day or night
      */
-    bool IsDayTime();
+    bool IsDayTime(){return _isDaytime;};
     /**
      * @brief generateMap : Used to generate the map after instantiation. it is used because the environment is initialized in the main function, before the menu opens.
      * This function is used when submitting the dimensions of the board.
@@ -64,8 +64,8 @@ public:
      * @brief Width , Height : Functions used to return the width and height of the board. Used for rendering the board
      * @return
      */
-    int Width();
-    int Height();
+    int Width(){return _x;};
+    int Height(){return _y;};
     /**
      * @brief PlacePlayer : Saves a pointer to the player in the environment and places the player somewhere in it
      * @param p : shared pointer to the player
@@ -75,27 +75,27 @@ public:
      * @brief PlayerX , PlayerY : Functions that return the player's X and Y coordinates, respectively. Used for render the player on the board
      * @return
      */
-    int PlayerX();
-    int PlayerY();
+    int PlayerX(){return _player->getX();};
+    int PlayerY(){return _player->getY();};
     /**
      * @brief getTileEntity : Functions that returns the pointer to the entity at a cetain set of coordinates. Used moreso so that the game UI can access the grid at certain locations to know what to render
      * @param x
      * @param y
      * @return
      */
-    Content getTileContent(int x, int y);
+    Content getTileContent(int x, int y){return _gameGrid[x]._list[y].content;};
     /**
-     * @brief getEnemy : returns the enemy from the given index
+     * @brief getEnemy
      * @param i
-     * @return
+     * @return the enemy from the given index
      */
-    Character getEnemy( int i);
+    Character getEnemy( int i){return _enemies[i];};
     /**
      * @brief getItem : returns the item from the given index
      * @param i
      * @return
      */
-    Item getItem(int i);
+    Item getItem(int i){return _items[i];};
     /**
      * @brief GetOutputMsg : Returns the output message text
      * @return
@@ -110,13 +110,12 @@ public:
      * @brief hasWon : Function which returns whether the player won the game yet
      * @return
      */
-    bool hasWon();
+    bool hasWon(){return _won;};
     /**
      * @brief hasWon : Function which returns whether the player lost or not
      * @return
      */
-    bool hasLost();
-
+    bool hasLost(){return _lost;};
 
 private:
 

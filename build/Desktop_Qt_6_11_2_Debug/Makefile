@@ -1950,19 +1950,7 @@ environment.o: ../../assets/environment/environment.cpp ../../assets/environment
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcontainerinfo.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qscopeguard.h \
 		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qobject_impl.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qbindingstorage.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qdebug.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qtextstream.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qcontiguouscache.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qsharedpointer.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qshareddata.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qsharedpointer_impl.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qmap.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qshareddata_impl.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qset.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qhash.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qvarlengtharray.h \
-		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qalloc.h
+		/home/uberus/Qt/6.11.2/gcc_64/include/QtCore/qbindingstorage.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o environment.o ../../assets/environment/environment.cpp
 
 tilelist.o: ../../assets/environment/tilelist.cpp ../../assets/environment/tilelist.h \
